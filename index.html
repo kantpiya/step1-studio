@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Step 1 Studio" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>USMLE Step 1 Mobile Studio</title>
+  <style>
+    :root {
+      --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b; --primary: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14; --card: #151922; --border: #262c3a; --fg: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) 16px 40px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0; }
+    section { margin-bottom: 24px; }
+    h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    a.card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; transition: border-color 0.15s, transform 0.1s;
+    }
+    a.card:active { transform: scale(0.99); }
+    a.card:hover { border-color: var(--primary); }
+    .sys { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+    .title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .cta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .tip {
+      margin-top: 24px; padding: 12px 14px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>USMLE Step 1 Mobile Studio</h1>
+      <p class="sub">Personal interactive animations, rapid-fire quizzes, and pronunciation/podcast audio.</p>
+    </header>
+    <section><h2>🎧 Audio Studio (Podcasts & Pronunciation)</h2><div class="grid"><a class="card" href="studio/cardiology/Audio_Cardio_Session1_Player.html"><div class="sys">Cardiovascular</div><div class="title">USMLE Step 1 Audio Studio — Session 1 (Podcast + Pronunciation)</div><div class="cta">Open →</div></a></div></section><section><h2>🫀 Interactive Animations</h2><div class="grid"><a class="card" href="studio/cardiology/MVP_in_Motion.html"><div class="sys">Cardiovascular</div><div class="title">Mitral Valve Prolapse (MVP) in Motion — USMLE Step 1 Notebook</div><div class="cta">Open →</div></a></div></section><section><h2>⚡ Rapid-Fire Quiz Trainers</h2><div class="grid"><a class="card" href="studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</div><div class="cta">Open →</div></a></div></section>
+    <div class="tip">
+      <strong>iPhone Tip:</strong> In Safari, tap <strong>Share (□↑) → Add to Home Screen</strong> to save this as an app icon on your phone.
+    </div>
+  </div>
+</body>
+</html>

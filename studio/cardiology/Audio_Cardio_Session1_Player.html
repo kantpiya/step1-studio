@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USMLE Step 1 Audio Studio — Session 1 (Podcast + Pronunciation)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b;
+      --primary: #2563eb; --primary-fg: #ffffff; --accent: #eef2ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115; --card: #181b22; --border: #2a2f3a; --fg: #f1f5f9; --muted: #94a3b8;
+        --primary: #3b82f6; --primary-fg: #ffffff; --accent: #1e293b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px 40px; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card h2 { font-size: 15px; margin: 0 0 4px; }
+    .card p { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+    audio { width: 100%; margin-bottom: 10px; }
+    .speeds { display: flex; gap: 6px; flex-wrap: wrap; }
+    button { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; }
+    button.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .phon { font-family: ui-monospace, monospace; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .word { font-weight: 700; }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+  <div class="wrap">
+    <h1>USMLE Step 1 Audio Studio — Session 1</h1>
+    <p class="sub">Offline 2-Host Cardiology Recap Podcast + American English Medical Pronunciation Coach (20 Keywords)</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Two-Host Podcast Recap</h2>
+        <p>Covers tonight's misses: 4-way cardiac histology, Type III vs IV collagen, lysyl oxidase, MVP parachute, Handgrip 180−120 vs 180−155, and colon watershed zones.</p>
+        <audio id="podAudio" controls preload="metadata" src="Audio_Cardio_Session1_Podcast.mp3"></audio>
+        <div class="speeds" data-for="podAudio">
+          <button data-rate="0.85">0.85×</button>
+          <button data-rate="1" class="active">1.0×</button>
+          <button data-rate="1.2">1.2×</button>
+          <button data-rate="1.35">1.35×</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Medical Pronunciation Coach — Part A (20 Keywords)</h2>
+        <p>Each term spoken at normal speed → slow clear speed → inside a Step 1 clinical anchor sentence. Repeat out loud after the slow read.</p>
+        <audio id="proAudio" controls preload="metadata" src="Audio_Cardio_Session1_Pronunciation.mp3"></audio>
+        <div class="speeds" data-for="proAudio">
+          <button data-rate="0.8">0.8×</button>
+          <button data-rate="1" class="active">1.0×</button>
+          <button data-rate="1.15">1.15×</button>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2>3. Rheumatic Fever &amp; Basal Ganglia Pronunciation Mini-Coach (9 Keywords — FA27 p. 319 &amp; 533)</h2>
+        <p>Sydenham chorea, basal ganglia, rheumatic heart disease, pancarditis, molecular mimicry, extrapyramidal, pharyngitis, erythema marginatum, Aschoff bodies.</p>
+        <audio id="rheumAudio" controls preload="metadata" src="Audio_Rheumatic_Pronunciation.mp3"></audio>
+        <div class="speeds" data-for="rheumAudio">
+          <button data-rate="0.8">0.8×</button>
+          <button data-rate="1" class="active">1.0×</button>
+          <button data-rate="1.15">1.15×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:10px;">Phonetic Stress Guide (Read Along With Track 2 — CAPS = Stressed Syllable)</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Medical Term</th><th>American Pronunciation</th><th>Step 1 Anchor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="word">Myxomatous</td><td class="phon">mik-SOH-muh-tus</td><td>Weakens connective tissue of mitral leaflets &amp; aortic media</td></tr>
+          <tr><td>2</td><td class="word">Lichtenberg figures</td><td class="phon">LIK-ten-berg FIG-yerz</td><td>Fern-like skin marks pathognomonic for lightning strike</td></tr>
+          <tr><td>3</td><td class="word">Mucopolysaccharide</td><td class="phon">MYOO-koh-pol-ee-SAK-uh-ride</td><td>Pools in aortic tunica media in cystic medial degeneration</td></tr>
+          <tr><td>4</td><td class="word">Lysyl oxidase</td><td class="phon">LYE-sil OK-sih-days</td><td>Copper-dependent enzyme cross-linking collagen &amp; elastin</td></tr>
+          <tr><td>5</td><td class="word">Beta-aminopropionitrile</td><td class="phon">BAY-tuh ah-MEE-noh-proh-pee-oh-NYE-trile</td><td>Sweet-pea toxin that inhibits lysyl oxidase</td></tr>
+          <tr><td>6</td><td class="word">Fibrillin</td><td class="phon">fye-BRIL-in</td><td>Extracellular elastin scaffold mutated in Marfan syndrome</td></tr>
+          <tr><td>7</td><td class="word">Ehlers-Danlos</td><td class="phon">AY-lerz DAN-lohs</td><td>Vascular (type IV) EDS = defective type III collagen</td></tr>
+          <tr><td>8</td><td class="word">Arteriolosclerosis</td><td class="phon">ar-TEER-ee-oh-loh-skleh-ROH-sis</td><td>Hyperplastic ("onion-skinning") in malignant hypertension</td></tr>
+          <tr><td>9</td><td class="word">Hypertrophic cardiomyopathy</td><td class="phon">hye-per-TROH-fik kar-dee-oh-my-OP-uh-thee</td><td>Sarcomere mutation → myofiber disarray, no inflammation</td></tr>
+          <tr><td>10</td><td class="word">Myocarditis</td><td class="phon">my-oh-kar-DYE-tis</td><td>Viral dense lymphocytic infiltrate + focal myocyte necrosis</td></tr>
+          <tr><td>11</td><td class="word">Sarcoidosis</td><td class="phon">sar-koy-DOH-sis</td><td>Noncaseating granulomas → AV block, restrictive CM</td></tr>
+          <tr><td>12</td><td class="word">Amyloidosis</td><td class="phon">AM-ih-loy-DOH-sis</td><td>Restrictive CM + thick walls + paradoxically low-voltage ECG</td></tr>
+          <tr><td>13</td><td class="word">Transthyretin</td><td class="phon">trans-THYE-reh-tin</td><td>Wild-type ATTR in elderly men + bilateral carpal tunnel</td></tr>
+          <tr><td>14</td><td class="word">Birefringence</td><td class="phon">bye-reh-FRIN-jens</td><td>Apple-green birefringence on polarized Congo red stain</td></tr>
+          <tr><td>15</td><td class="word">Chordae tendineae</td><td class="phon">KOR-dee ten-DIN-ee-ee</td><td>Pulled taut by ↑ LV volume during squatting in MVP</td></tr>
+          <tr><td>16</td><td class="word">Auscultation</td><td class="phon">aw-skul-TAY-shun</td><td>Listening to heart sounds (APT M areas, FA27 p. 294)</td></tr>
+          <tr><td>17</td><td class="word">Borrelia burgdorferi</td><td class="phon">boh-REL-ee-uh berg-DOR-fer-ee</td><td>Ixodes tick spirochete → erythema migrans → Lyme AV block</td></tr>
+          <tr><td>18</td><td class="word">Coarctation</td><td class="phon">koh-ark-TAY-shun</td><td>Aortic narrowing associated with Turner syndrome (45,X)</td></tr>
+          <tr><td>19</td><td class="word">Splenic flexure</td><td class="phon">SPLEN-ik FLEK-shur</td><td>SMA–IMA colonic watershed zone (Griffith point)</td></tr>
+          <tr><td>20</td><td class="word">Purkinje</td><td class="phon">pur-KIN-jee</td><td>Cerebellar neurons highly sensitive to global hypoxia</td></tr>
+          <tr><td>21</td><td class="word">Sydenham chorea</td><td class="phon">SID-en-ham koh-REE-uh</td><td>Involuntary jerking 1–8 mo after GAS pharyngitis (FA27 p. 319, 533)</td></tr>
+          <tr><td>22</td><td class="word">Basal ganglia</td><td class="phon">BAY-zul GANG-glee-uh</td><td>Motor control nuclei attacked by autoantibodies in Sydenham chorea</td></tr>
+          <tr><td>23</td><td class="word">Rheumatic heart disease</td><td class="phon">roo-MAT-ik hart dih-ZEEZ</td><td>Acute MR (pancarditis) → chronic MS (FA27 p. 319)</td></tr>
+          <tr><td>24</td><td class="word">Pancarditis</td><td class="phon">pan-kar-DYE-tis</td><td>Inflammation of endo-, myo-, and pericardium in acute rheumatic fever</td></tr>
+          <tr><td>25</td><td class="word">Molecular mimicry</td><td class="phon">moh-LEK-yoo-ler MIM-ik-ree</td><td>Anti-streptococcal M-protein Ab cross-reacting with valves &amp; basal ganglia</td></tr>
+          <tr><td>26</td><td class="word">Extrapyramidal</td><td class="phon">ek-struh-pih-RAM-ih-dul</td><td>Non-corticospinal basal ganglia motor pathways</td></tr>
+          <tr><td>27</td><td class="word">Pharyngitis</td><td class="phon">far-in-JYE-tis</td><td>Strep throat; penicillin prevents rheumatic fever (not PSGN)</td></tr>
+          <tr><td>28</td><td class="word">Erythema marginatum</td><td class="phon">er-ih-THEE-muh mar-jih-NAY-tum</td><td>Pink ring-like rash in JONES criteria (FA27 p. 319)</td></tr>
+          <tr><td>29</td><td class="word">Aschoff bodies</td><td class="phon">ASH-off BAH-deez</td><td>Granulomas with caterpillar Anitschkow cells in rheumatic myocarditis</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.speeds').forEach(group => {
+      const audio = document.getElementById(group.dataset.for);
+      group.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          audio.playbackRate = parseFloat(btn.dataset.rate);
+          group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

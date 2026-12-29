@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b;
+      --primary: #2563eb; --primary-fg: #ffffff; --sec: #e2e8f0; --sec-fg: #0f172a;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115; --card: #181b22; --border: #2a2f3a; --fg: #f1f5f9; --muted: #94a3b8;
+        --primary: #3b82f6; --primary-fg: #ffffff; --sec: #262b36; --sec-fg: #f1f5f9;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px 40px; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 19px; margin: 0 0 3px; }
+    .sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .badge { padding: 5px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; }
+    button { padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    button.active, button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .cheat { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; font-size: 12.5px; }
+    .cheat.open { display: block; }
+    .cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    @media (max-width: 680px) { .cheat-grid { grid-template-columns: 1fr; } }
+    .cheat-box { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+    .bar-bg { width: 100%; height: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; margin: 10px 0 14px; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .prompt { font-size: 15px; font-weight: 600; margin: 12px 0 14px; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt { width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 13.5px; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
+    .opt.right { border-color: var(--success); background: rgba(22,163,74,0.14); }
+    .opt.wrong { border-color: var(--error); background: rgba(220,38,38,0.14); }
+    .fb { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; }
+    .fb.open { display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .chip { padding: 2px 8px; border-radius: 5px; background: var(--sec); color: var(--sec-fg); font-family: ui-monospace, monospace; font-size: 11.5px; }
+    .footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+  <div class="wrap">
+    <div class="row header">
+      <div>
+        <h1>Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer</h1>
+        <p class="sub">Offline USMLE Step 1 Studio · Matched 1-to-1 with UWorld Table &amp; First Aid 2027 Book p. 294 (PDF p. 315)</p>
+      </div>
+      <div class="row">
+        <span id="scoreBadge" class="badge">Score: 0 / 0</span>
+        <button id="toggleCheat">3-Rule Map (FA27 p.294)</button>
+      </div>
+    </div>
+
+    <div id="cheatSheet" class="cheat">
+      <strong>Derive the Entire Table from 3 Rules (UWorld + FA27 Book p. 294)</strong>
+      <div class="cheat-grid">
+        <div class="cheat-box">
+          <div style="color:var(--primary);font-weight:700;margin-bottom:4px;">Rule 1: Breathing</div>
+          <strong>Inspiration</strong> = ↑ RV preload → <strong>Right</strong> murmurs ↑.<br/><strong>Expiration</strong> → <strong>Left</strong> murmurs ↑.
+        </div>
+        <div class="cheat-box">
+          <div style="color:var(--warning);font-weight:700;margin-bottom:4px;">Rule 2: Preload Rebels</div>
+          <strong>MVP &amp; HCM</strong> hate a small LV:<br/>• <strong>Stand / Valsalva (↓ LV)</strong>: MVP &amp; HCM ↑<br/>• <strong>Squat / Leg raise (↑ LV)</strong>: MVP &amp; HCM ↓
+        </div>
+        <div class="cheat-box">
+          <div style="color:var(--error);font-weight:700;margin-bottom:4px;">Rule 3: Handgrip (↑↑ Afterload)</div>
+          • <strong>↑</strong> Back-leak: <strong>AR, MR, VSD</strong><br/>• <strong>↓</strong> Forward / ↑ LV vol: <strong>AS, HCM, MVP</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row" style="gap:6px;">
+        <button data-filter="all" class="filter-btn active">All (18)</button>
+        <button data-filter="vignette" class="filter-btn">Vignettes (8)</button>
+        <button data-filter="rapid" class="filter-btn">Rapid-Fire (10)</button>
+        <button data-filter="missed" class="filter-btn">Missed (<span id="missedCount">0</span>)</button>
+      </div>
+      <div class="row" style="gap:8px;">
+        <button id="shuffleBtn">Shuffle</button>
+        <span id="progressText" class="sub" style="font-family:ui-monospace,monospace;">Q 1 / 18</span>
+      </div>
+    </div>
+
+    <div class="bar-bg"><div id="progressBar" class="bar-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div class="row">
+        <span id="qTag" class="chip"></span>
+        <span id="faTag" class="sub" style="font-family:ui-monospace,monospace;">FA27 Book p. 294</span>
+      </div>
+      <div id="qPrompt" class="prompt"></div>
+      <div id="optionsList" class="opts"></div>
+      <div id="feedbackBox" class="fb">
+        <div id="feedbackTitle" style="font-weight:700;"></div>
+        <div id="hemoStrip" class="chips"></div>
+        <div id="feedbackBody"></div>
+      </div>
+      <div class="footer">
+        <button id="prevBtn">← Previous</button>
+        <button id="nextBtn" class="primary">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BANK = [
+      { id: 1, type: 'vignette', tag: 'Vignette · AS vs. HCM', fa: 'FA27 p. 294', q: 'A 22-year-old athlete has a harsh crescendo-decrescendo systolic murmur at the left sternal border without carotid radiation. When he squats down from standing, the murmur becomes much softer. Which mechanism explains this?', opts: ['↑ LV preload widens the LV outflow tract, reducing dynamic obstruction (HCM)', '↓ LV preload reduces blood flow across a calcified aortic valve (AS)', '↑ Afterload lowers the transaortic pressure gradient (AS)', '↑ RV preload shifts the septum leftward to widen the LV (TR)', '↑ Venous return increases slack in the chordae tendineae (MVP)'], ans: 0, hemo: ['Squatting: ↑ Preload', '↑ Afterload', '↑ LV Volume', 'HCM ↓'], exp: 'Squatting increases venous return (↑ preload) and ↑ LV volume. In HCM, a fuller LV widens the outflow tract so the murmur DECREASES. (In AS, squatting INCREASES flow across the stenotic valve → louder murmur.)' },
+      { id: 2, type: 'vignette', tag: 'Vignette · AS vs. HCM', fa: 'FA27 p. 294', q: 'A 72-year-old man has exertional syncope and a crescendo-decrescendo systolic murmur at the right 2nd intercostal space radiating to the carotids. He performs a sustained handgrip maneuver. What happens to his murmur?', opts: ['Increases in intensity due to ↑ retrograde flow across the aortic valve', 'Decreases in intensity due to ↓ transvalvular pressure gradient across the aortic valve', 'Increases in intensity due to ↓ LV end-diastolic volume', 'Moves earlier in systole with a louder midsystolic click', 'Increases only on deep inspiration'], ans: 1, hemo: ['Handgrip: ↑↑ Afterload', '↓ LV→Aorta Gradient', 'AS ↓'], exp: 'Handgrip raises aortic pressure (↑↑ afterload), shrinking the pressure gradient pushing blood forward across the stenotic aortic valve → AS murmur DECREASES.' },
+      { id: 3, type: 'vignette', tag: 'Vignette · Handgrip Back-Leak', fa: 'FA27 p. 294', q: 'A 58-year-old woman has a holosystolic blowing murmur at the cardiac apex radiating to the left axilla. When she squeezes a dynamometer (sustained handgrip), how does the murmur change?', opts: ['Decreases because ↑ LV volume reduces leaflet prolapse', 'Decreases because ↓ transaortic gradient lowers LV systolic pressure', 'Increases because ↑↑ afterload raises LV pressure, forcing more blood backward into the LA', 'Disappears completely due to ↑ venous return', 'Becomes louder only during deep inspiration'], ans: 2, hemo: ['Handgrip: ↑↑ Afterload', '↑ LV Pressure', 'MR ↑'], exp: 'Apical holosystolic murmur radiating to axilla = MR. Handgrip raises afterload → harder to eject into aorta → MORE blood leaks backward into the LA → MR murmur INCREASES (same for AR & VSD!).' },
+      { id: 4, type: 'vignette', tag: 'Vignette · MVP Timing', fa: 'FA27 p. 294–295', q: 'A 19-year-old woman has an apical midsystolic click followed by a late-systolic murmur. When she performs the strain phase of a Valsalva maneuver, what happens?', opts: ['Click moves LATER in systole and murmur gets SHORTER', 'Click moves EARLIER in systole and murmur gets LONGER', 'Both click and murmur disappear completely', 'Murmur converts to a holosystolic murmur radiating to the carotids', 'Right-sided murmur increases while MVP decreases'], ans: 1, hemo: ['Valsalva Strain: ↓ Preload', '↓ LV Volume', 'MVP ↑ (Earlier Click)'], exp: 'Valsalva strain lowers venous return → smaller LV → chordae go slack EARLIER in systole → earlier click + LONGER late-systolic murmur.' },
+      { id: 5, type: 'vignette', tag: 'Vignette · Inspiration Rule', fa: 'FA27 p. 294', q: 'A 34-year-old man with IV drug use has a fever and a holosystolic murmur best heard at the left lower sternal border. It becomes noticeably louder when he takes a deep breath in. Which valve is affected and why?', opts: ['Mitral valve — inspiration increases pulmonary venous return to the LA', 'Tricuspid valve — inspiration lowers intrathoracic pressure, increasing venous return to the RV', 'Aortic valve — inspiration increases LV afterload', 'Mitral valve prolapse — inspiration shrinks LV volume', 'VSD — inspiration raises LV systolic pressure'], ans: 1, hemo: ['Inspiration: ↑ RV Preload', '↓ LV Preload', 'Right Murmurs ↑'], exp: 'IVDU + holosystolic murmur at LLSB louder on inspiration = Tricuspid Regurgitation (Carvallo sign). Negative intrathoracic pressure increases venous return to the RV (↑ RV preload).' },
+      { id: 6, type: 'vignette', tag: 'Vignette · Diastolic + Handgrip', fa: 'FA27 p. 294–295', q: 'A 46-year-old man with Marfan syndrome has a high-pitched early diastolic decrescendo murmur along the left sternal border and wide pulse pressure. Which pair of maneuvers will BOTH increase his murmur?', opts: ['Abrupt standing and Valsalva strain phase', 'Deep inspiration and abrupt standing', 'Squatting and sustained handgrip', 'Valsalva strain and expiration only', 'Abrupt standing and sustained handgrip'], ans: 2, hemo: ['Squatting: ↑ Preload + ↑ Afterload', 'Handgrip: ↑↑ Afterload', 'AR ↑'], exp: 'Early diastolic decrescendo murmur at LSB + Marfan = AR. BOTH Squatting and Handgrip raise aortic pressure → MORE retrograde leak into the LV → louder AR murmur.' },
+      { id: 7, type: 'vignette', tag: 'Vignette · Passive Leg Raise', fa: 'FA27 p. 294', q: 'A supine patient has a systolic murmur that DECREASES when the examiner passively lifts both legs to 45 degrees. Which two diagnoses fit this response?', opts: ['Aortic stenosis and mitral regurgitation', 'Tricuspid regurgitation and VSD', 'Hypertrophic cardiomyopathy (HCM) and mitral valve prolapse (MVP)', 'Aortic regurgitation and mitral stenosis', 'Pulmonic stenosis and atrial septal defect'], ans: 2, hemo: ['Passive Leg Raise: ↑ Preload', '↑ LV Volume', 'HCM & MVP ↓'], exp: 'Passive leg raise increases venous return (↑ preload). Almost all valvular murmurs increase — ONLY the two LV-volume rebels (HCM & MVP) decrease.' },
+      { id: 8, type: 'vignette', tag: 'Vignette · VSD vs. AS on Handgrip', fa: 'FA27 p. 294', q: 'A child has a harsh holosystolic murmur at the left lower sternal border (VSD). How does sustained handgrip change this murmur compared with Aortic Stenosis (AS)?', opts: ['VSD increases (↑ LV→RV shunt); AS decreases (↓ LV→aorta gradient)', 'Both VSD and AS increase due to higher LV systolic pressure', 'Both VSD and AS decrease due to higher afterload', 'VSD decreases; AS increases', 'Neither changes because handgrip only alters RV preload'], ans: 0, hemo: ['Handgrip: ↑↑ Afterload', 'VSD ↑', 'AS ↓'], exp: 'Handgrip raises systemic afterload: in VSD more blood shunts left-to-right into the RV (VSD ↑), while in AS the LV-to-aorta gradient drops (AS ↓).' },
+      { id: 9, type: 'rapid', tag: 'Rapid-Fire · Inspiration', fa: 'FA27 p. 294', q: 'INSPIRATION causes which exact change in cardiac parameters?', opts: ['↑ RV preload, ↓ LV preload', '↓ RV preload, ↑ LV preload', '↓ RV & LV preload equally', '↑ RV & LV preload + ↑ LV afterload', '↑ LV afterload only'], ans: 0, hemo: ['Inspiration', '↑ RV Preload', '↓ LV Preload'], exp: 'Inspiration pulls venous blood into the right heart (↑ RV preload) while slightly pooling blood in pulmonary vessels (↓ LV preload) → Right ↑, Left ↓.' },
+      { id: 10, type: 'rapid', tag: 'Rapid-Fire · Expiration', fa: 'FA27 p. 294', q: 'Which group of murmurs INCREASES during EXPIRATION?', opts: ['Most right-sided murmurs (TR, TS, PR)', 'Most left-sided murmurs (AS, AR, MR, MS)', 'Only HCM and MVP', 'Only VSD', 'No murmurs change with expiration'], ans: 1, hemo: ['Expiration', '↑ LV Preload', 'Left Murmurs ↑'], exp: 'Expiration increases pulmonary venous return to the left heart → most left-sided murmurs INCREASE (FA27 p. 294).' },
+      { id: 11, type: 'rapid', tag: 'Rapid-Fire · Standing & Valsalva', fa: 'FA27 p. 294', q: 'Abrupt standing and the Valsalva strain phase share the EXACT same parameter change. Which one?', opts: ['↑ RV & LV preload', '↓ RV & LV preload', '↑ LV afterload only', '↑ RV preload, ↓ LV preload', '↓ LV afterload only'], ans: 1, hemo: ['Standing / Valsalva', '↓ RV & LV Preload', 'MVP & HCM ↑'], exp: 'Both reduce venous return (↓ RV & LV preload) → ONLY MVP & HCM increase; most other murmurs decrease.' },
+      { id: 12, type: 'rapid', tag: 'Rapid-Fire · Squatting Parameters', fa: 'FA27 p. 294', q: 'How does SQUATTING differ hemodynamically from PASSIVE LEG RAISE?', opts: ['Squatting increases BOTH preload AND LV afterload; passive leg raise increases preload only', 'Squatting decreases preload; passive leg raise increases preload', 'Squatting increases afterload only; passive leg raise increases both', 'They have completely opposite effects on HCM and MVP', 'Passive leg raise increases RV preload only, not LV preload'], ans: 0, hemo: ['Squatting: ↑ Preload + ↑ Afterload', 'Leg Raise: ↑ Preload'], exp: 'Squatting raises BOTH preload and afterload; passive leg raise raises preload only. Both enlarge LV volume → both decrease MVP & HCM.' },
+      { id: 13, type: 'rapid', tag: 'Rapid-Fire · Handgrip Increases', fa: 'FA27 p. 294', q: 'Which exact trio of murmurs INCREASES with sustained HANDGRIP?', opts: ['AS, HCM, MVP', 'AR, MR, VSD', 'TR, PR, PS', 'AS, MS, TS', 'HCM, MVP, AR'], ans: 1, hemo: ['Handgrip: ↑↑ Afterload', 'AR ↑', 'MR ↑', 'VSD ↑'], exp: 'Handgrip Back-Leak Trio: AR, MR, VSD all increase when systemic afterload rises.' },
+      { id: 14, type: 'rapid', tag: 'Rapid-Fire · Handgrip Decreases', fa: 'FA27 p. 294', q: 'Which exact trio of murmurs DECREASES with sustained HANDGRIP?', opts: ['AR, MR, VSD', 'TR, PR, ASD', 'MVP, HCM, AS', 'MR, MS, AS', 'VSD, MVP, AR'], ans: 2, hemo: ['Handgrip: ↑↑ Afterload', 'MVP ↓', 'HCM ↓', 'AS ↓'], exp: 'Handgrip lowers AS (↓ transaortic gradient) and lowers HCM & MVP (↑ LV volume).' },
+      { id: 15, type: 'rapid', tag: 'Rapid-Fire · MR vs. HCM', fa: 'FA27 p. 294', q: 'You hear a systolic murmur that could be either Mitral Regurgitation (MR) or HCM. Which SINGLE maneuver cleanly separates them in opposite directions?', opts: ['Abrupt standing (MR ↓, HCM ↑)', 'Squatting (MR ↑, HCM ↓)', 'Sustained handgrip (MR ↑, HCM ↓)', 'Passive leg raise (MR ↑, HCM ↓)', 'ALL of the above separate MR and HCM in opposite directions!'], ans: 4, hemo: ['MR vs HCM', 'Always Opposite!'], exp: 'Standing, Squatting, Passive Leg Raise, AND Handgrip ALL push MR and HCM in opposite directions!' },
+      { id: 16, type: 'rapid', tag: 'Rapid-Fire · AS vs. MR', fa: 'FA27 p. 294', q: 'Which maneuver moves Aortic Stenosis (AS) and Mitral Regurgitation (MR) in OPPOSITE directions?', opts: ['Abrupt standing (both decrease)', 'Valsalva strain (both decrease)', 'Passive leg raise (both increase)', 'Sustained handgrip (MR ↑, AS ↓)', 'Expiration (both increase)'], ans: 3, hemo: ['Handgrip Separates AS vs MR', 'MR ↑', 'AS ↓'], exp: 'Both AS & MR move together on preload maneuvers — ONLY Handgrip splits them (MR ↑, AS ↓)!' },
+      { id: 17, type: 'rapid', tag: 'Rapid-Fire · MVP vs. HCM', fa: 'FA27 p. 294–295', q: 'MVP and HCM move in the SAME direction on Standing, Valsalva, Squatting, Leg Raise, and Handgrip. How do you tell them apart on auscultation?', opts: ['MVP has a midsystolic click at the apex; HCM has a crescendo-decrescendo murmur at the left sternal border without a click', 'MVP radiates to the carotids; HCM is diastolic', 'MVP increases on inspiration; HCM increases on expiration', 'HCM has an opening snap; MVP is holosystolic', 'MVP increases with handgrip; HCM decreases with handgrip'], ans: 0, hemo: ['MVP = Apex + Click', 'HCM = LSB, No Click'], exp: 'MVP = apical midsystolic click + late-systolic murmur; HCM = LSB crescendo-decrescendo systolic ejection murmur without a click.' },
+      { id: 18, type: 'rapid', tag: 'Rapid-Fire · Location Match (FA27 p.294)', fa: 'FA27 p. 294', q: 'Match the classic auscultation site on FA27 Book p. 294 ("APT M"): Where is an Atrial Septal Defect (ASD) systolic ejection murmur best heard and why?', opts: ['Aortic area — increased flow across the aortic valve', 'Pulmonic area — increased blood flow across the pulmonic valve (plus fixed split S2)', 'Mitral apex — turbulent flow across the mitral leaflets', 'Right lower sternal border — systemic venous congestion', 'Carotid arteries — high-velocity left-to-right jet'], ans: 1, hemo: ['FA27 p.294 APT M', 'Pulmonic Area', 'ASD Flow Murmur'], exp: 'ASD increases RV flow across the pulmonic valve → systolic ejection murmur at the PULMONIC area (+ fixed split S2).' }
+    ];
+
+    let activeFilter = 'all', deck = [...BANK], idx = 0, answered = {}, missedIds = new Set();
+    const $ = (id) => document.getElementById(id);
+
+    $('toggleCheat').addEventListener('click', () => $('cheatSheet').classList.toggle('open'));
+    document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => rebuild(b.dataset.filter)));
+    $('shuffleBtn').addEventListener('click', () => { answered = {}; rebuild(activeFilter, true); });
+    $('prevBtn').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    $('nextBtn').addEventListener('click', () => {
+      if (!deck.length) return;
+      if (idx < deck.length - 1) { idx++; render(); }
+      else if (missedIds.size > 0 && activeFilter !== 'missed') { missedIds.forEach(id => delete answered[id]); rebuild('missed', true); }
+      else { idx = 0; render(); }
+    });
+
+    function rebuild(filter, shuffle = false) {
+      activeFilter = filter;
+      deck = filter === 'all' ? [...BANK] : (filter === 'missed' ? BANK.filter(q => missedIds.has(q.id)) : BANK.filter(q => q.type === filter));
+      if (shuffle) for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      idx = 0; render();
+    }
+
+    function render() {
+      const vals = Object.values(answered);
+      $('scoreBadge').textContent = `Score: ${vals.filter(v => v.correct).length} / ${vals.length}`;
+      $('missedCount').textContent = String(missedIds.size);
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+
+      if (!deck.length) {
+        $('qTag').textContent = 'All Clear!';
+        $('qPrompt').textContent = 'Zero missed questions right now! Switch back to All (18) or hit Shuffle.';
+        $('optionsList').innerHTML = '';
+        $('feedbackBox').classList.remove('open');
+        $('progressText').textContent = '0 / 0';
+        $('progressBar').style.width = '100%';
+        $('prevBtn').disabled = true;
+        return;
+      }
+
+      const item = deck[idx], prev = answered[item.id], letters = ['A','B','C','D','E'];
+      $('qTag').textContent = item.tag;
+      $('faTag').textContent = item.fa;
+      $('qPrompt').textContent = item.q;
+      $('progressText').textContent = `Q ${idx + 1} / ${deck.length}`;
+      $('progressBar').style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      $('prevBtn').disabled = idx === 0;
+      $('nextBtn').textContent = (idx === deck.length - 1) ? (missedIds.size > 0 && activeFilter !== 'missed' ? `Drill ${missedIds.size} Missed →` : 'Restart Set ↺') : 'Next Question →';
+
+      $('optionsList').innerHTML = '';
+      item.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        if (prev !== undefined) {
+          if (oi === item.ans) b.classList.add('right');
+          else if (oi === prev.chosen && !prev.correct) b.classList.add('wrong');
+        }
+        b.innerHTML = `<strong style="font-family:ui-monospace,monospace;">${letters[oi]}.</strong><span>${opt}</span>`;
+        b.addEventListener('click', () => {
+          if (answered[item.id] !== undefined) return;
+          const ok = oi === item.ans;
+          answered[item.id] = { chosen: oi, correct: ok };
+          if (ok) missedIds.delete(item.id); else missedIds.add(item.id);
+          render();
+        });
+        $('optionsList').appendChild(b);
+      });
+
+      if (prev !== undefined) {
+        $('feedbackBox').classList.add('open');
+        $('feedbackBox').style.borderColor = prev.correct ? 'var(--success)' : 'var(--error)';
+        $('feedbackTitle').textContent = prev.correct ? '✓ Correct!' : `✗ Missed — Correct answer is ${letters[item.ans]}`;
+        $('feedbackTitle').style.color = prev.correct ? 'var(--success)' : 'var(--error)';
+        $('hemoStrip').innerHTML = item.hemo.map(h => `<span class="chip">${h}</span>`).join('');
+        $('feedbackBody').textContent = item.exp;
+      } else {
+        $('feedbackBox').classList.remove('open');
+      }
+    }
+    render();
+  </script>
+</body>
+</html>

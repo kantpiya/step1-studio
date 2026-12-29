@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitral Valve Prolapse (MVP) in Motion — USMLE Step 1 Notebook</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --wall: #e5a3a3;
+      --wall-stroke: #b4535a;
+      --la-fill: rgba(37, 99, 235, 0.11);
+      --lv-fill: rgba(220, 38, 38, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #181b22;
+        --border: #2a2f3a;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --wall: #7f353b;
+        --wall-stroke: #d4747c;
+        --la-fill: rgba(96, 165, 250, 0.14);
+        --lv-fill: rgba(248, 113, 113, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 36px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .play-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    input[type="range"] {
+      width: 120px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+    .status-box {
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .status-box strong { color: var(--fg); }
+    .status-box span { color: var(--muted); }
+    .notes {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+    .notes h2 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+    .notes ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .notes li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+  <div class="wrap">
+    <h1>Mitral Valve Prolapse (MVP) in Motion</h1>
+    <p class="subtitle">Offline USMLE Step 1 Cardiology Studio Simulation · UW-CARD004 · First Aid 2027 Book p. 294–295</p>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button id="btn-standing">Standing / Valsalva</button>
+        <button id="btn-baseline">Baseline (Supine)</button>
+        <button id="btn-squatting">Squatting</button>
+      </div>
+      <div class="play-controls">
+        <button id="btn-play">Pause</button>
+        <label class="slider-label">
+          Systole
+          <input id="scrub" type="range" min="0" max="100" value="0" />
+        </label>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <canvas id="heartCanvas" style="height: 310px;"></canvas>
+      </div>
+      <div class="right-col">
+        <div class="panel">
+          <canvas id="traceCanvas" style="height: 235px;"></canvas>
+        </div>
+        <div id="statusBox" class="status-box"></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>High-Yield Exam Rules (Parachute Mechanism)</h2>
+      <ul>
+        <li><strong>Tissue defect:</strong> Myxomatous degeneration of the <strong>connective-tissue core</strong> of the mitral leaflets &amp; chordae (not the endocardial lining). Associated with Marfan, Ehlers-Danlos, and osteogenesis imperfecta.</li>
+        <li><strong>Standing / Valsalva (↓ LV volume):</strong> Smaller LV moves walls inward → chordae go slack <strong>earlier</strong> → <strong>earlier midsystolic click</strong> + <strong>longer</strong> late-systolic murmur.</li>
+        <li><strong>Squatting / Leg raise (↑ LV volume):</strong> Fuller LV pushes walls wider apart → chordae stay pulled <strong>taut</strong> → prolapse happens <strong>later</strong> or <strong>disappears completely</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const MODES = {
+      standing: {
+        label: 'Standing / Valsalva (↓ LV volume)',
+        startVol: 0.72,
+        endVol: 0.24,
+        critVol: 0.56,
+        summary: 'Small LV starts near threshold → chordae go slack EARLY → early CLICK + LONG regurgitant murmur.'
+      },
+      baseline: {
+        label: 'Baseline Supine (Normal LV)',
+        startVol: 0.86,
+        endVol: 0.36,
+        critVol: 0.56,
+        summary: 'LV empties past threshold mid-systole → midsystolic CLICK → short late-systolic murmur.'
+      },
+      squatting: {
+        label: 'Squatting (↑ LV volume)',
+        startVol: 1.04,
+        endVol: 0.63,
+        critVol: 0.56,
+        summary: 'Full LV pulls walls & chordae TAUT all systole → stays above threshold → NO click, murmur DISAPPEARS.'
+      }
+    };
+
+    let modeKey = 'standing';
+    let playing = true;
+    let phase = 0;
+    let lastTs = null;
+    const CYCLE_DUR = 3.2;
+
+    const heartCanvas = document.getElementById('heartCanvas');
+    const traceCanvas = document.getElementById('traceCanvas');
+    const scrub = document.getElementById('scrub');
+    const statusBox = document.getElementById('statusBox');
+    const btnPlay = document.getElementById('btn-play');
+    const modeBtns = {
+      standing: document.getElementById('btn-standing'),
+      baseline: document.getElementById('btn-baseline'),
+      squatting: document.getElementById('btn-squatting')
+    };
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function getTheme() {
+      return {
+        fg: cssVar('--fg'),
+        muted: cssVar('--muted'),
+        border: cssVar('--border'),
+        primary: cssVar('--primary'),
+        success: cssVar('--success'),
+        warning: cssVar('--warning'),
+        error: cssVar('--error'),
+        wallStroke: cssVar('--wall-stroke'),
+        chamberLA: cssVar('--la-fill'),
+        chamberLV: cssVar('--lv-fill')
+      };
+    }
+
+    function getState(mKey, ph) {
+      const m = MODES[mKey];
+      const inSystole = ph <= 1.0;
+      let vol;
+      if (inSystole) {
+        const s = 0.5 - 0.5 * Math.cos(Math.PI * ph);
+        vol = m.startVol - (m.startVol - m.endVol) * s;
+      } else {
+        const d = (ph - 1.0) / 0.45;
+        const fill = 0.5 - 0.5 * Math.cos(Math.PI * d);
+        vol = m.endVol + (m.startVol - m.endVol) * fill;
+      }
+      let clickT = null;
+      if (m.endVol < m.critVol && m.startVol > m.critVol) {
+        const ratio = (m.startVol - m.critVol) / (m.startVol - m.endVol);
+        clickT = Math.acos(1 - 2 * ratio) / Math.PI;
+      } else if (m.startVol <= m.critVol) {
+        clickT = 0.05;
+      }
+      const prolapsing = inSystole && clickT !== null && ph >= clickT;
+      const justClicked = inSystole && clickT !== null && Math.abs(ph - clickT) < 0.055;
+      const prolapseDepth = prolapsing ? Math.min(1, (ph - clickT) / 0.14) : 0;
+      return { inSystole, vol, clickT, prolapsing, justClicked, prolapseDepth, m };
+    }
+
+    function resizeCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const w = Math.round(rect.width * dpr);
+      const h = Math.round(rect.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawHeart(st, c) {
+      const r = resizeCanvas(heartCanvas);
+      if (!r) return;
+      const { ctx, w, h } = r;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const annulusY = h * 0.43;
+      const annulusHalf = Math.min(w * 0.16, 48);
+
+      const lvHalfW = Math.min(w * 0.34, 48 + st.vol * 52);
+      const lvBottomY = h * (0.76 + st.vol * 0.12);
+      const critHalfW = Math.min(w * 0.34, 48 + st.m.critVol * 52);
+
+      // Left Atrium
+      ctx.fillStyle = c.chamberLA;
+      ctx.strokeStyle = c.wallStroke;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - annulusHalf - 8, annulusY);
+      ctx.bezierCurveTo(cx - annulusHalf - 28, annulusY - 72, cx + annulusHalf + 28, annulusY - 72, cx + annulusHalf + 8, annulusY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Left Ventricle
+      ctx.fillStyle = c.chamberLV;
+      ctx.strokeStyle = c.wallStroke;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(cx - annulusHalf - 8, annulusY);
+      ctx.bezierCurveTo(cx - lvHalfW - 10, annulusY + 35, cx - lvHalfW, lvBottomY - 12, cx, lvBottomY);
+      ctx.bezierCurveTo(cx + lvHalfW, lvBottomY - 12, cx + lvHalfW + 10, annulusY + 35, cx + annulusHalf + 8, annulusY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Critical LV width dashed markers
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = c.muted;
+      ctx.lineWidth = 1.4;
+      const markerY = annulusY + 64;
+      ctx.beginPath();
+      ctx.moveTo(cx - critHalfW, markerY - 18);
+      ctx.lineTo(cx - critHalfW, markerY + 18);
+      ctx.moveTo(cx + critHalfW, markerY - 18);
+      ctx.lineTo(cx + critHalfW, markerY + 18);
+      ctx.stroke();
+      ctx.restore();
+
+      const papL = { x: cx - lvHalfW * 0.72, y: lvBottomY - 22 };
+      const papR = { x: cx + lvHalfW * 0.72, y: lvBottomY - 22 };
+
+      let tipLX, tipLY, tipRX, tipRY;
+      if (!st.inSystole) {
+        const openAmt = Math.sin(((phase - 1.0) / 0.45) * Math.PI);
+        tipLX = cx - annulusHalf * (0.25 + 0.45 * openAmt);
+        tipRX = cx + annulusHalf * (0.25 + 0.45 * openAmt);
+        tipLY = tipRY = annulusY + 10 + 24 * openAmt;
+      } else if (!st.prolapsing) {
+        tipLX = cx - 2;
+        tipRX = cx + 2;
+        tipLY = tipRY = annulusY + 6;
+      } else {
+        const d = st.prolapseDepth;
+        tipLX = cx - 2 - 5 * d;
+        tipRX = cx + 2 + 5 * d;
+        tipLY = tipRY = annulusY + 6 - 34 * d;
+      }
+
+      const drawChorda = (x1, y1, x2, y2, slackAmt) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        if (slackAmt > 0.05) {
+          ctx.quadraticCurveTo(mx + slackAmt * 14, my, x2, y2);
+        } else {
+          ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+      };
+
+      const slackLevel = st.inSystole && !st.prolapsing && st.clickT !== null
+        ? Math.max(0, 1 - (st.vol - st.m.critVol) / 0.20)
+        : 0;
+
+      ctx.lineWidth = st.justClicked ? 2.8 : 1.8;
+      ctx.strokeStyle = st.justClicked ? c.warning : (st.prolapsing ? c.error : c.success);
+      drawChorda(papL.x, papL.y, tipLX, tipLY, slackLevel * 0.6);
+      drawChorda(papL.x + 6, papL.y - 4, (cx - annulusHalf + tipLX) / 2, (annulusY + tipLY) / 2, slackLevel * 0.4);
+      drawChorda(papR.x, papR.y, tipRX, tipRY, -slackLevel * 0.6);
+      drawChorda(papR.x - 6, papR.y - 4, (cx + annulusHalf + tipRX) / 2, (annulusY + tipRY) / 2, -slackLevel * 0.4);
+
+      // Mitral leaflets
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = st.prolapsing ? c.error : c.fg;
+      ctx.beginPath();
+      ctx.moveTo(cx - annulusHalf, annulusY);
+      const ctrlLY = st.prolapsing ? annulusY - 38 * st.prolapseDepth : (annulusY + tipLY) / 2 + 4;
+      ctx.quadraticCurveTo(cx - annulusHalf * 0.5, ctrlLY, tipLX, tipLY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + annulusHalf, annulusY);
+      const ctrlRY = st.prolapsing ? annulusY - 38 * st.prolapseDepth : (annulusY + tipRY) / 2 + 4;
+      ctx.quadraticCurveTo(cx + annulusHalf * 0.5, ctrlRY, tipRX, tipRY);
+      ctx.stroke();
+
+      // Regurgitant jet
+      if (st.prolapsing && st.prolapseDepth > 0.15) {
+        const jetH = 42 * st.prolapseDepth;
+        const grad = ctx.createLinearGradient(cx, tipLY, cx, tipLY - jetH);
+        grad.addColorStop(0, 'rgba(239,68,68,0.88)');
+        grad.addColorStop(1, 'rgba(239,68,68,0.0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(tipLX, tipLY);
+        ctx.lineTo(cx - 18 * st.prolapseDepth, tipLY - jetH);
+        ctx.lineTo(cx + 18 * st.prolapseDepth, tipLY - jetH);
+        ctx.lineTo(tipRX, tipRY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fca5a5';
+        for (let k = 0; k < 5; k++) {
+          const p = ((phase * 14 + k * 0.2) % 1);
+          const py = tipLY - p * jetH;
+          const px = cx + Math.sin(k * 2.1 + p * 8) * (3 + p * 9);
+          ctx.beginPath();
+          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Clean non-overlapping status banner at top center above LA dome
+      const badgeY = 38;
+      ctx.font = 'bold 13px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      if (st.justClicked) {
+        ctx.fillStyle = c.warning;
+        ctx.fillText('SNAP! — MIDSYSTOLIC CLICK', cx, badgeY);
+      } else if (st.prolapsing) {
+        ctx.fillStyle = c.error;
+        ctx.fillText('REGURGITANT JET — MURMUR', cx, badgeY);
+      } else if (st.inSystole) {
+        ctx.fillStyle = c.success;
+        ctx.fillText('Valve Sealed (No Leak)', cx, badgeY);
+      } else {
+        ctx.fillStyle = c.muted;
+        ctx.fillText('Diastole (LV Filling)', cx, badgeY);
+      }
+
+      // Chamber labels
+      ctx.fillStyle = c.fg;
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('LA', cx - annulusHalf - 4, annulusY - 22);
+      ctx.textAlign = 'center';
+      ctx.fillText('LV', cx, lvBottomY - 22);
+
+      // Phase label top-left
+      ctx.fillStyle = c.muted;
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(st.inSystole ? 'SYSTOLE (S1 → S2)' : 'DIASTOLE (S2 → S1)', 12, 18);
+
+      // Bottom legend
+      ctx.textAlign = 'center';
+      ctx.fillText('Dashed lines = Critical LV size for prolapse', cx, h - 10);
+    }
+
+    function drawTraces(st, c) {
+      const r = resizeCanvas(traceCanvas);
+      if (!r) return;
+      const { ctx, w, h } = r;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 32, padR = 16, padT = 22;
+      const plotW = w - padL - padR;
+
+      const volTop = padT + 4;
+      const volH = h * 0.42;
+      const mapX = (t) => padL + t * plotW;
+      const mapY = (v) => volTop + volH - ((v - 0.15) / 1.0) * volH;
+
+      ctx.fillStyle = c.muted;
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('LV Volume during Systole', padL, 16);
+
+      // Critical threshold dashed line (label cleanly below line so it never collides with curve)
+      const critY = mapY(st.m.critVol);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = c.warning;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(padL, critY);
+      ctx.lineTo(w - padR, critY);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = c.warning;
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('Prolapse threshold', w - padR, critY + 14);
+
+      // Volume curve
+      ctx.strokeStyle = c.primary;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const t = i / 50;
+        const s = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        const v = st.m.startVol - (st.m.startVol - st.m.endVol) * s;
+        const x = mapX(t), y = mapY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      if (st.clickT !== null) {
+        ctx.fillStyle = c.warning;
+        ctx.beginPath();
+        ctx.arc(mapX(st.clickT), critY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Phonocardiogram
+      const phonoY = h * 0.80;
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, phonoY);
+      ctx.lineTo(w - padR, phonoY);
+      ctx.stroke();
+
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'left';
+      ctx.fillText('Heart Sounds (Phonocardiogram)', padL, phonoY - 26);
+
+      const drawSoundBar = (t, height, color, label) => {
+        const x = mapX(t);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(x, phonoY - height);
+        ctx.lineTo(x, phonoY + height * 0.55);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x, phonoY + 24);
+      };
+
+      drawSoundBar(0.02, 20, c.fg, 'S1');
+      drawSoundBar(0.98, 17, c.fg, 'S2');
+
+      if (st.clickT !== null) {
+        drawSoundBar(st.clickT, 16, c.warning, 'Click');
+        const x0 = mapX(st.clickT) + 4;
+        const x1 = mapX(0.95);
+        if (x1 > x0) {
+          ctx.fillStyle = 'rgba(239,68,68,0.22)';
+          ctx.strokeStyle = c.error;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x0, phonoY);
+          ctx.lineTo(x1, phonoY - 14);
+          ctx.lineTo(x1, phonoY + 10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          const steps = Math.max(8, Math.floor((x1 - x0) / 5));
+          for (let i = 0; i <= steps; i++) {
+            const frac = i / steps;
+            const x = x0 + frac * (x1 - x0);
+            const amp = (4 + 9 * frac) * (i % 2 === 0 ? -1 : 1);
+            if (i === 0) ctx.moveTo(x, phonoY); else ctx.lineTo(x, phonoY + amp);
+          }
+          ctx.stroke();
+          ctx.fillStyle = c.error;
+          ctx.font = '12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Murmur', (x0 + x1) / 2, phonoY + 24);
+        }
+      } else {
+        ctx.fillStyle = c.success;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Silent Systole — Click & Murmur Disappear!', (mapX(0.05) + mapX(0.95)) / 2, phonoY - 8);
+      }
+
+      if (st.inSystole) {
+        const px = mapX(phase);
+        ctx.strokeStyle = c.fg;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, volTop);
+        ctx.lineTo(px, phonoY + 14);
+        ctx.stroke();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.arc(px, mapY(st.vol), 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function updateButtons() {
+      Object.entries(modeBtns).forEach(([k, btn]) => {
+        btn.classList.toggle('active', k === modeKey);
+      });
+      const m = MODES[modeKey];
+      statusBox.innerHTML = `<strong>${m.label}:</strong> <span>${m.summary}</span>`;
+    }
+
+    function render() {
+      const c = getTheme();
+      const st = getState(modeKey, phase);
+      drawHeart(st, c);
+      drawTraces(st, c);
+    }
+
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (playing) {
+        phase = (phase + (dt / CYCLE_DUR) * 1.45) % 1.45;
+        if (phase <= 1.0) scrub.value = Math.round(phase * 100);
+      }
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    Object.entries(modeBtns).forEach(([k, btn]) => {
+      btn.addEventListener('click', () => {
+        modeKey = k;
+        phase = 0;
+        updateButtons();
+        render();
+      });
+    });
+
+    btnPlay.addEventListener('click', () => {
+      playing = !playing;
+      btnPlay.textContent = playing ? 'Pause' : 'Play';
+    });
+
+    scrub.addEventListener('input', () => {
+      playing = false;
+      btnPlay.textContent = 'Play';
+      phase = Number(scrub.value) / 100;
+      render();
+    });
+
+    window.addEventListener('resize', render);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+
+    updateButtons();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
