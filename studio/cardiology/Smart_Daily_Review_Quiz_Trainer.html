@@ -5,34 +5,41 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My UWorld Smart Review — Spaced Repetition (iPhone &amp; PC)</title>
+  <title>Smart Daily Review — 4-Tier Retention Engine (USMLE Step 1)</title>
   <style>
     :root {
       --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b;
       --primary: #2563eb; --primary-fg: #ffffff; --sec: #e2e8f0; --sec-fg: #0f172a;
-      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+      --t1: #dc2626; --t2: #d97706; --t3: #16a34a; --t4: #2563eb;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0f1115; --card: #181b22; --border: #2a2f3a; --fg: #f1f5f9; --muted: #94a3b8;
         --primary: #3b82f6; --primary-fg: #ffffff; --sec: #262b36; --sec-fg: #f1f5f9;
-        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+        --t1: #ef4444; --t2: #f59e0b; --t3: #22c55e; --t4: #60a5fa;
       }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 20px 14px 44px; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    body { margin: 0; padding: 18px 14px 44px; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 800px; margin: 0 auto; }
     .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 19px; margin: 0 0 3px; }
-    .sub { font-size: 12.5px; color: var(--muted); margin: 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    @media (max-width: 560px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .stat .val { font-size: 18px; font-weight: 800; font-family: ui-monospace, monospace; }
-    .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    button { padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    h1 { font-size: 18px; margin: 0 0 3px; }
+    .sub { font-size: 12px; color: var(--muted); margin: 0; }
+    .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 580px) { .tier-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tstat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; border-top: 3px solid var(--border); }
+    .tstat.t1 { border-top-color: var(--t1); }
+    .tstat.t2 { border-top-color: var(--t2); }
+    .tstat.t3 { border-top-color: var(--t3); }
+    .tstat.t4 { border-top-color: var(--t4); }
+    .tstat .val { font-size: 18px; font-weight: 800; font-family: ui-monospace, monospace; }
+    .tstat .lbl { font-size: 11px; font-weight: 700; }
+    .tstat .intv { font-size: 10.5px; color: var(--muted); }
+    button { padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer; }
     button.active, button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    button.warn-btn { border-color: var(--t2); color: var(--t2); }
+    button.fast-btn { border-color: var(--t4); color: var(--t4); }
     button:disabled { opacity: 0.4; cursor: default; }
     .bar-bg { width: 100%; height: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; margin: 10px 0 14px; }
     .bar-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
@@ -40,18 +47,21 @@
     .prompt { font-size: 15px; font-weight: 600; margin: 12px 0 14px; }
     .opts { display: flex; flex-direction: column; gap: 8px; }
     .opt { width: 100%; text-align: left; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 13.5px; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
-    .opt.right { border-color: var(--success); background: rgba(22,163,74,0.14); }
-    .opt.wrong { border-color: var(--error); background: rgba(220,38,38,0.14); }
+    .opt.right { border-color: var(--t3); background: rgba(22,163,74,0.14); }
+    .opt.wrong { border-color: var(--t1); background: rgba(220,38,38,0.14); }
     .fb { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; }
     .fb.open { display: block; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
     .chip { padding: 2px 8px; border-radius: 5px; background: var(--sec); color: var(--sec-fg); font-family: ui-monospace, monospace; font-size: 11.5px; }
-    .chip.weak { background: rgba(220,38,38,0.16); color: var(--error); font-weight: 700; }
-    .chip.ok { background: rgba(22,163,74,0.16); color: var(--success); font-weight: 700; }
+    .chip.T1 { background: rgba(220,38,38,0.16); color: var(--t1); font-weight: 700; }
+    .chip.T2 { background: rgba(217,119,6,0.16); color: var(--t2); font-weight: 700; }
+    .chip.T3 { background: rgba(22,163,74,0.16); color: var(--t3); font-weight: 700; }
+    .chip.T4 { background: rgba(37,99,235,0.16); color: var(--t4); font-weight: 700; }
+    .conf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .sched-list { margin-top: 16px; font-size: 12px; color: var(--muted); }
-    .sched-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-    .sched-table th, .sched-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .sched-panel { margin-top: 14px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
   </style>
 </head>
 <body>
@@ -59,36 +69,55 @@
   <div class="wrap">
     <div class="row header">
       <div>
-        <h1>My UWorld Smart Review (Spaced Repetition)</h1>
-        <p class="sub">Auto-tracks mastery on your phone (1d → 3d → 7d → 21d → 60d) — only shows what is DUE so you never redo everything daily.</p>
+        <h1>Smart Daily Review — 4-Tier Retention Engine</h1>
+        <p class="sub">Prioritizes T1 → T2 → T3 → T4 (daily cap: 12 cards). Fast-track knowns straight to 60d so you never waste reps.</p>
       </div>
-      <button id="toggleSchedule">Schedule</button>
+      <div class="row" style="gap:6px;">
+        <button id="toggleRules">4-Tier Rules</button>
+        <button id="toggleSchedule">Schedule</button>
+      </div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat"><div id="stDue" class="val" style="color:var(--primary)">0</div><div class="lbl">Due Today</div></div>
-      <div class="stat"><div id="stWeak" class="val" style="color:var(--error)">0</div><div class="lbl">Weak / Missed</div></div>
-      <div class="stat"><div id="stMastered" class="val" style="color:var(--success)">0</div><div class="lbl">Scheduled Later</div></div>
-      <div class="stat"><div id="stTotal" class="val">0</div><div class="lbl">Total Logged</div></div>
+    <div id="rulesPanel" class="card" style="display:none;margin-bottom:12px;font-size:12.5px;">
+      <strong>4-Tier Retention Criteria (USMLE Step 1)</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;">
+        <li><strong style="color:var(--t1);">T1 Critical (1d → 2d):</strong> New UWorld misses, lapsed cards, or Leeches (≥2 lapses). Needs 2 clean "Sure" passes to graduate to T2.</li>
+        <li><strong style="color:var(--t2);">T2 Active (4d → 7d):</strong> Building stability, lucky guesses, or new FA27 Cousins. Passing the 7-day gap promotes to T3.</li>
+        <li><strong style="color:var(--t3);">T3 Solid (14d → 30d):</strong> You know it well. Passing the 30-day gap promotes to T4.</li>
+        <li><strong style="color:var(--t4);">T4 Mastered (60d → Retired):</strong> Long-term maintenance only! Or tap <strong>"Know Cold → T4 (60d)"</strong> anytime to skip early tiers.</li>
+      </ul>
     </div>
 
+    <!-- 4-Tier Dashboard -->
+    <div class="tier-grid">
+      <div class="tstat t1"><div id="stT1" class="val" style="color:var(--t1)">0</div><div class="lbl">T1 Critical</div><div class="intv">1–2d · Most reps</div></div>
+      <div class="tstat t2"><div id="stT2" class="val" style="color:var(--t2)">0</div><div class="lbl">T2 Active</div><div class="intv">4–7d · Building</div></div>
+      <div class="tstat t3"><div id="stT3" class="val" style="color:var(--t3)">0</div><div class="lbl">T3 Solid</div><div class="intv">14–30d · Strong</div></div>
+      <div class="tstat t4"><div id="stT4" class="val" style="color:var(--t4)">0</div><div class="lbl">T4 Mastered</div><div class="intv">60d / Retired</div></div>
+    </div>
+
+    <!-- Filter bar -->
     <div class="row">
       <div class="row" style="gap:6px;">
         <button data-mode="due" class="mode-btn active">Due Today (<span id="cntDue">0</span>)</button>
-        <button data-mode="weak" class="mode-btn">Weak Only (<span id="cntWeak">0</span>)</button>
-        <button data-mode="fa27" class="mode-btn">FA27 Cousins (<span id="cntFA">0</span>)</button>
-        <button data-mode="all" class="mode-btn">Browse All (<span id="cntAll">0</span>)</button>
+        <button data-mode="T1" class="mode-btn">T1 (<span id="cntT1">0</span>)</button>
+        <button data-mode="T2" class="mode-btn">T2 (<span id="cntT2">0</span>)</button>
+        <button data-mode="T34" class="mode-btn">T3–T4 (<span id="cntT34">0</span>)</button>
+        <button data-mode="fa27" class="mode-btn">FA27 (<span id="cntFA">0</span>)</button>
+        <button data-mode="all" class="mode-btn">All (<span id="cntAll">0</span>)</button>
       </div>
       <span id="progressText" class="sub" style="font-family:ui-monospace,monospace;">0 / 0</span>
     </div>
 
     <div class="bar-bg"><div id="progressBar" class="bar-fill" style="width:0%"></div></div>
 
+    <!-- Quiz Card -->
     <div class="card">
       <div class="row">
         <div class="row" style="gap:6px;">
           <span id="qTag" class="chip"></span>
-          <span id="boxTag" class="chip"></span>
+          <span id="tierTag" class="chip"></span>
+          <span id="leechTag" class="chip T1" style="display:none;">LEECH</span>
         </div>
         <span id="faTag" class="sub" style="font-family:ui-monospace,monospace;"></span>
       </div>
@@ -98,6 +127,10 @@
         <div id="feedbackTitle" style="font-weight:700;"></div>
         <div id="metaStrip" class="chips"></div>
         <div id="feedbackBody"></div>
+        <div id="confActions" class="conf-actions" style="display:none;">
+          <button id="btnLucky" class="warn-btn">Actually a Lucky Guess (Keep Same Tier)</button>
+          <button id="btnFastTrack" class="fast-btn">Know Cold → Fast-Track to T4 (60d)</button>
+        </div>
       </div>
       <div class="footer">
         <button id="prevBtn">← Prev</button>
@@ -105,380 +138,78 @@
       </div>
     </div>
 
-    <div id="schedulePanel" class="card sched-list" style="display:none;">
+    <div id="schedulePanel" class="card sched-panel" style="display:none;">
       <div class="row">
-        <strong style="color:var(--fg);">Your Spaced-Repetition Schedule (Saved on This Device)</strong>
-        <button id="resetProgress" style="font-size:11.5px;color:var(--error);">Reset Progress</button>
+        <strong>4-Tier Schedule (Saved on This Device)</strong>
+        <button id="resetProgress" style="font-size:11.5px;color:var(--t1);">Reset Progress</button>
       </div>
-      <table class="sched-table">
-        <thead><tr><th>ID</th><th>Topic</th><th>Box</th><th>Next Due</th></tr></thead>
+      <table>
+        <thead><tr><th>ID</th><th>Topic</th><th>Tier</th><th>Next Due</th></tr></thead>
         <tbody id="schedBody"></tbody>
       </table>
     </div>
   </div>
 
   <script>
-    // Leitner intervals: Box 1=1d, Box 2=3d, Box 3=7d, Box 4=21d, Box 5=60d (then Retired)
-    const INTERVALS = [1, 3, 7, 21, 60];
-    const STORAGE_KEY = 'piyawat_step1_smart_srs_v1';
+    // 7-step intervals mapped to 4 Tiers:
+    // Box 1 (1d), Box 2 (2d) = T1 Critical
+    // Box 3 (4d), Box 4 (7d) = T2 Active
+    // Box 5 (14d), Box 6 (30d) = T3 Solid
+    // Box 7 (60d) = T4 Mastered -> pass retires!
+    const INTERVALS = [1, 2, 4, 7, 14, 30, 60];
+    const TIER_BASE_DAYS = { T1: 1, T2: 4, T3: 14, T4: 30 };
+    const DAILY_CAP = 12;
+    const STORAGE_KEY = 'piyawat_step1_4tier_srs_v2';
+    const LEGACY_KEY = 'piyawat_step1_smart_srs_v1';
 
-    // All 13 logged UWorld concepts (100% original paraphrased Step 1 MCQs — zero copyrighted text)
+    function boxToTier(box) {
+      if (box <= 2) return 'T1';
+      if (box <= 4) return 'T2';
+      if (box <= 6) return 'T3';
+      return 'T4';
+    }
+    const TIER_ORDER = { T1: 0, T2: 1, T3: 2, T4: 3 };
+
+    // 25 Cards (16 UWorld + 9 FA27 Cousins)
     const CARDS = [
-      {
-        id: 'UW-CARD002', sys: 'Cardiology', fa: 'FA27 p. 48–50, 304', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Lysyl Oxidase vs. Fibrillin-1 (Cystic Medial Degeneration)',
-        q: 'Rabbits fed sweet-pea toxin (beta-aminopropionitrile) develop myxomatous proteoglycan pooling in the aortic media with an intact intima, mimicking Marfan syndrome. Which enzyme + cofactor does the toxin inhibit?',
-        opts: [
-          'Fibrillin-1 — intracellular triple-helix assembly of procollagen',
-          'Lysyl oxidase (copper cofactor) — extracellular cross-linking of collagen and elastin',
-          'Prolyl hydroxylase (vitamin C cofactor) — hydroxylation inside the rough ER',
-          'Elastase — breakdown of alveolar elastic fibers',
-          'Type IV collagenase — degradation of glomerular basement membrane'
-        ],
-        ans: 1,
-        tags: ['Lysyl Oxidase (Cu²⁺)', 'Extracellular Cross-Linking', 'Marfan = Fibrillin-1'],
-        exp: 'Sweet-pea beta-aminopropionitrile inhibits copper-dependent LYSYL OXIDASE (same enzyme impaired in Menkes disease), blocking extracellular collagen/elastin cross-linking. Marfan syndrome is an autosomal dominant mutation in extracellular FIBRILLIN-1 (FBN1).'
-      },
-      {
-        id: 'UW-CARD002B', sys: 'Cardiology', fa: 'FA27 p. 48–49, 304', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Vascular (Type IV) Ehlers-Danlos vs. Type IV Collagen & Onion-Skinning',
-        q: 'A 28-year-old man with thin translucent skin dies from a ruptured cerebral berry aneurysm (vascular / type IV Ehlers-Danlos syndrome). Which structural protein is defective, and what condition instead causes "onion-skinning" hyperplastic arteriolosclerosis?',
-        opts: [
-          'Type IV collagen; Marfan syndrome',
-          'Type III collagen; malignant (severe) hypertension',
-          'Type I collagen; giant cell arteritis',
-          'Type II collagen; atherosclerosis',
-          'Fibrillin-1; false (pseudo)aneurysm'
-        ],
-        ans: 1,
-        tags: ['Type IV EDS = Type III Collagen', 'Type IV Collagen = Alport/Goodpasture', 'Onion-Skinning = Malignant HTN'],
-        exp: 'Classic name trap: Vascular (type IV) Ehlers-Danlos is a TYPE III collagen defect (blood vessels/organs). Type IV collagen is basement membrane (Alport/Goodpasture). Hyperplastic arteriolosclerosis ("onion-skinning") is caused by malignant hypertension (FA27 p. 304).'
-      },
-      {
-        id: 'UW-CARD003', sys: 'Cardiology', fa: 'FA27 p. 320', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Acute Viral Myocarditis vs. HCM Histology',
-        q: 'A 38-year-old man with 1 week of fatigue and dyspnea suffers sudden cardiac death. Myocardial H&E shows a dense sea of small dark purple interstitial mononuclear cells (lymphocytes) separating damaged myocytes. Most likely diagnosis?',
-        opts: [
-          'Hypertrophic cardiomyopathy (sarcomere mutation)',
-          'Cardiac amyloidosis',
-          'Acute viral myocarditis (e.g., Coxsackie B, adenovirus)',
-          'Congenital long QT syndrome',
-          'Healed myocardial infarction'
-        ],
-        ans: 2,
-        tags: ['Dense Purple Lymphocytes + Necrosis', 'Coxsackie B / Adenovirus', 'HCM Has NO Inflammation'],
-        exp: 'Dense interstitial lymphocytic infiltrate + focal myocyte necrosis = ACUTE VIRAL MYOCARDITIS (FA27 p. 320). HCM shows swirling myofiber disarray + fibrosis with NO inflammatory infiltrate.'
-      },
-      {
-        id: 'UW-CARD003B', sys: 'Cardiology', fa: 'FA27 p. 208, 314', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Cardiac Amyloidosis vs. HCM',
-        q: 'A 74-year-old man with bilateral carpal tunnel syndrome develops restrictive heart failure, symmetrically thick ventricular walls on echo, and paradoxically LOW-voltage QRS complexes on ECG. What do you see on myocardial biopsy?',
-        opts: [
-          'Dense interstitial lymphocytic infiltrate with focal myocyte necrosis',
-          'Pale pink waxy amorphous extracellular deposits showing apple-green birefringence on Congo red',
-          'Swirling haphazard myofiber disarray with asymmetric septal hypertrophy',
-          'Noncaseating granulomas with multinucleated giant cells',
-          'Fibrofatty replacement of the right ventricular wall'
-        ],
-        ans: 1,
-        tags: ['Amyloidosis (ATTR / AL)', 'Low-Voltage ECG + Thick Walls', 'Congo Red Apple-Green'],
-        exp: 'Restrictive HF + thick stiff walls + LOW-voltage ECG (+ bilateral CTS in elderly men → wild-type ATTR) = CARDIAC AMYLOIDOSIS: pale pink amorphous extracellular deposits with apple-green birefringence under polarized Congo red.'
-      },
-      {
-        id: 'UW-CARD004', sys: 'Cardiology', fa: 'FA27 p. 294–295', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Mitral Valve Prolapse Mechanism & Maneuvers',
-        q: 'An 18-year-old healthy runner has an apical midsystolic click followed by a late-systolic murmur that disappears when she squats. Which tissue is abnormal, and what happens if she stands up abruptly?',
-        opts: [
-          'Endocardial lining; click moves LATER and murmur gets SHORTER',
-          'Connective tissue core of leaflets/chordae (myxomatous degeneration); click moves EARLIER and murmur gets LONGER',
-          'Cardiac muscle sarcomeres; murmur radiates to the carotids',
-          'Parietal pericardium; friction rub increases on inspiration',
-          'Coronary artery endothelium; murmur converts to an opening snap'
-        ],
-        ans: 1,
-        tags: ['Connective Tissue (Myxomatous)', 'Standing (↓ LV) = Earlier Click / Longer Murmur', 'Squatting (↑ LV) = Disappears'],
-        exp: 'MVP is myxomatous degeneration of the CONNECTIVE TISSUE core (not endocardial lining). Standing shrinks LV volume → chordae go slack earlier → EARLIER click + LONGER murmur. Squatting fills the LV → pulls chordae taut → murmur delays/disappears.'
-      },
-      {
-        id: 'UW-CARD005', sys: 'Cardiology', fa: 'FA27 p. 314', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'HCM Sarcomere Mutation vs. ARVC Desmosomes',
-        q: 'A 45-year-old woman collapses and dies after exertional chest pressure. Myocardial H&E shows hypertrophied pink myocytes arranged in swirling, haphazard pinwheel disarray with interstitial fibrosis and NO granulomas or lymphocytes. Underlying defect?',
-        opts: [
-          'Noncaseating granulomas (cardiac sarcoidosis)',
-          'Desmosome cell junction proteins (plakoglobin/desmoplakin — ARVC)',
-          'Autosomal dominant cardiac sarcomere proteins (beta-myosin heavy chain / MyBP-C — HCM)',
-          'Cardiac potassium ion channels (Long QT syndrome)',
-          'Amyloid fibril deposition'
-        ],
-        ans: 2,
-        tags: ['HCM = Sarcomere Mutation', 'Swirling Myofiber Disarray', 'ARVC = Desmosomes (RV Fibrofatty)'],
-        exp: 'Swirling myofiber disarray + interstitial fibrosis with no inflammation = HCM (AD sarcomere mutation: beta-myosin heavy chain or MyBP-C). ARVC is desmosome cell junctions (fibrofatty RV replacement); sarcoidosis shows noncaseating granulomas.'
-      },
-      {
-        id: 'UW-GI001', sys: 'GI / Vascular', fa: 'FA27 p. 206, 370, 393', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Hypotension & Colonic / Systemic Watershed Zones',
-        q: 'A patient in refractory septic shock dies; autopsy reveals bilateral hippocampal CA1 necrosis. Which TWO regions of the colon are classic arterial watershed zones most vulnerable to ischemic necrosis?',
-        opts: [
-          'Ileocolic junction and cecum',
-          'Hepatic flexure and ascending colon',
-          'Splenic flexure (SMA–IMA) and rectosigmoid junction (IMA–rectal)',
-          'Ascending colon and appendix',
-          'Ileocolic junction and hepatic flexure'
-        ],
-        ans: 2,
-        tags: ['Splenic Flexure (Griffith)', 'Rectosigmoid Junction (Sudeck)', 'Also: CA1, Purkinje, Liver Zone III'],
-        exp: 'The ileocolic junction, cecum, ascending colon, and hepatic flexure sit inside well-perfused SMA territory. The TWO colonic watershed zones are the SPLENIC FLEXURE (SMA–IMA) and RECTOSIGMOID JUNCTION (FA27 p. 206, 370).'
-      },
-      {
-        id: 'UW-CARD009', sys: 'Cardiology', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-29', initWeak: true,
-        topic: 'Infective Endocarditis Initiation (Fibrin Nidus vs. Immune Complexes)',
-        q: 'A patient with chronic rheumatic mitral valve scarring develops fever and blood cultures growing viridans streptococci. Which process INITIATED formation of the mitral valve vegetations?',
-        opts: [
-          'Circulating immune complex deposition on the valve leaflet',
-          'Endothelial injury triggering focal platelet adhesion and fibrin deposition (sterile nidus)',
-          'Direct bacterial invasion of intact healthy endothelium',
-          'Liquefactive necrosis caused by neutrophil infiltration',
-          'Granulomatous Aschoff body formation'
-        ],
-        ans: 1,
-        tags: ['Initiated by Platelet + Fibrin Nidus', 'Viridans Binds via Dextran', 'Immune Complexes = Osler/Roth/GN (Later)'],
-        exp: 'Endothelial disruption over a scarred valve triggers platelet adhesion + FIBRIN DEPOSITION first (sterile nidus), which oral viridans strep then colonizes via dextran. Immune complexes happen LATER (Osler nodes, Roth spots, glomerulonephritis).'
-      },
-      {
-        id: 'UW-CARD006', sys: 'Cardiology', fa: 'FA27 p. 144', initBox: 2, initDue: '2026-12-31', initWeak: false,
-        topic: 'Early Disseminated Lyme Carditis (Complete AV Block)',
-        q: 'A 36-year-old Pennsylvania forest ranger had a painless thigh rash 1 month ago and now presents with syncope, pulse 46/min, and complete AV block. Underlying cause and treatment of choice?',
-        opts: [
-          'Cardiac sarcoidosis; systemic corticosteroids',
-          'Early disseminated Borrelia burgdorferi (Lyme carditis); IV ceftriaxone + temporary pacing',
-          'Viral myocarditis (Coxsackie B); supportive care only',
-          'Long QT potassium channel mutation; beta-blocker',
-          'HCM sarcomere mutation; ICD placement'
-        ],
-        ans: 1,
-        tags: ['Borrelia burgdorferi (Ixodes)', 'Complete AV Block', 'IV Ceftriaxone'],
-        exp: 'Northeast/Midwest woods + painless erythema migrans weeks ago + AV block = Early disseminated LYME CARDITIS → hospitalize for IV ceftriaxone + temporary pacing (FA27 p. 144).'
-      },
-      {
-        id: 'UW-CARD007', sys: 'Cardiology', fa: 'FA27 p. 319, 533', initBox: 2, initDue: '2026-12-31', initWeak: false,
-        topic: 'Acute Rheumatic Fever & Sydenham Chorea',
-        q: 'A 10-year-old boy develops rapid, involuntary jerking of his face and limbs 3 months after an untreated sore throat. Which brain structure is targeted, and what is his biggest long-term complication?',
-        opts: [
-          'Substantia nigra; Parkinson disease',
-          'Basal ganglia (molecular mimicry); chronic rheumatic valvular heart disease (mitral stenosis)',
-          'Hippocampal CA1 neurons; early dementia',
-          'Synovial membranes; permanently deforming polyarthritis',
-          'Glomerular basement membrane; end-stage renal failure'
-        ],
-        ans: 1,
-        tags: ['Sydenham Chorea → Basal Ganglia', 'Early = MR, Chronic = MS', 'Non-Deforming Arthritis'],
-        exp: 'Sydenham chorea occurs 1–8 months post-GAS pharyngitis when anti-streptococcal antibodies cross-react with the BASAL GANGLIA → high risk of chronic rheumatic heart disease (mitral stenosis).'
-      },
-      {
-        id: 'UW-CARD008', sys: 'Cardiology', fa: 'FA27 p. 318–319', initBox: 2, initDue: '2026-12-31', initWeak: false,
-        topic: 'Chronic Rheumatic Valvulitis Predisposing to IE',
-        q: 'An adult immigrant with childhood rheumatic fever develops acute MR and friable mitral vegetations. What chronic change from rheumatic heart disease predisposed him to infective endocarditis?',
-        opts: [
-          'Isolated concentric LV myocardial hypertrophy',
-          'Chronic valvular inflammation, fibrosis, and scarring creating turbulent flow',
-          'Dilated cardiomyopathy myocardial thinning',
-          'Chronic pericardial effusion',
-          'Primary chordae tendineae rupture'
-        ],
-        ans: 1,
-        tags: ['Chronic Valvular Scarring → IE Risk', 'Chordal Rupture = Complication, Not Cause'],
-        exp: 'Chronic rheumatic valvulitis scars, thickens, and deforms the mitral leaflets → turbulent flow damages endothelium → predisposes to infective endocarditis. Chordal rupture is a complication of IE (or MVP), not the predisposing lesion.'
-      },
-      {
-        id: 'UW-GEN001', sys: 'Genetics', fa: 'FA27 p. 60–62, 657', initBox: 2, initDue: '2026-12-31', initWeak: false,
-        topic: 'Turner Syndrome (45,X) Cystic Hygroma & SHOX Gene Dosage',
-        q: 'A newborn girl has a posterior neck cystic hygroma, nonpitting hand/foot edema, and diminished femoral pulses (aortic coarctation). Why does 45,X cause short stature and lymphatic defects even though 46,XX females silence one X?',
-        opts: [
-          'CGG repeat hypermethylation of FMR1 on the single X chromosome',
-          'Decreased gene dosage of genes that normally ESCAPE X-inactivation (e.g., SHOX & lymphatic genes)',
-          'Partial deletion of chromosome 5p causing laryngeal maldevelopment',
-          'Trisomy 18 causing clenched overlapping fingers and omphalocele',
-          'Unbalanced Robertsonian translocation of chromosome 21'
-        ],
-        ans: 1,
-        tags: ['Turner (45,X)', 'SHOX Gene Dosage', 'Cystic Hygroma + Coarctation'],
-        exp: 'Certain genes on the inactivated X chromosome (like SHOX for height and lymphatic development genes) normally ESCAPE X-inactivation. Having only one X (45,X) causes haploinsufficiency / decreased gene dosage (FA27 p. 657).'
-      },
-      {
-        id: 'UW-CARD001', sys: 'Cardiology', fa: 'Not in FA27 (Burns p.493)', initBox: 3, initDue: '2027-01-04', initWeak: false,
-        topic: 'Lightning Injury, Lichtenberg Figures & Resuscitation Trap',
-        q: 'A hiker struck by lightning has fern-like erythematous thigh marks (Lichtenberg figures), minor arm burns, no pulse, and fixed dilated pupils. What is the correct principle?',
-        opts: [
-          'Stop CPR because fixed dilated pupils confirm irreversible brain death',
-          'Continue CPR — fixed pupils can be transient autonomic dysfunction; first-hour deaths are fatal arrhythmia or central respiratory arrest',
-          'Expect severe deep muscle burns since lightning always destroys deep tissue',
-          'Treat primarily for carbon monoxide poisoning',
-          'Perform immediate needle decompression for pulmonary barotrauma'
-        ],
-        ans: 1,
-        tags: ['Lichtenberg = Flashover Effect', 'Death: Arrhythmia / Resp Arrest', 'Do NOT Stop CPR for Dilated Pupils'],
-        exp: 'Lightning flashover sends current over skin (Lichtenberg figures → deep burns uncommon). First-hour deaths are cardiac arrhythmia or central respiratory arrest, and fixed dilated pupils can be transient autonomic dysfunction — keep resuscitating!'
-      },
+      // --- TIER 1 CRITICAL (Missed UWorld items) ---
+      { id: 'UW-CARD011', sys: 'Cardiology', fa: 'FA27 p. 304', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'AAA Chronic Transmural Inflammation vs. Aortic Dissection', q: 'A 66-year-old male smoker with hypertension has an asymptomatic pulsating central abdominal mass (infrarenal AAA). What is the primary underlying pathogenesis, and why NOT focal intimal tear or vasa vasorum endarteritis?', opts: ['Focal intimal tear forming a false lumen', 'Chronic transmural inflammation (macrophage MMPs & elastases degrading ECM elastin/collagen) + tenuous infrarenal vasa vasorum ischemia', 'Obliterative endarteritis of the vasa vasorum (3° syphilis)', 'Bacterial mycotic invasion causing painless mass', 'Neoplastic endothelial transformation (angiosarcoma)'], ans: 1, tags: ['AAA: Chronic Transmural Inflammation (MMPs)', 'Smoking #1 Risk', 'Intimal Tear = Dissection', 'Vasa Vasorum = Syphilis TAA'], exp: 'Infrarenal AAA is driven by CHRONIC TRANSMURAL INFLAMMATION (macrophage MMPs/elastases degrading elastin & collagen; FA27 p. 304). Focal intimal tear = Aortic dissection; vasa vasorum endarteritis = syphilitic THORACIC aneurysm.' },
+      { id: 'UW-CARD002', sys: 'Cardiology', fa: 'FA27 p. 48–50, 304', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Lysyl Oxidase vs. Fibrillin-1 (Cystic Medial Degeneration)', q: 'Rabbits fed sweet-pea toxin (beta-aminopropionitrile) develop myxomatous proteoglycan pooling in the aortic media with an intact intima, mimicking Marfan syndrome. Which enzyme + cofactor does the toxin inhibit?', opts: ['Fibrillin-1 — intracellular triple-helix assembly of procollagen', 'Lysyl oxidase (copper cofactor) — extracellular cross-linking of collagen and elastin', 'Prolyl hydroxylase (vitamin C cofactor) — hydroxylation inside the rough ER', 'Elastase — breakdown of alveolar elastic fibers', 'Type IV collagenase — degradation of glomerular basement membrane'], ans: 1, tags: ['Lysyl Oxidase (Cu²⁺)', 'Extracellular Cross-Linking', 'Marfan = Fibrillin-1'], exp: 'Sweet-pea beta-aminopropionitrile inhibits copper-dependent LYSYL OXIDASE (same enzyme impaired in Menkes disease), blocking extracellular collagen/elastin cross-linking. Marfan syndrome is an AD mutation in extracellular FIBRILLIN-1 (FBN1).' },
+      { id: 'UW-CARD002B', sys: 'Cardiology', fa: 'FA27 p. 48–49, 304', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Vascular (Type IV) EDS vs. Type IV Collagen & Onion-Skinning', q: 'A 28-year-old man with thin translucent skin dies from a ruptured cerebral berry aneurysm (vascular / type IV Ehlers-Danlos). Which structural protein is defective, and what condition instead causes "onion-skinning" hyperplastic arteriolosclerosis?', opts: ['Type IV collagen; Marfan syndrome', 'Type III collagen; malignant (severe) hypertension', 'Type I collagen; giant cell arteritis', 'Type II collagen; atherosclerosis', 'Fibrillin-1; false (pseudo)aneurysm'], ans: 1, tags: ['Type IV EDS = Type III Collagen', 'Type IV Collagen = Alport/Goodpasture', 'Onion-Skinning = Malignant HTN'], exp: 'Vascular (type IV) Ehlers-Danlos is a TYPE III collagen defect. Type IV collagen is basement membrane (Alport/Goodpasture). Hyperplastic arteriolosclerosis ("onion-skinning") is malignant hypertension (FA27 p. 304).' },
+      { id: 'UW-CARD003', sys: 'Cardiology', fa: 'FA27 p. 320', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Acute Viral Myocarditis vs. HCM Histology', q: 'A 38-year-old man with 1 week of fatigue and dyspnea suffers sudden cardiac death. Myocardial H&E shows a dense sea of small dark purple interstitial mononuclear cells (lymphocytes) separating damaged myocytes. Most likely diagnosis?', opts: ['Hypertrophic cardiomyopathy (sarcomere mutation)', 'Cardiac amyloidosis', 'Acute viral myocarditis (e.g., Coxsackie B, adenovirus)', 'Congenital long QT syndrome', 'Healed myocardial infarction'], ans: 2, tags: ['Dense Purple Lymphocytes + Necrosis', 'Coxsackie B / Adenovirus', 'HCM Has NO Inflammation'], exp: 'Dense interstitial lymphocytic infiltrate + focal myocyte necrosis = ACUTE VIRAL MYOCARDITIS (FA27 p. 320). HCM shows swirling myofiber disarray + fibrosis with NO inflammatory infiltrate.' },
+      { id: 'UW-CARD003B', sys: 'Cardiology', fa: 'FA27 p. 208, 314', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Cardiac Amyloidosis vs. HCM', q: 'A 74-year-old man with bilateral carpal tunnel syndrome develops restrictive heart failure, symmetrically thick ventricular walls on echo, and paradoxically LOW-voltage QRS complexes on ECG. Expected myocardial biopsy?', opts: ['Dense interstitial lymphocytic infiltrate with focal myocyte necrosis', 'Pale pink waxy amorphous extracellular deposits showing apple-green birefringence on Congo red', 'Swirling haphazard myofiber disarray with asymmetric septal hypertrophy', 'Noncaseating granulomas with multinucleated giant cells', 'Fibrofatty replacement of the right ventricular wall'], ans: 1, tags: ['Amyloidosis (ATTR / AL)', 'Low-Voltage ECG + Thick Walls', 'Congo Red Apple-Green'], exp: 'Restrictive HF + thick stiff walls + LOW-voltage ECG (+ bilateral CTS in elderly men → wild-type ATTR) = CARDIAC AMYLOIDOSIS: pale pink amorphous deposits with apple-green birefringence on polarized Congo red.' },
+      { id: 'UW-CARD004', sys: 'Cardiology', fa: 'FA27 p. 294–295', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Mitral Valve Prolapse Mechanism & Maneuvers', q: 'An 18-year-old healthy runner has an apical midsystolic click followed by a late-systolic murmur that disappears when she squats. Which tissue is abnormal, and what happens if she stands up abruptly?', opts: ['Endocardial lining; click moves LATER and murmur gets SHORTER', 'Connective tissue core of leaflets/chordae (myxomatous degeneration); click moves EARLIER and murmur gets LONGER', 'Cardiac muscle sarcomeres; murmur radiates to the carotids', 'Parietal pericardium; friction rub increases on inspiration', 'Coronary artery endothelium; murmur converts to an opening snap'], ans: 1, tags: ['Connective Tissue (Myxomatous)', 'Standing (↓ LV) = Earlier Click / Longer Murmur', 'Squatting (↑ LV) = Disappears'], exp: 'MVP is myxomatous degeneration of the CONNECTIVE TISSUE core (not endocardial lining). Standing shrinks LV → chordae slack earlier → EARLIER click + LONGER murmur. Squatting fills LV → pulls chordae taut → murmur disappears.' },
+      { id: 'UW-CARD005', sys: 'Cardiology', fa: 'FA27 p. 314', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'HCM Sarcomere Mutation vs. ARVC Desmosomes', q: 'A 45-year-old woman collapses and dies after exertional chest pressure. Myocardial H&E shows hypertrophied pink myocytes arranged in swirling pinwheel disarray with interstitial fibrosis and NO granulomas or lymphocytes. Underlying defect?', opts: ['Noncaseating granulomas (cardiac sarcoidosis)', 'Desmosome cell junction proteins (plakoglobin/desmoplakin — ARVC)', 'Autosomal dominant cardiac sarcomere proteins (beta-myosin heavy chain / MyBP-C — HCM)', 'Cardiac potassium ion channels (Long QT syndrome)', 'Amyloid fibril deposition'], ans: 2, tags: ['HCM = Sarcomere Mutation', 'Swirling Myofiber Disarray', 'ARVC = Desmosomes (RV Fibrofatty)'], exp: 'Swirling myofiber disarray + fibrosis with no inflammation = HCM (AD sarcomere mutation: beta-myosin heavy chain or MyBP-C). ARVC is desmosome junctions (fibrofatty RV); sarcoidosis shows noncaseating granulomas.' },
+      { id: 'UW-GI001', sys: 'GI / Vascular', fa: 'FA27 p. 206, 370, 393', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Hypotension & Colonic / Systemic Watershed Zones', q: 'A patient in refractory septic shock dies; autopsy reveals bilateral hippocampal CA1 necrosis. Which TWO regions of the colon are classic arterial watershed zones most vulnerable to ischemic necrosis?', opts: ['Ileocolic junction and cecum', 'Hepatic flexure and ascending colon', 'Splenic flexure (SMA–IMA) and rectosigmoid junction (IMA–rectal)', 'Ascending colon and appendix', 'Ileocolic junction and hepatic flexure'], ans: 2, tags: ['Splenic Flexure (Griffith)', 'Rectosigmoid Junction (Sudeck)', 'Also: CA1, Purkinje, Liver Zone III'], exp: 'Ileocolic junction, cecum, ascending colon, and hepatic flexure sit inside well-perfused SMA territory. The TWO colonic watershed zones are SPLENIC FLEXURE (SMA–IMA) and RECTOSIGMOID JUNCTION (FA27 p. 206, 370).' },
+      { id: 'UW-CARD009', sys: 'Cardiology', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-29', initLapses: 1, topic: 'Infective Endocarditis Initiation (Fibrin Nidus vs. Immune Complexes)', q: 'A patient with chronic rheumatic mitral valve scarring develops fever and blood cultures growing viridans streptococci. Which process INITIATED formation of the mitral valve vegetations?', opts: ['Circulating immune complex deposition on the valve leaflet', 'Endothelial injury triggering focal platelet adhesion and fibrin deposition (sterile nidus)', 'Direct bacterial invasion of intact healthy endothelium', 'Liquefactive necrosis caused by neutrophil infiltration', 'Granulomatous Aschoff body formation'], ans: 1, tags: ['Initiated by Platelet + Fibrin Nidus', 'Viridans Binds via Dextran', 'Immune Complexes = Osler/Roth/GN (Later)'], exp: 'Endothelial disruption over a scarred valve triggers platelet adhesion + FIBRIN DEPOSITION first (sterile nidus), which oral viridans strep colonizes via dextran. Immune complexes happen LATER (Osler, Roth, glomerulonephritis).' },
 
-      // --- FIRST AID 2027 HIGH-YIELD COUSIN CARDS (8) ---
-      {
-        id: 'FA27-01', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 49', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
-        topic: 'Osteogenesis Imperfecta ("BITE") vs. Menkes Disease (ATP7A)',
-        q: 'An infant has brittle "kinky" hair, hypotonia, developmental delay, and cerebral aneurysms caused by an X-linked defect in ATP7A (impaired copper absorption → low lysyl oxidase activity). Diagnosis — and what instead causes blue sclerae + multiple fractures?',
-        opts: [
-          'Wilson disease (ATP7B); Ehlers-Danlos classical type (type V collagen)',
-          'Menkes disease (ATP7A — Absent copper); Osteogenesis imperfecta (type I collagen — "BITE")',
-          'Marfan syndrome (FBN1); Scurvy (vitamin C deficiency)',
-          'Alport syndrome (type IV collagen); Achondroplasia (FGFR3)',
-          'Homocystinuria (CBS deficiency); Vascular Ehlers-Danlos (type III collagen)'
-        ],
-        ans: 1,
-        tags: ['Menkes = ATP7A (Absent Cu → ↓ Lysyl Oxidase)', 'Wilson = ATP7B (Buildup)', 'OI = Type I Collagen (BITE)'],
-        exp: 'FA27 p. 49: Menkes disease = X-linked recessive ATP7A ("Absent" copper) → ↓ lysyl oxidase → kinky hair + aneurysms. Osteogenesis imperfecta = AD COL1A1/COL1A2 (type I collagen) → can’t BITE (Bones fractures, blue I/sclerae, Teeth, Ear hearing loss).'
-      },
-      {
-        id: 'FA27-02', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 50', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
-        topic: 'Marfan Syndrome vs. Homocystinuria',
-        q: 'A tall, slender teen with arachnodactyly and pectus excavatum has intellectual disability, a history of deep vein thrombosis, and DOWNWARD/NASAL lens dislocation. Which diagnosis fits instead of Marfan syndrome?',
-        opts: [
-          'Marfan syndrome (AD, FBN1 mutation)',
-          'Homocystinuria (AR, cystathionine-beta-synthase deficiency)',
-          'Vascular Ehlers-Danlos syndrome (type III collagen)',
-          'Menkes disease (X-linked ATP7A)',
-          'Turner syndrome (45,X SHOX gene dosage)'
-        ],
-        ans: 1,
-        tags: ['Homocystinuria: AR · ↓ Intellect · Thrombosis · Down/In Lens', 'Marfan: AD · Normal Intellect · Aortic Root · Up/Out Lens'],
-        exp: 'FA27 p. 50 table: Both have tall Marfanoid habitus! Separate them cleanly: Marfan = AD, normal intellect, aortic root dilation, UPWARD/TEMPORAL lens ("Marfan fans out"). Homocystinuria = AR (CBS deficiency), ↓ intellect, THROMBOSIS, DOWNWARD/NASAL lens.'
-      },
-      {
-        id: 'FA27-03', sys: 'FA27 Cousin · Genetics', fa: 'FA27 p. 61', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
-        topic: 'Patau Syndrome (T13) & Down vs. Edwards Prenatal Screening',
-        q: 'A newborn has cleft lip/palate, holoprosencephaly, polydactyly, cutis aplasia of the scalp, and rocker-bottom feet. What is the karyotype — and how do prenatal screening markers differ in Down vs. Edwards syndrome?',
-        opts: [
-          'Trisomy 18 (Edwards); Down decreases all markers while Edwards increases hCG & inhibin',
-          'Trisomy 13 (Patau); Down has ↑ hCG & ↑ inhibin A ("hi up"), whereas in Edwards EVERY marker decreases',
-          'Trisomy 21 (Down); both Down and Edwards increase all four quad-screen markers',
-          '45,X (Turner); Patau has normal intellect with coarctation only',
-          '5p deletion (Cri-du-chat); Down decreases hCG and increases AFP'
-        ],
-        ans: 1,
-        tags: ['Patau (T13): Cleft, Holoprosencephaly, Polydactyly, Cutis Aplasia', 'Down: ↑ hCG / ↑ Inhibin', 'Edwards: ALL ↓'],
-        exp: 'FA27 p. 61: Patau (Trisomy 13) = midline defects (cleft lip/palate, holoprosencephaly, cutis aplasia) + polydactyly + rocker-bottom feet. Prenatal markers: Down = "hi up" (↑ hCG, ↑ inhibin A); Edwards (T18) = EVERY marker decreases.'
-      },
-      {
-        id: 'FA27-04', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
-        topic: 'Infective Endocarditis Microbe Associations (S. gallolyticus, HACEK, S. epidermidis)',
-        q: 'An elderly man with weight loss and iron-deficiency anemia develops subacute mitral valve endocarditis. Blood cultures grow Streptococcus gallolyticus (formerly S. bovis). What mandatory next workup is indicated?',
-        opts: [
-          'Colonoscopy — strong association with underlying colon carcinoma',
-          'Dental extraction — normal oral flora like viridans streptococci',
-          'Screening for IV drug use — right-sided tricuspid valve only',
-          'Serum ACE level — cardiac sarcoidosis granulomas',
-          'Testing for prosthetic valve biofilm — S. epidermidis only'
-        ],
-        ans: 0,
-        tags: ['S. gallolyticus (S. bovis) → Colon Cancer', 'S. epidermidis → Prosthetic Valves', 'Enterococcus → GI/GU', 'Coxiella/Bartonella → Culture-Negative'],
-        exp: 'FA27 p. 318 IE organism map: S. gallolyticus → colon cancer (do colonoscopy!); S. epidermidis → prosthetic valves/devices; Enterococcus → GI/GU procedures; HACEK → Gram-negative; Coxiella & Bartonella → culture-negative.'
-      },
-      {
-        id: 'FA27-05', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
-        topic: 'Sterile Vegetations: Libman-Sacks (SLE) vs. Marantic (NBTE)',
-        q: 'A 29-year-old woman with systemic lupus erythematosus (SLE) has sterile, warty vegetations on BOTH the atrial and ventricular surfaces of her mitral valve. Name this condition and contrast it with malignancy-associated sterile vegetations:',
-        opts: [
-          'Acute rheumatic verrucae; viridans streptococci endocarditis',
-          'Libman-Sacks endocarditis (SLE — both sides of valve); Nonbacterial thrombotic / marantic endocarditis (malignancy/hypercoagulable — sterile platelet-rich thrombi)',
-          'Löffler endocarditis; infective S. aureus endocarditis',
-          'Marantic endocarditis (SLE); Libman-Sacks (colon cancer)',
-          'Constrictive pericarditis; acute pericarditis'
-        ],
-        ans: 1,
-        tags: ['Libman-Sacks = SLE (Sterile, BOTH Sides of Valve)', 'Marantic / NBTE = Malignancy (Sterile Platelet Thrombi)'],
-        exp: 'FA27 p. 318: Both are STERILE (negative blood cultures). Libman-Sacks (SLE) produces warty vegetations on BOTH sides of the valve; Nonbacterial thrombotic (marantic) endocarditis occurs in malignancy/hypercoagulable states with sterile platelet-rich thrombi.'
-      },
-      {
-        id: 'FA27-06', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
-        topic: 'Syphilitic Heart Disease ("Tree-Bark" Aorta & 3 As)',
-        q: 'A 65-year-old man with untreated tertiary syphilis has an early diastolic decrescendo murmur at the left sternal border and a dilated ascending aorta with linear calcifications ("tree-bark" intima). What is the underlying vascular pathology?',
-        opts: [
-          'Cystic medial degeneration from fibrillin-1 mutation',
-          'Obliterative endarteritis of the vasa vasorum → aortic wall ischemia/atrophy → 3 As (Ascending aneurysm, Aortic root aneurysm, Aortic insufficiency)',
-          'Hyperplastic arteriolosclerosis ("onion-skinning") from malignant HTN',
-          'Granulomatous inflammation of the internal elastic lamina (GCA)',
-          'Atherosclerotic intimal plaque limited to the infrarenal abdominal aorta'
-        ],
-        ans: 1,
-        tags: ['3° Syphilis → Vasa Vasorum Endarteritis', '"Tree-Bark" Aorta', '3 As: Ascending, Aortic Root, Aortic Insufficiency'],
-        exp: 'FA27 p. 319: Tertiary syphilis causes obliterative endarteritis of the VASA VASORUM → ischemic weakening of the thoracic aortic wall → "tree-bark" wrinkling and the 3 As (Ascending aortic aneurysm, Aortic root aneurysm, Aortic insufficiency).'
-      },
-      {
-        id: 'FA27-07', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 1, initDue: '2026-12-31', initWeak: false, isFA: true,
-        topic: 'Acute Pericarditis vs. Constrictive Pericarditis',
-        q: 'A 32-year-old man has sharp pleuritic chest pain that improves when he leans forward, a friction rub, and diffuse ST elevations with PR depression on ECG. First-line treatment — and what finding instead points to CONSTRICTIVE pericarditis?',
-        opts: [
-          'Immediate PCI + heparin; midsystolic click disappearing on squatting',
-          'NSAID + colchicine; Kussmaul sign (↑ JVP on inspiration) + pericardial knock',
-          'High-dose IV penicillin; Aschoff bodies on biopsy',
-          'Beta-blocker + ACE inhibitor; pulsus parvus et tardus',
-          'Urgent pericardiocentesis for every case; opening snap'
-        ],
-        ans: 1,
-        tags: ['Acute Pericarditis: Diffuse ST↑ + PR↓ · Better Leaning Forward · NSAID + Colchicine', 'Constrictive: Kussmaul Sign + Knock'],
-        exp: 'FA27 p. 319: Acute pericarditis = pleuritic pain better leaning forward, diffuse ST↑ + PR↓ → first-line NSAID + colchicine. Constrictive pericarditis (rigid fibrotic/calcified pericardium) → Kussmaul sign (paradoxical ↑ JVP on inspiration) + pericardial knock.'
-      },
-      {
-        id: 'FA27-08', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 314', initBox: 1, initDue: '2026-12-31', initWeak: false, isFA: true,
-        topic: 'Takotsubo (Stress) Cardiomyopathy & Löffler Endocarditis',
-        q: 'An elderly woman develops acute chest pain and ST elevations right after the sudden death of her spouse; coronary angiography is normal, and ventriculography shows transient LV apical ballooning. Name this — and which cardiomyopathy features eosinophilic myocardial infiltrates?',
-        opts: [
-          'Dilated cardiomyopathy (TTN mutation); Cardiac amyloidosis',
-          'Takotsubo (stress) cardiomyopathy; Löffler endocarditis (restrictive cardiomyopathy)',
-          'Hypertrophic cardiomyopathy; Cardiac sarcoidosis',
-          'Acute viral myocarditis; Arrhythmogenic RV cardiomyopathy',
-          'Peripartum cardiomyopathy; Hemochromatosis'
-        ],
-        ans: 1,
-        tags: ['Takotsubo = Sympathetic Surge → LV Apical Ballooning', 'Löffler = Hypereosinophilia → Restrictive CM'],
-        exp: 'FA27 p. 314: Takotsubo ("broken heart") cardiomyopathy causes transient ventricular apical ballooning after acute sympathetic stress with clean coronaries. Löffler endocarditis is a restrictive cardiomyopathy with eosinophilic myocardial infiltrates.'
-      },
-      {
-        id: 'UW-CARD010', sys: 'Cardiology', fa: 'FA27 p. 304', initBox: 2, initDue: '2027-01-01', initWeak: false,
-        topic: 'Thoracic Aortic Aneurysm Compression Symptoms, CXR & Rupture',
-        q: 'An 80-year-old smoker with hypertension has 6 weeks of dry cough, dysphagia, and hoarseness, followed by acute chest pain, hypotension (80/60), and PEA arrest. Which nerve compression caused his hoarseness, and what are the classic CXR findings?',
-        opts: [
-          'Right phrenic nerve; diffuse bilateral Kerley B lines',
-          'Left recurrent laryngeal nerve; widened mediastinum, enlarged aortic knob, and tracheal deviation',
-          'Right vagus nerve; boot-shaped heart silhouette',
-          'Left hypoglossal nerve; rib notching on inferior borders',
-          'Left sympathetic chain; solitary cavitary lung nodule'
-        ],
-        ans: 1,
-        tags: ['TAA Compression: Left Recurrent Laryngeal (Hoarseness), Esophagus (Dysphagia)', 'CXR: Wide Mediastinum + Large Aortic Knob + Tracheal Deviation'],
-        exp: 'Expanding thoracic aortic aneurysm compresses the esophagus (dysphagia), LEFT recurrent laryngeal nerve (hoarseness), and trachea (cough) before fatal rupture. CXR shows widened mediastinum, enlarged aortic knob, and tracheal deviation (FA27 p. 304).'
-      },
-      {
-        id: 'FA27-09', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 304–305', initBox: 1, initDue: '2027-01-01', initWeak: false, isFA: true,
-        topic: 'Aortic Dissection (Stanford A vs. B) & Traumatic Aortic Rupture',
-        q: 'A 62-year-old man with chronic hypertension has sudden tearing chest pain radiating to the back, unequal arm blood pressures, and a widened mediastinum on CXR. Compare treatment for Stanford A vs. B — and where does deceleration trauma rupture the aorta?',
-        opts: [
-          'Stanford A = beta-blockers only; Stanford B = emergency surgery; rupture at aortic root',
-          'Stanford A (Ascending) = emergency surgery; Stanford B (Below left subclavian) = beta-blockers first then vasodilators; traumatic rupture at aortic isthmus (ligamentum arteriosum)',
-          'Both Stanford A and B = thrombolytics (tPA); traumatic rupture at infrarenal bifurcation',
-          'Stanford A = vasodilators alone first; traumatic rupture at celiac trunk',
-          'Stanford B = immediate pericardiocentesis; traumatic rupture at brachiocephalic origin'
-        ],
-        ans: 1,
-        tags: ['Stanford A (Ascending) → Surgery', 'Stanford B (Descending) → β-Blocker First', 'Trauma → Aortic Isthmus (Ligamentum Arteriosum)', 'AAA #1 Risk = Smoking'],
-        exp: 'FA27 p. 305: Dissection (#1 risk = HTN) → Stanford A (involves ascending aorta; risks acute AR/tamponade) requires SURGERY; Stanford B (below left subclavian) is treated medically with β-blockers first, then vasodilators. Deceleration trauma tears the aortic isthmus tethered by the ligamentum arteriosum.'
-      }
+      // --- TIER 2 ACTIVE (Correct UWorld or New FA27 Cousins) ---
+      { id: 'UW-CARD006', sys: 'Cardiology', fa: 'FA27 p. 144', initBox: 3, initDue: '2027-01-01', initLapses: 0, topic: 'Early Disseminated Lyme Carditis (Complete AV Block)', q: 'A 36-year-old Pennsylvania forest ranger had a painless thigh rash 1 month ago and now presents with syncope, pulse 46/min, and complete AV block. Underlying cause and treatment of choice?', opts: ['Cardiac sarcoidosis; systemic corticosteroids', 'Early disseminated Borrelia burgdorferi (Lyme carditis); IV ceftriaxone + temporary pacing', 'Viral myocarditis (Coxsackie B); supportive care only', 'Long QT potassium channel mutation; beta-blocker', 'HCM sarcomere mutation; ICD placement'], ans: 1, tags: ['Borrelia burgdorferi (Ixodes)', 'Complete AV Block', 'IV Ceftriaxone'], exp: 'Northeast/Midwest woods + painless erythema migrans weeks ago + AV block = Early disseminated LYME CARDITIS → IV ceftriaxone + temporary pacing (FA27 p. 144).' },
+      { id: 'UW-CARD007', sys: 'Cardiology', fa: 'FA27 p. 319, 533', initBox: 3, initDue: '2027-01-01', initLapses: 0, topic: 'Acute Rheumatic Fever & Sydenham Chorea', q: 'A 10-year-old boy develops rapid, involuntary jerking of his face and limbs 3 months after an untreated sore throat. Which brain structure is targeted, and what is his biggest long-term complication?', opts: ['Substantia nigra; Parkinson disease', 'Basal ganglia (molecular mimicry); chronic rheumatic valvular heart disease (mitral stenosis)', 'Hippocampal CA1 neurons; early dementia', 'Synovial membranes; permanently deforming polyarthritis', 'Glomerular basement membrane; end-stage renal failure'], ans: 1, tags: ['Sydenham Chorea → Basal Ganglia', 'Early = MR, Chronic = MS', 'Non-Deforming Arthritis'], exp: 'Sydenham chorea occurs 1–8 months post-GAS pharyngitis when anti-streptococcal antibodies cross-react with the BASAL GANGLIA → high risk of chronic rheumatic heart disease (mitral stenosis).' },
+      { id: 'UW-CARD008', sys: 'Cardiology', fa: 'FA27 p. 318–319', initBox: 3, initDue: '2027-01-02', initLapses: 0, topic: 'Chronic Rheumatic Valvulitis Predisposing to IE', q: 'An adult immigrant with childhood rheumatic fever develops acute MR and friable mitral vegetations. What chronic change from rheumatic heart disease predisposed him to infective endocarditis?', opts: ['Isolated concentric LV myocardial hypertrophy', 'Chronic valvular inflammation, fibrosis, and scarring creating turbulent flow', 'Dilated cardiomyopathy myocardial thinning', 'Chronic pericardial effusion', 'Primary chordae tendineae rupture'], ans: 1, tags: ['Chronic Valvular Scarring → IE Risk', 'Chordal Rupture = Complication, Not Cause'], exp: 'Chronic rheumatic valvulitis scars and deforms mitral leaflets → turbulent flow damages endothelium → predisposes to infective endocarditis. Chordal rupture is a complication of IE (or MVP), not the predisposing lesion.' },
+      { id: 'UW-GEN001', sys: 'Genetics', fa: 'FA27 p. 60–62, 657', initBox: 3, initDue: '2027-01-02', initLapses: 0, topic: 'Turner Syndrome (45,X) Cystic Hygroma & SHOX Gene Dosage', q: 'A newborn girl has a posterior neck cystic hygroma, nonpitting hand/foot edema, and diminished femoral pulses (aortic coarctation). Why does 45,X cause short stature and lymphatic defects even though 46,XX females silence one X?', opts: ['CGG repeat hypermethylation of FMR1 on the single X chromosome', 'Decreased gene dosage of genes that normally ESCAPE X-inactivation (e.g., SHOX & lymphatic genes)', 'Partial deletion of chromosome 5p causing laryngeal maldevelopment', 'Trisomy 18 causing clenched overlapping fingers and omphalocele', 'Unbalanced Robertsonian translocation of chromosome 21'], ans: 1, tags: ['Turner (45,X)', 'SHOX Gene Dosage', 'Cystic Hygroma + Coarctation'], exp: 'Genes on the inactivated X (like SHOX and lymphatic genes) normally ESCAPE X-inactivation. Having only one X (45,X) causes haploinsufficiency / decreased gene dosage (FA27 p. 657).' },
+      { id: 'UW-PATH001', sys: 'Pathology', fa: 'FA27 p. 225, 316, 304', initBox: 3, initDue: '2027-01-02', initLapses: 0, topic: 'Lipofuscin vs. Hemosiderin, Anthracosis, Glycogen & Hyaline', q: 'Autopsy of an elderly malnourished man with normal-sized heart reveals fine yellow-brown perinuclear granules inside cardiac myocytes. What process produces this pigment — and how does it differ from hemosiderin?', opts: ['Iron overload inside alveolar macrophages; hemosiderin is from lipid peroxidation', 'Free-radical lipid peroxidation (wear-and-tear lipofuscin residual bodies in heart/liver/CNS); hemosiderin is coarse iron pigment inside macrophages', 'Exogenous black carbon dust inhalation; hemosiderin forms clear vacuoles', 'Tyrosine oxidation (melanin); hemosiderin is PAS+ glassy arteriolar thickening', 'Glucose polymerization (glycogen vacuoles); hemosiderin is yellow-brown perinuclear'], ans: 1, tags: ['Lipofuscin = Lipid Peroxidation (FA27 p.225)', 'Hemosiderin = Iron in Macrophages (p.316)', 'Anthracosis = Black Carbon'], exp: 'Yellow-brown perinuclear granules in elderly/malnourished myocytes = LIPOFUSCIN (residual bodies from lipid peroxidation, FA27 p. 225). Hemosiderin = coarse iron-containing golden-brown pigment in macrophages ("HF cells", p. 316).' },
+
+      // --- TIER 3 SOLID (Fast-Tracked High-Confidence Corrects) ---
+      { id: 'UW-CARD001', sys: 'Cardiology', fa: 'Not in FA27 (Burns p.493)', initBox: 5, initDue: '2027-01-11', initLapses: 0, topic: 'Lightning Injury, Lichtenberg Figures & Resuscitation Trap', q: 'A hiker struck by lightning has fern-like erythematous thigh marks (Lichtenberg figures), minor arm burns, no pulse, and fixed dilated pupils. What is the correct principle?', opts: ['Stop CPR because fixed dilated pupils confirm irreversible brain death', 'Continue CPR — fixed pupils can be transient autonomic dysfunction; first-hour deaths are fatal arrhythmia or central respiratory arrest', 'Expect severe deep muscle burns since lightning always destroys deep tissue', 'Treat primarily for carbon monoxide poisoning', 'Perform immediate needle decompression for pulmonary barotrauma'], ans: 1, tags: ['Lichtenberg = Flashover Effect', 'Death: Arrhythmia / Resp Arrest', 'Do NOT Stop CPR for Dilated Pupils'], exp: 'Lightning flashover sends current over skin (Lichtenberg figures → deep burns uncommon). First-hour deaths are cardiac arrhythmia or central respiratory arrest, and fixed dilated pupils can be transient autonomic dysfunction — keep resuscitating!' },
+      { id: 'UW-CARD010', sys: 'Cardiology', fa: 'FA27 p. 304', initBox: 5, initDue: '2027-01-12', initLapses: 0, topic: 'Thoracic Aortic Aneurysm Compression Symptoms, CXR & Rupture', q: 'An 80-year-old smoker with hypertension has 6 weeks of dry cough, dysphagia, and hoarseness, followed by acute chest pain, hypotension (80/60), and PEA arrest. Which nerve caused hoarseness, and what are the classic CXR findings?', opts: ['Right phrenic nerve; diffuse bilateral Kerley B lines', 'Left recurrent laryngeal nerve; widened mediastinum, enlarged aortic knob, and tracheal deviation', 'Right vagus nerve; boot-shaped heart silhouette', 'Left hypoglossal nerve; rib notching on inferior borders', 'Left sympathetic chain; solitary cavitary lung nodule'], ans: 1, tags: ['TAA Compression: Left Recurrent Laryngeal (Hoarseness), Esophagus (Dysphagia)', 'CXR: Wide Mediastinum + Large Aortic Knob + Tracheal Deviation'], exp: 'Expanding TAA compresses esophagus (dysphagia), LEFT recurrent laryngeal nerve (hoarseness), and trachea (cough) before fatal rupture. CXR shows widened mediastinum, enlarged aortic knob, and tracheal deviation (FA27 p. 304).' },
+
+      // --- FA27 COUSINS (Tier 2 Active, Staggered Dec 29 - Jan 2) ---
+      { id: 'FA27-01', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 49', initBox: 3, initDue: '2026-12-29', initLapses: 0, isFA: true, topic: 'Osteogenesis Imperfecta ("BITE") vs. Menkes Disease (ATP7A)', q: 'An infant has brittle "kinky" hair, hypotonia, developmental delay, and cerebral aneurysms caused by an X-linked defect in ATP7A (absent copper → low lysyl oxidase). Diagnosis — and what instead causes blue sclerae + multiple fractures?', opts: ['Wilson disease (ATP7B); Ehlers-Danlos classical type (type V collagen)', 'Menkes disease (ATP7A — Absent copper); Osteogenesis imperfecta (type I collagen — "BITE")', 'Marfan syndrome (FBN1); Scurvy (vitamin C deficiency)', 'Alport syndrome (type IV collagen); Achondroplasia (FGFR3)', 'Homocystinuria (CBS deficiency); Vascular Ehlers-Danlos (type III collagen)'], ans: 1, tags: ['Menkes = ATP7A (Absent Cu → ↓ Lysyl Oxidase)', 'Wilson = ATP7B (Buildup)', 'OI = Type I Collagen (BITE)'], exp: 'FA27 p. 49: Menkes = X-linked ATP7A ("Absent" copper) → ↓ lysyl oxidase → kinky hair + aneurysms. Osteogenesis imperfecta = AD type I collagen → can’t BITE (Bones fractures, blue I/sclerae, Teeth, Ear hearing loss).' },
+      { id: 'FA27-02', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 50', initBox: 3, initDue: '2026-12-29', initLapses: 0, isFA: true, topic: 'Marfan Syndrome vs. Homocystinuria', q: 'A tall, slender teen with arachnodactyly and pectus excavatum has intellectual disability, a history of deep vein thrombosis, and DOWNWARD/NASAL lens dislocation. Which diagnosis fits instead of Marfan syndrome?', opts: ['Marfan syndrome (AD, FBN1 mutation)', 'Homocystinuria (AR, cystathionine-beta-synthase deficiency)', 'Vascular Ehlers-Danlos syndrome (type III collagen)', 'Menkes disease (X-linked ATP7A)', 'Turner syndrome (45,X SHOX gene dosage)'], ans: 1, tags: ['Homocystinuria: AR · ↓ Intellect · Thrombosis · Down/In Lens', 'Marfan: AD · Normal Intellect · Aortic Root · Up/Out Lens'], exp: 'FA27 p. 50 table: Marfan = AD, normal intellect, aortic root dilation, UPWARD/TEMPORAL lens ("Marfan fans out"). Homocystinuria = AR (CBS deficiency), ↓ intellect, THROMBOSIS, DOWNWARD/NASAL lens.' },
+      { id: 'FA27-03', sys: 'FA27 Cousin · Genetics', fa: 'FA27 p. 61', initBox: 3, initDue: '2026-12-29', initLapses: 0, isFA: true, topic: 'Patau Syndrome (T13) & Down vs. Edwards Prenatal Screening', q: 'A newborn has cleft lip/palate, holoprosencephaly, polydactyly, cutis aplasia of the scalp, and rocker-bottom feet. What is the karyotype — and how do prenatal screening markers differ in Down vs. Edwards syndrome?', opts: ['Trisomy 18 (Edwards); Down decreases all markers while Edwards increases hCG & inhibin', 'Trisomy 13 (Patau); Down has ↑ hCG & ↑ inhibin A ("hi up"), whereas in Edwards EVERY marker decreases', 'Trisomy 21 (Down); both Down and Edwards increase all four quad-screen markers', '45,X (Turner); Patau has normal intellect with coarctation only', '5p deletion (Cri-du-chat); Down decreases hCG and increases AFP'], ans: 1, tags: ['Patau (T13): Cleft, Holoprosencephaly, Polydactyly, Cutis Aplasia', 'Down: ↑ hCG / ↑ Inhibin', 'Edwards: ALL ↓'], exp: 'FA27 p. 61: Patau (T13) = midline defects (cleft, holoprosencephaly, cutis aplasia) + polydactyly + rocker-bottom feet. Prenatal markers: Down = "hi up" (↑ hCG, ↑ inhibin A); Edwards (T18) = EVERY marker decreases.' },
+      { id: 'FA27-04', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 3, initDue: '2026-12-30', initLapses: 0, isFA: true, topic: 'IE Microbe Associations (S. gallolyticus, HACEK, S. epidermidis)', q: 'An elderly man with weight loss and iron-deficiency anemia develops subacute mitral valve endocarditis. Blood cultures grow Streptococcus gallolyticus (formerly S. bovis). What mandatory next workup is indicated?', opts: ['Colonoscopy — strong association with underlying colon carcinoma', 'Dental extraction — normal oral flora like viridans streptococci', 'Screening for IV drug use — right-sided tricuspid valve only', 'Serum ACE level — cardiac sarcoidosis granulomas', 'Testing for prosthetic valve biofilm — S. epidermidis only'], ans: 0, tags: ['S. gallolyticus (S. bovis) → Colon Cancer', 'S. epidermidis → Prosthetic Valves', 'Enterococcus → GI/GU', 'Coxiella/Bartonella → Culture-Negative'], exp: 'FA27 p. 318: S. gallolyticus → colon cancer (colonoscopy!); S. epidermidis → prosthetic valves; Enterococcus → GI/GU procedures; HACEK → Gram-negative; Coxiella & Bartonella → culture-negative.' },
+      { id: 'FA27-05', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 3, initDue: '2026-12-30', initLapses: 0, isFA: true, topic: 'Sterile Vegetations: Libman-Sacks (SLE) vs. Marantic (NBTE)', q: 'A 29-year-old woman with SLE has sterile, warty vegetations on BOTH the atrial and ventricular surfaces of her mitral valve. Name this condition and contrast it with malignancy-associated sterile vegetations:', opts: ['Acute rheumatic verrucae; viridans streptococci endocarditis', 'Libman-Sacks endocarditis (SLE — both sides of valve); Nonbacterial thrombotic / marantic endocarditis (malignancy/hypercoagulable — sterile platelet-rich thrombi)', 'Löffler endocarditis; infective S. aureus endocarditis', 'Marantic endocarditis (SLE); Libman-Sacks (colon cancer)', 'Constrictive pericarditis; acute pericarditis'], ans: 1, tags: ['Libman-Sacks = SLE (Sterile, BOTH Sides)', 'Marantic / NBTE = Malignancy (Sterile Platelet Thrombi)'], exp: 'FA27 p. 318: Both are STERILE. Libman-Sacks (SLE) = warty vegetations on BOTH sides of the valve; Nonbacterial thrombotic (marantic) endocarditis = malignancy/hypercoagulable sterile platelet-rich thrombi.' },
+      { id: 'FA27-06', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 3, initDue: '2026-12-30', initLapses: 0, isFA: true, topic: 'Syphilitic Heart Disease ("Tree-Bark" Aorta & 3 As)', q: 'A 65-year-old man with untreated tertiary syphilis has an early diastolic decrescendo murmur at the left sternal border and a dilated ascending aorta with linear calcifications ("tree-bark" intima). Underlying pathology?', opts: ['Cystic medial degeneration from fibrillin-1 mutation', 'Obliterative endarteritis of the vasa vasorum → aortic wall ischemia/atrophy → 3 As (Ascending aneurysm, Aortic root aneurysm, Aortic insufficiency)', 'Hyperplastic arteriolosclerosis ("onion-skinning") from malignant HTN', 'Granulomatous inflammation of the internal elastic lamina (GCA)', 'Atherosclerotic intimal plaque limited to the infrarenal abdominal aorta'], ans: 1, tags: ['3° Syphilis → Vasa Vasorum Endarteritis', '"Tree-Bark" Aorta', '3 As: Ascending, Root, Insufficiency'], exp: 'FA27 p. 319: Tertiary syphilis causes obliterative endarteritis of the VASA VASORUM → ischemic weakening of thoracic aorta → "tree-bark" wrinkling + 3 As (Ascending aneurysm, Aortic root aneurysm, Aortic insufficiency).' },
+      { id: 'FA27-07', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 3, initDue: '2026-12-31', initLapses: 0, isFA: true, topic: 'Acute Pericarditis vs. Constrictive Pericarditis', q: 'A 32-year-old man has sharp pleuritic chest pain better leaning forward, a friction rub, and diffuse ST elevations with PR depression on ECG. First-line treatment — and what finding instead points to CONSTRICTIVE pericarditis?', opts: ['Immediate PCI + heparin; midsystolic click disappearing on squatting', 'NSAID + colchicine; Kussmaul sign (↑ JVP on inspiration) + pericardial knock', 'High-dose IV penicillin; Aschoff bodies on biopsy', 'Beta-blocker + ACE inhibitor; pulsus parvus et tardus', 'Urgent pericardiocentesis for every case; opening snap'], ans: 1, tags: ['Acute Pericarditis: Diffuse ST↑ + PR↓ · NSAID + Colchicine', 'Constrictive: Kussmaul Sign + Knock'], exp: 'FA27 p. 319: Acute pericarditis = diffuse ST↑ + PR↓, better leaning forward → NSAID + colchicine. Constrictive pericarditis (rigid fibrotic/calcified pericardium) → Kussmaul sign (↑ JVP on inspiration) + pericardial knock.' },
+      { id: 'FA27-08', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 314', initBox: 3, initDue: '2026-12-31', initLapses: 0, isFA: true, topic: 'Takotsubo (Stress) Cardiomyopathy & Löffler Endocarditis', q: 'An elderly woman develops acute chest pain and ST elevations right after her spouse dies; coronaries are normal, and echo shows transient LV apical ballooning. Name this — and which cardiomyopathy has eosinophilic infiltrates?', opts: ['Dilated cardiomyopathy (TTN mutation); Cardiac amyloidosis', 'Takotsubo (stress) cardiomyopathy; Löffler endocarditis (restrictive cardiomyopathy)', 'Hypertrophic cardiomyopathy; Cardiac sarcoidosis', 'Acute viral myocarditis; Arrhythmogenic RV cardiomyopathy', 'Peripartum cardiomyopathy; Hemochromatosis'], ans: 1, tags: ['Takotsubo = Sympathetic Surge → LV Apical Ballooning', 'Löffler = Hypereosinophilia → Restrictive CM'], exp: 'FA27 p. 314: Takotsubo ("broken heart") causes transient LV apical ballooning after sympathetic surge with clean coronaries. Löffler endocarditis is a restrictive cardiomyopathy with eosinophilic myocardial infiltrates.' },
+      { id: 'FA27-09', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 304–305', initBox: 3, initDue: '2027-01-01', initLapses: 0, isFA: true, topic: 'Aortic Dissection (Stanford A vs. B) & Traumatic Aortic Rupture', q: 'A 62-year-old man with chronic HTN has sudden tearing chest pain radiating to the back, unequal arm BPs, and widened mediastinum on CXR. Compare treatment for Stanford A vs. B — and where does deceleration trauma rupture the aorta?', opts: ['Stanford A = beta-blockers only; Stanford B = emergency surgery; rupture at aortic root', 'Stanford A (Ascending) = emergency surgery; Stanford B (Below left subclavian) = beta-blockers first then vasodilators; traumatic rupture at aortic isthmus (ligamentum arteriosum)', 'Both Stanford A and B = thrombolytics (tPA); traumatic rupture at infrarenal bifurcation', 'Stanford A = vasodilators alone first; traumatic rupture at celiac trunk', 'Stanford B = immediate pericardiocentesis; traumatic rupture at brachiocephalic origin'], ans: 1, tags: ['Stanford A (Ascending) → Surgery', 'Stanford B (Descending) → β-Blocker First', 'Trauma → Aortic Isthmus'], exp: 'FA27 p. 305: Dissection (#1 risk = HTN) → Stanford A (ascending) requires SURGERY; Stanford B (below left subclavian) = β-blockers first, then vasodilators. Deceleration trauma tears the aortic isthmus (ligamentum arteriosum).' }
     ];
 
     function todayISO() {
       const d = new Date();
-      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function addDaysISO(baseISO, days) {
       const [y, m, d] = baseISO.split('-').map(Number);
       const dt = new Date(y, m - 1, d + days);
@@ -487,10 +218,20 @@
 
     function loadProgress() {
       let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        // One-time gentle migration from v1 storage if v2 is empty
+        if (!Object.keys(saved).length) {
+          const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}');
+          Object.entries(old).forEach(([k, v]) => {
+            const mappedBox = v.box === 1 ? 1 : (v.box === 2 ? 3 : (v.box === 3 ? 5 : 7));
+            saved[k] = { box: mappedBox, due: v.due, lapses: v.lapses || 0, retired: !!v.retired };
+          });
+        }
+      } catch (e) {}
       const out = {};
       CARDS.forEach(c => {
-        out[c.id] = saved[c.id] || { box: c.initBox, due: c.initDue, weak: c.initWeak, lapses: c.initWeak ? 1 : 0, retired: false };
+        out[c.id] = saved[c.id] || { box: c.initBox, due: c.initDue, lapses: c.initLapses || 0, retired: false };
       });
       return out;
     }
@@ -500,10 +241,7 @@
     }
 
     let progress = loadProgress();
-    let mode = 'due';
-    let deck = [];
-    let idx = 0;
-    let sessionAnswers = {};
+    let mode = 'due', deck = [], idx = 0, sessionAnswers = {};
     const $ = (id) => document.getElementById(id);
 
     function isDue(id) {
@@ -511,55 +249,109 @@
       return !p.retired && p.due <= todayISO();
     }
 
+    function sortPriority(a, b) {
+      const pa = progress[a.id], pb = progress[b.id];
+      const ta = TIER_ORDER[boxToTier(pa.box)], tb = TIER_ORDER[boxToTier(pb.box)];
+      if (ta !== tb) return ta - tb; // T1 -> T2 -> T3 -> T4
+      const la = pa.lapses >= 2 ? 0 : 1, lb = pb.lapses >= 2 ? 0 : 1;
+      if (la !== lb) return la - lb; // Leeches first
+      return pa.due.localeCompare(pb.due);
+    }
+
     function buildDeck(m) {
       mode = m;
       sessionAnswers = {};
       if (m === 'due') {
-        deck = CARDS.filter(c => isDue(c.id)).sort((a, b) => (progress[b.id].weak - progress[a.id].weak) || progress[a.id].due.localeCompare(progress[b.id].due));
-      } else if (m === 'weak') {
-        deck = CARDS.filter(c => progress[c.id].weak);
+        deck = CARDS.filter(c => isDue(c.id)).sort(sortPriority).slice(0, DAILY_CAP);
+      } else if (m === 'T1' || m === 'T2') {
+        deck = CARDS.filter(c => !progress[c.id].retired && boxToTier(progress[c.id].box) === m).sort(sortPriority);
+      } else if (m === 'T34') {
+        deck = CARDS.filter(c => progress[c.id].retired || ['T3', 'T4'].includes(boxToTier(progress[c.id].box))).sort(sortPriority);
       } else if (m === 'fa27') {
-        deck = CARDS.filter(c => c.isFA);
+        deck = CARDS.filter(c => c.isFA).sort(sortPriority);
       } else {
-        deck = [...CARDS];
+        deck = [...CARDS].sort(sortPriority);
       }
       idx = 0;
       render();
     }
 
     function updateStats() {
-      const dueN = CARDS.filter(c => isDue(c.id)).length;
-      const weakN = CARDS.filter(c => progress[c.id].weak).length;
-      const laterN = CARDS.length - dueN;
-      $('stDue').textContent = String(dueN);
-      $('stWeak').textContent = String(weakN);
-      $('stMastered').textContent = String(laterN);
-      $('stTotal').textContent = String(CARDS.length);
-      $('cntDue').textContent = String(dueN);
-      $('cntWeak').textContent = String(weakN);
+      const counts = { T1: 0, T2: 0, T3: 0, T4: 0 };
+      CARDS.forEach(c => {
+        const p = progress[c.id];
+        if (p.retired) counts.T4++;
+        else counts[boxToTier(p.box)]++;
+      });
+      const dueAll = CARDS.filter(c => isDue(c.id)).length;
+      const dueCapped = Math.min(dueAll, DAILY_CAP);
+
+      $('stT1').textContent = String(counts.T1);
+      $('stT2').textContent = String(counts.T2);
+      $('stT3').textContent = String(counts.T3);
+      $('stT4').textContent = String(counts.T4);
+
+      $('cntDue').textContent = dueAll > DAILY_CAP ? `${dueCapped}/${dueAll}` : String(dueAll);
+      $('cntT1').textContent = String(counts.T1);
+      $('cntT2').textContent = String(counts.T2);
+      $('cntT34').textContent = String(counts.T3 + counts.T4);
       $('cntFA').textContent = String(CARDS.filter(c => c.isFA).length);
       $('cntAll').textContent = String(CARDS.length);
 
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
 
-      const tbody = $('schedBody');
-      tbody.innerHTML = CARDS.map(c => {
+      $('schedBody').innerHTML = [...CARDS].sort(sortPriority).map(c => {
         const p = progress[c.id];
-        const dueLabel = p.retired ? 'Retired ✓' : (p.due <= todayISO() ? `DUE NOW (${p.due})` : p.due);
-        const color = p.retired ? 'var(--success)' : (p.due <= todayISO() ? 'var(--error)' : 'var(--muted)');
-        return `<tr><td><strong>${c.id}</strong></td><td>${c.topic}</td><td>Box ${p.box}</td><td style="color:${color};font-family:ui-monospace,monospace;">${dueLabel}</td></tr>`;
+        const tier = p.retired ? 'T4' : boxToTier(p.box);
+        const leech = p.lapses >= 2 ? ' [LEECH]' : '';
+        const dueLabel = p.retired ? 'Retired ✓' : (p.due <= todayISO() ? `DUE (${p.due})` : p.due);
+        const dueColor = p.retired ? 'var(--t3)' : (p.due <= todayISO() ? 'var(--t1)' : 'var(--muted)');
+        return `<tr><td><strong>${c.id}</strong></td><td>${c.topic}${leech}</td><td><span class="chip ${tier}">${tier} · B${p.box}</span></td><td style="color:${dueColor};font-family:ui-monospace,monospace;">${dueLabel}</td></tr>`;
       }).join('');
+    }
+
+    function applyResult(item, chosenIdx, ok) {
+      const cur = progress[item.id];
+      const snap = { ...cur }; // snapshot in case user clicks "Lucky Guess" or "Fast-Track"
+      const curTier = boxToTier(cur.box);
+      let nextNote = '';
+      if (ok) {
+        if (cur.box >= INTERVALS.length) {
+          cur.retired = true;
+          nextNote = 'T4 Mastered → RETIRED until pre-exam sweep!';
+        } else {
+          cur.box += 1;
+          const nt = boxToTier(cur.box);
+          const wait = INTERVALS[cur.box - 1];
+          cur.due = addDaysISO(todayISO(), wait);
+          nextNote = `Promoted → ${nt} (Box ${cur.box}, next due in ${wait}d: ${cur.due})`;
+        }
+      } else {
+        const dropBox = curTier === 'T4' ? 3 : 1;
+        cur.box = dropBox;
+        const dt = boxToTier(dropBox);
+        const wait = INTERVALS[dropBox - 1];
+        cur.due = addDaysISO(todayISO(), wait);
+        cur.lapses = (cur.lapses || 0) + 1;
+        cur.retired = false;
+        nextNote = `Dropped → ${dt} (Box ${dropBox}, due in ${wait}d: ${cur.due})${cur.lapses >= 2 ? ' · LEECH: review diagram/animation!' : ''}`;
+      }
+      saveProgress(progress);
+      sessionAnswers[item.id] = { chosen: chosenIdx, correct: ok, nextNote, snap };
+      render();
     }
 
     function render() {
       updateStats();
       if (!deck.length) {
-        $('qTag').textContent = 'All Caught Up!';
-        $('boxTag').textContent = 'No Due Cards';
+        $('qTag').textContent = 'All Done Today!';
+        $('tierTag').textContent = 'On Track';
+        $('tierTag').className = 'chip T3';
+        $('leechTag').style.display = 'none';
         $('faTag').textContent = todayISO();
         $('qPrompt').textContent = mode === 'due'
-          ? 'You finished every card due today! Mastered cards stay hidden until their scheduled 3d / 7d / 21d / 60d review date so you never waste time redoing everything daily.'
-          : 'Zero weak cards left — awesome work!';
+          ? 'Zero due cards left today! Mastered T3/T4 cards stay hidden for 14–60 days so you spend your time on fresh UWorld blocks.'
+          : 'No cards currently in this tier.';
         $('optionsList').innerHTML = '';
         $('feedbackBox').classList.remove('open');
         $('progressText').textContent = '0 / 0';
@@ -571,12 +363,14 @@
 
       const item = deck[idx];
       const st = progress[item.id];
+      const tier = st.retired ? 'T4' : boxToTier(st.box);
       const ansState = sessionAnswers[item.id];
       const letters = ['A', 'B', 'C', 'D', 'E'];
 
       $('qTag').textContent = `${item.id} · ${item.sys}`;
-      $('boxTag').textContent = st.retired ? 'Retired' : `Box ${st.box}${st.weak ? ' · WEAK' : ''}`;
-      $('boxTag').className = st.weak ? 'chip weak' : 'chip';
+      $('tierTag').textContent = st.retired ? 'T4 Retired' : `${tier} · Box ${st.box}`;
+      $('tierTag').className = `chip ${tier}`;
+      $('leechTag').style.display = st.lapses >= 2 ? 'inline-block' : 'none';
       $('faTag').textContent = item.fa;
       $('qPrompt').textContent = item.q;
       $('progressText').textContent = `Q ${idx + 1} / ${deck.length}`;
@@ -596,47 +390,52 @@
         b.innerHTML = `<strong style="font-family:ui-monospace,monospace;">${letters[oi]}.</strong><span>${opt}</span>`;
         b.addEventListener('click', () => {
           if (sessionAnswers[item.id] !== undefined) return;
-          const ok = oi === item.ans;
-          const cur = progress[item.id];
-          let nextNote = '';
-          if (ok) {
-            if (cur.box >= INTERVALS.length) {
-              cur.retired = true;
-              cur.weak = false;
-              nextNote = 'RETIRED — mastered!';
-            } else {
-              cur.box += 1;
-              const wait = INTERVALS[cur.box - 1];
-              cur.due = addDaysISO(todayISO(), wait);
-              if (cur.box >= 2) cur.weak = false;
-              nextNote = `Moved to Box ${cur.box} — next review in ${wait} days (${cur.due})`;
-            }
-          } else {
-            cur.box = 1;
-            cur.due = addDaysISO(todayISO(), INTERVALS[0]);
-            cur.weak = true;
-            cur.lapses = (cur.lapses || 0) + 1;
-            cur.retired = false;
-            nextNote = `Reset to Box 1 — comes back tomorrow (${cur.due})`;
-          }
-          saveProgress(progress);
-          sessionAnswers[item.id] = { chosen: oi, correct: ok, nextNote };
-          render();
+          applyResult(item, oi, oi === item.ans);
         });
         $('optionsList').appendChild(b);
       });
 
       if (ansState !== undefined) {
         $('feedbackBox').classList.add('open');
-        $('feedbackBox').style.borderColor = ansState.correct ? 'var(--success)' : 'var(--error)';
-        $('feedbackTitle').textContent = ansState.correct ? `✓ Correct! (${ansState.nextNote})` : `✗ Missed — Correct is ${letters[item.ans]} (${ansState.nextNote})`;
-        $('feedbackTitle').style.color = ansState.correct ? 'var(--success)' : 'var(--error)';
+        $('feedbackBox').style.borderColor = ansState.correct ? 'var(--t3)' : 'var(--t1)';
+        $('feedbackTitle').textContent = ansState.correct ? `✓ Correct — ${ansState.nextNote}` : `✗ Missed (Correct: ${letters[item.ans]}) — ${ansState.nextNote}`;
+        $('feedbackTitle').style.color = ansState.correct ? 'var(--t3)' : 'var(--t1)';
         $('metaStrip').innerHTML = item.tags.map(t => `<span class="chip">${t}</span>`).join('');
         $('feedbackBody').textContent = item.exp;
+        $('confActions').style.display = ansState.correct ? 'flex' : 'none';
       } else {
         $('feedbackBox').classList.remove('open');
       }
     }
+
+    // Confidence override buttons (Lucky Guess = no promotion; Know Cold = Fast-Track to T4 60d!)
+    $('btnLucky').addEventListener('click', () => {
+      const item = deck[idx];
+      const ansState = sessionAnswers[item.id];
+      if (!item || !ansState) return;
+      const cur = progress[item.id];
+      cur.box = ansState.snap.box;
+      cur.retired = false;
+      const t = boxToTier(cur.box);
+      const wait = TIER_BASE_DAYS[t];
+      cur.due = addDaysISO(todayISO(), wait);
+      saveProgress(progress);
+      ansState.nextNote = `Lucky guess — kept in ${t} (Box ${cur.box}, repeats in ${wait}d: ${cur.due})`;
+      render();
+    });
+
+    $('btnFastTrack').addEventListener('click', () => {
+      const item = deck[idx];
+      const ansState = sessionAnswers[item.id];
+      if (!item || !ansState) return;
+      const cur = progress[item.id];
+      cur.box = 7; // T4 Mastered
+      cur.retired = false;
+      cur.due = addDaysISO(todayISO(), 60);
+      saveProgress(progress);
+      ansState.nextNote = `Fast-Tracked → T4 Mastered (next due in 60d: ${cur.due})`;
+      render();
+    });
 
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => buildDeck(b.dataset.mode)));
     $('prevBtn').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
@@ -644,13 +443,18 @@
       if (idx < deck.length - 1) { idx++; render(); }
       else { buildDeck(mode); }
     });
+    $('toggleRules').addEventListener('click', () => {
+      const p = $('rulesPanel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    });
     $('toggleSchedule').addEventListener('click', () => {
       const p = $('schedulePanel');
       p.style.display = p.style.display === 'none' ? 'block' : 'none';
     });
     $('resetProgress').addEventListener('click', () => {
-      if (confirm('Reset all spaced-repetition dates back to initial state?')) {
+      if (confirm('Reset all 4-tier retention progress back to initial state?')) {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LEGACY_KEY);
         progress = loadProgress();
         buildDeck('due');
       }
