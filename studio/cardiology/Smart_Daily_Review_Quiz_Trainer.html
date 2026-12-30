@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My UWorld Smart Review — Spaced Repetition (iPhone &amp; PC)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b;
+      --primary: #2563eb; --primary-fg: #ffffff; --sec: #e2e8f0; --sec-fg: #0f172a;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115; --card: #181b22; --border: #2a2f3a; --fg: #f1f5f9; --muted: #94a3b8;
+        --primary: #3b82f6; --primary-fg: #ffffff; --sec: #262b36; --sec-fg: #f1f5f9;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 14px 44px; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 19px; margin: 0 0 3px; }
+    .sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .stat .val { font-size: 18px; font-weight: 800; font-family: ui-monospace, monospace; }
+    .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    button { padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    button.active, button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .bar-bg { width: 100%; height: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; margin: 10px 0 14px; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .prompt { font-size: 15px; font-weight: 600; margin: 12px 0 14px; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt { width: 100%; text-align: left; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 13.5px; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
+    .opt.right { border-color: var(--success); background: rgba(22,163,74,0.14); }
+    .opt.wrong { border-color: var(--error); background: rgba(220,38,38,0.14); }
+    .fb { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; }
+    .fb.open { display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .chip { padding: 2px 8px; border-radius: 5px; background: var(--sec); color: var(--sec-fg); font-family: ui-monospace, monospace; font-size: 11.5px; }
+    .chip.weak { background: rgba(220,38,38,0.16); color: var(--error); font-weight: 700; }
+    .chip.ok { background: rgba(22,163,74,0.16); color: var(--success); font-weight: 700; }
+    .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .sched-list { margin-top: 16px; font-size: 12px; color: var(--muted); }
+    .sched-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .sched-table th, .sched-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+  <div class="wrap">
+    <div class="row header">
+      <div>
+        <h1>My UWorld Smart Review (Spaced Repetition)</h1>
+        <p class="sub">Auto-tracks mastery on your phone (1d → 3d → 7d → 21d → 60d) — only shows what is DUE so you never redo everything daily.</p>
+      </div>
+      <button id="toggleSchedule">Schedule</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div id="stDue" class="val" style="color:var(--primary)">0</div><div class="lbl">Due Today</div></div>
+      <div class="stat"><div id="stWeak" class="val" style="color:var(--error)">0</div><div class="lbl">Weak / Missed</div></div>
+      <div class="stat"><div id="stMastered" class="val" style="color:var(--success)">0</div><div class="lbl">Scheduled Later</div></div>
+      <div class="stat"><div id="stTotal" class="val">0</div><div class="lbl">Total Logged</div></div>
+    </div>
+
+    <div class="row">
+      <div class="row" style="gap:6px;">
+        <button data-mode="due" class="mode-btn active">Due Today (<span id="cntDue">0</span>)</button>
+        <button data-mode="weak" class="mode-btn">Weak Only (<span id="cntWeak">0</span>)</button>
+        <button data-mode="all" class="mode-btn">Browse All (<span id="cntAll">0</span>)</button>
+      </div>
+      <span id="progressText" class="sub" style="font-family:ui-monospace,monospace;">0 / 0</span>
+    </div>
+
+    <div class="bar-bg"><div id="progressBar" class="bar-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row" style="gap:6px;">
+          <span id="qTag" class="chip"></span>
+          <span id="boxTag" class="chip"></span>
+        </div>
+        <span id="faTag" class="sub" style="font-family:ui-monospace,monospace;"></span>
+      </div>
+      <div id="qPrompt" class="prompt"></div>
+      <div id="optionsList" class="opts"></div>
+      <div id="feedbackBox" class="fb">
+        <div id="feedbackTitle" style="font-weight:700;"></div>
+        <div id="metaStrip" class="chips"></div>
+        <div id="feedbackBody"></div>
+      </div>
+      <div class="footer">
+        <button id="prevBtn">← Prev</button>
+        <button id="nextBtn" class="primary">Next →</button>
+      </div>
+    </div>
+
+    <div id="schedulePanel" class="card sched-list" style="display:none;">
+      <div class="row">
+        <strong style="color:var(--fg);">Your Spaced-Repetition Schedule (Saved on This Device)</strong>
+        <button id="resetProgress" style="font-size:11.5px;color:var(--error);">Reset Progress</button>
+      </div>
+      <table class="sched-table">
+        <thead><tr><th>ID</th><th>Topic</th><th>Box</th><th>Next Due</th></tr></thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Leitner intervals: Box 1=1d, Box 2=3d, Box 3=7d, Box 4=21d, Box 5=60d (then Retired)
+    const INTERVALS = [1, 3, 7, 21, 60];
+    const STORAGE_KEY = 'piyawat_step1_smart_srs_v1';
+
+    // All 13 logged UWorld concepts (100% original paraphrased Step 1 MCQs — zero copyrighted text)
+    const CARDS = [
+      {
+        id: 'UW-CARD002', sys: 'Cardiology', fa: 'FA27 p. 48–50, 304', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Lysyl Oxidase vs. Fibrillin-1 (Cystic Medial Degeneration)',
+        q: 'Rabbits fed sweet-pea toxin (beta-aminopropionitrile) develop myxomatous proteoglycan pooling in the aortic media with an intact intima, mimicking Marfan syndrome. Which enzyme + cofactor does the toxin inhibit?',
+        opts: [
+          'Fibrillin-1 — intracellular triple-helix assembly of procollagen',
+          'Lysyl oxidase (copper cofactor) — extracellular cross-linking of collagen and elastin',
+          'Prolyl hydroxylase (vitamin C cofactor) — hydroxylation inside the rough ER',
+          'Elastase — breakdown of alveolar elastic fibers',
+          'Type IV collagenase — degradation of glomerular basement membrane'
+        ],
+        ans: 1,
+        tags: ['Lysyl Oxidase (Cu²⁺)', 'Extracellular Cross-Linking', 'Marfan = Fibrillin-1'],
+        exp: 'Sweet-pea beta-aminopropionitrile inhibits copper-dependent LYSYL OXIDASE (same enzyme impaired in Menkes disease), blocking extracellular collagen/elastin cross-linking. Marfan syndrome is an autosomal dominant mutation in extracellular FIBRILLIN-1 (FBN1).'
+      },
+      {
+        id: 'UW-CARD002B', sys: 'Cardiology', fa: 'FA27 p. 48–49, 304', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Vascular (Type IV) Ehlers-Danlos vs. Type IV Collagen & Onion-Skinning',
+        q: 'A 28-year-old man with thin translucent skin dies from a ruptured cerebral berry aneurysm (vascular / type IV Ehlers-Danlos syndrome). Which structural protein is defective, and what condition instead causes "onion-skinning" hyperplastic arteriolosclerosis?',
+        opts: [
+          'Type IV collagen; Marfan syndrome',
+          'Type III collagen; malignant (severe) hypertension',
+          'Type I collagen; giant cell arteritis',
+          'Type II collagen; atherosclerosis',
+          'Fibrillin-1; false (pseudo)aneurysm'
+        ],
+        ans: 1,
+        tags: ['Type IV EDS = Type III Collagen', 'Type IV Collagen = Alport/Goodpasture', 'Onion-Skinning = Malignant HTN'],
+        exp: 'Classic name trap: Vascular (type IV) Ehlers-Danlos is a TYPE III collagen defect (blood vessels/organs). Type IV collagen is basement membrane (Alport/Goodpasture). Hyperplastic arteriolosclerosis ("onion-skinning") is caused by malignant hypertension (FA27 p. 304).'
+      },
+      {
+        id: 'UW-CARD003', sys: 'Cardiology', fa: 'FA27 p. 320', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Acute Viral Myocarditis vs. HCM Histology',
+        q: 'A 38-year-old man with 1 week of fatigue and dyspnea suffers sudden cardiac death. Myocardial H&E shows a dense sea of small dark purple interstitial mononuclear cells (lymphocytes) separating damaged myocytes. Most likely diagnosis?',
+        opts: [
+          'Hypertrophic cardiomyopathy (sarcomere mutation)',
+          'Cardiac amyloidosis',
+          'Acute viral myocarditis (e.g., Coxsackie B, adenovirus)',
+          'Congenital long QT syndrome',
+          'Healed myocardial infarction'
+        ],
+        ans: 2,
+        tags: ['Dense Purple Lymphocytes + Necrosis', 'Coxsackie B / Adenovirus', 'HCM Has NO Inflammation'],
+        exp: 'Dense interstitial lymphocytic infiltrate + focal myocyte necrosis = ACUTE VIRAL MYOCARDITIS (FA27 p. 320). HCM shows swirling myofiber disarray + fibrosis with NO inflammatory infiltrate.'
+      },
+      {
+        id: 'UW-CARD003B', sys: 'Cardiology', fa: 'FA27 p. 208, 314', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Cardiac Amyloidosis vs. HCM',
+        q: 'A 74-year-old man with bilateral carpal tunnel syndrome develops restrictive heart failure, symmetrically thick ventricular walls on echo, and paradoxically LOW-voltage QRS complexes on ECG. What do you see on myocardial biopsy?',
+        opts: [
+          'Dense interstitial lymphocytic infiltrate with focal myocyte necrosis',
+          'Pale pink waxy amorphous extracellular deposits showing apple-green birefringence on Congo red',
+          'Swirling haphazard myofiber disarray with asymmetric septal hypertrophy',
+          'Noncaseating granulomas with multinucleated giant cells',
+          'Fibrofatty replacement of the right ventricular wall'
+        ],
+        ans: 1,
+        tags: ['Amyloidosis (ATTR / AL)', 'Low-Voltage ECG + Thick Walls', 'Congo Red Apple-Green'],
+        exp: 'Restrictive HF + thick stiff walls + LOW-voltage ECG (+ bilateral CTS in elderly men → wild-type ATTR) = CARDIAC AMYLOIDOSIS: pale pink amorphous extracellular deposits with apple-green birefringence under polarized Congo red.'
+      },
+      {
+        id: 'UW-CARD004', sys: 'Cardiology', fa: 'FA27 p. 294–295', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Mitral Valve Prolapse Mechanism & Maneuvers',
+        q: 'An 18-year-old healthy runner has an apical midsystolic click followed by a late-systolic murmur that disappears when she squats. Which tissue is abnormal, and what happens if she stands up abruptly?',
+        opts: [
+          'Endocardial lining; click moves LATER and murmur gets SHORTER',
+          'Connective tissue core of leaflets/chordae (myxomatous degeneration); click moves EARLIER and murmur gets LONGER',
+          'Cardiac muscle sarcomeres; murmur radiates to the carotids',
+          'Parietal pericardium; friction rub increases on inspiration',
+          'Coronary artery endothelium; murmur converts to an opening snap'
+        ],
+        ans: 1,
+        tags: ['Connective Tissue (Myxomatous)', 'Standing (↓ LV) = Earlier Click / Longer Murmur', 'Squatting (↑ LV) = Disappears'],
+        exp: 'MVP is myxomatous degeneration of the CONNECTIVE TISSUE core (not endocardial lining). Standing shrinks LV volume → chordae go slack earlier → EARLIER click + LONGER murmur. Squatting fills the LV → pulls chordae taut → murmur delays/disappears.'
+      },
+      {
+        id: 'UW-CARD005', sys: 'Cardiology', fa: 'FA27 p. 314', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'HCM Sarcomere Mutation vs. ARVC Desmosomes',
+        q: 'A 45-year-old woman collapses and dies after exertional chest pressure. Myocardial H&E shows hypertrophied pink myocytes arranged in swirling, haphazard pinwheel disarray with interstitial fibrosis and NO granulomas or lymphocytes. Underlying defect?',
+        opts: [
+          'Noncaseating granulomas (cardiac sarcoidosis)',
+          'Desmosome cell junction proteins (plakoglobin/desmoplakin — ARVC)',
+          'Autosomal dominant cardiac sarcomere proteins (beta-myosin heavy chain / MyBP-C — HCM)',
+          'Cardiac potassium ion channels (Long QT syndrome)',
+          'Amyloid fibril deposition'
+        ],
+        ans: 2,
+        tags: ['HCM = Sarcomere Mutation', 'Swirling Myofiber Disarray', 'ARVC = Desmosomes (RV Fibrofatty)'],
+        exp: 'Swirling myofiber disarray + interstitial fibrosis with no inflammation = HCM (AD sarcomere mutation: beta-myosin heavy chain or MyBP-C). ARVC is desmosome cell junctions (fibrofatty RV replacement); sarcoidosis shows noncaseating granulomas.'
+      },
+      {
+        id: 'UW-GI001', sys: 'GI / Vascular', fa: 'FA27 p. 206, 370, 393', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Hypotension & Colonic / Systemic Watershed Zones',
+        q: 'A patient in refractory septic shock dies; autopsy reveals bilateral hippocampal CA1 necrosis. Which TWO regions of the colon are classic arterial watershed zones most vulnerable to ischemic necrosis?',
+        opts: [
+          'Ileocolic junction and cecum',
+          'Hepatic flexure and ascending colon',
+          'Splenic flexure (SMA–IMA) and rectosigmoid junction (IMA–rectal)',
+          'Ascending colon and appendix',
+          'Ileocolic junction and hepatic flexure'
+        ],
+        ans: 2,
+        tags: ['Splenic Flexure (Griffith)', 'Rectosigmoid Junction (Sudeck)', 'Also: CA1, Purkinje, Liver Zone III'],
+        exp: 'The ileocolic junction, cecum, ascending colon, and hepatic flexure sit inside well-perfused SMA territory. The TWO colonic watershed zones are the SPLENIC FLEXURE (SMA–IMA) and RECTOSIGMOID JUNCTION (FA27 p. 206, 370).'
+      },
+      {
+        id: 'UW-CARD009', sys: 'Cardiology', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-29', initWeak: true,
+        topic: 'Infective Endocarditis Initiation (Fibrin Nidus vs. Immune Complexes)',
+        q: 'A patient with chronic rheumatic mitral valve scarring develops fever and blood cultures growing viridans streptococci. Which process INITIATED formation of the mitral valve vegetations?',
+        opts: [
+          'Circulating immune complex deposition on the valve leaflet',
+          'Endothelial injury triggering focal platelet adhesion and fibrin deposition (sterile nidus)',
+          'Direct bacterial invasion of intact healthy endothelium',
+          'Liquefactive necrosis caused by neutrophil infiltration',
+          'Granulomatous Aschoff body formation'
+        ],
+        ans: 1,
+        tags: ['Initiated by Platelet + Fibrin Nidus', 'Viridans Binds via Dextran', 'Immune Complexes = Osler/Roth/GN (Later)'],
+        exp: 'Endothelial disruption over a scarred valve triggers platelet adhesion + FIBRIN DEPOSITION first (sterile nidus), which oral viridans strep then colonizes via dextran. Immune complexes happen LATER (Osler nodes, Roth spots, glomerulonephritis).'
+      },
+      {
+        id: 'UW-CARD006', sys: 'Cardiology', fa: 'FA27 p. 144', initBox: 2, initDue: '2026-12-31', initWeak: false,
+        topic: 'Early Disseminated Lyme Carditis (Complete AV Block)',
+        q: 'A 36-year-old Pennsylvania forest ranger had a painless thigh rash 1 month ago and now presents with syncope, pulse 46/min, and complete AV block. Underlying cause and treatment of choice?',
+        opts: [
+          'Cardiac sarcoidosis; systemic corticosteroids',
+          'Early disseminated Borrelia burgdorferi (Lyme carditis); IV ceftriaxone + temporary pacing',
+          'Viral myocarditis (Coxsackie B); supportive care only',
+          'Long QT potassium channel mutation; beta-blocker',
+          'HCM sarcomere mutation; ICD placement'
+        ],
+        ans: 1,
+        tags: ['Borrelia burgdorferi (Ixodes)', 'Complete AV Block', 'IV Ceftriaxone'],
+        exp: 'Northeast/Midwest woods + painless erythema migrans weeks ago + AV block = Early disseminated LYME CARDITIS → hospitalize for IV ceftriaxone + temporary pacing (FA27 p. 144).'
+      },
+      {
+        id: 'UW-CARD007', sys: 'Cardiology', fa: 'FA27 p. 319, 533', initBox: 2, initDue: '2026-12-31', initWeak: false,
+        topic: 'Acute Rheumatic Fever & Sydenham Chorea',
+        q: 'A 10-year-old boy develops rapid, involuntary jerking of his face and limbs 3 months after an untreated sore throat. Which brain structure is targeted, and what is his biggest long-term complication?',
+        opts: [
+          'Substantia nigra; Parkinson disease',
+          'Basal ganglia (molecular mimicry); chronic rheumatic valvular heart disease (mitral stenosis)',
+          'Hippocampal CA1 neurons; early dementia',
+          'Synovial membranes; permanently deforming polyarthritis',
+          'Glomerular basement membrane; end-stage renal failure'
+        ],
+        ans: 1,
+        tags: ['Sydenham Chorea → Basal Ganglia', 'Early = MR, Chronic = MS', 'Non-Deforming Arthritis'],
+        exp: 'Sydenham chorea occurs 1–8 months post-GAS pharyngitis when anti-streptococcal antibodies cross-react with the BASAL GANGLIA → high risk of chronic rheumatic heart disease (mitral stenosis).'
+      },
+      {
+        id: 'UW-CARD008', sys: 'Cardiology', fa: 'FA27 p. 318–319', initBox: 2, initDue: '2026-12-31', initWeak: false,
+        topic: 'Chronic Rheumatic Valvulitis Predisposing to IE',
+        q: 'An adult immigrant with childhood rheumatic fever develops acute MR and friable mitral vegetations. What chronic change from rheumatic heart disease predisposed him to infective endocarditis?',
+        opts: [
+          'Isolated concentric LV myocardial hypertrophy',
+          'Chronic valvular inflammation, fibrosis, and scarring creating turbulent flow',
+          'Dilated cardiomyopathy myocardial thinning',
+          'Chronic pericardial effusion',
+          'Primary chordae tendineae rupture'
+        ],
+        ans: 1,
+        tags: ['Chronic Valvular Scarring → IE Risk', 'Chordal Rupture = Complication, Not Cause'],
+        exp: 'Chronic rheumatic valvulitis scars, thickens, and deforms the mitral leaflets → turbulent flow damages endothelium → predisposes to infective endocarditis. Chordal rupture is a complication of IE (or MVP), not the predisposing lesion.'
+      },
+      {
+        id: 'UW-GEN001', sys: 'Genetics', fa: 'FA27 p. 60–62, 657', initBox: 2, initDue: '2026-12-31', initWeak: false,
+        topic: 'Turner Syndrome (45,X) Cystic Hygroma & SHOX Gene Dosage',
+        q: 'A newborn girl has a posterior neck cystic hygroma, nonpitting hand/foot edema, and diminished femoral pulses (aortic coarctation). Why does 45,X cause short stature and lymphatic defects even though 46,XX females silence one X?',
+        opts: [
+          'CGG repeat hypermethylation of FMR1 on the single X chromosome',
+          'Decreased gene dosage of genes that normally ESCAPE X-inactivation (e.g., SHOX & lymphatic genes)',
+          'Partial deletion of chromosome 5p causing laryngeal maldevelopment',
+          'Trisomy 18 causing clenched overlapping fingers and omphalocele',
+          'Unbalanced Robertsonian translocation of chromosome 21'
+        ],
+        ans: 1,
+        tags: ['Turner (45,X)', 'SHOX Gene Dosage', 'Cystic Hygroma + Coarctation'],
+        exp: 'Certain genes on the inactivated X chromosome (like SHOX for height and lymphatic development genes) normally ESCAPE X-inactivation. Having only one X (45,X) causes haploinsufficiency / decreased gene dosage (FA27 p. 657).'
+      },
+      {
+        id: 'UW-CARD001', sys: 'Cardiology', fa: 'Not in FA27 (Burns p.493)', initBox: 3, initDue: '2027-01-04', initWeak: false,
+        topic: 'Lightning Injury, Lichtenberg Figures & Resuscitation Trap',
+        q: 'A hiker struck by lightning has fern-like erythematous thigh marks (Lichtenberg figures), minor arm burns, no pulse, and fixed dilated pupils. What is the correct principle?',
+        opts: [
+          'Stop CPR because fixed dilated pupils confirm irreversible brain death',
+          'Continue CPR — fixed pupils can be transient autonomic dysfunction; first-hour deaths are fatal arrhythmia or central respiratory arrest',
+          'Expect severe deep muscle burns since lightning always destroys deep tissue',
+          'Treat primarily for carbon monoxide poisoning',
+          'Perform immediate needle decompression for pulmonary barotrauma'
+        ],
+        ans: 1,
+        tags: ['Lichtenberg = Flashover Effect', 'Death: Arrhythmia / Resp Arrest', 'Do NOT Stop CPR for Dilated Pupils'],
+        exp: 'Lightning flashover sends current over skin (Lichtenberg figures → deep burns uncommon). First-hour deaths are cardiac arrhythmia or central respiratory arrest, and fixed dilated pupils can be transient autonomic dysfunction — keep resuscitating!'
+      }
+    ];
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDaysISO(baseISO, days) {
+      const [y, m, d] = baseISO.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadProgress() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      const out = {};
+      CARDS.forEach(c => {
+        out[c.id] = saved[c.id] || { box: c.initBox, due: c.initDue, weak: c.initWeak, lapses: c.initWeak ? 1 : 0, retired: false };
+      });
+      return out;
+    }
+
+    function saveProgress(prog) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prog)); } catch (e) {}
+    }
+
+    let progress = loadProgress();
+    let mode = 'due';
+    let deck = [];
+    let idx = 0;
+    let sessionAnswers = {};
+    const $ = (id) => document.getElementById(id);
+
+    function isDue(id) {
+      const p = progress[id];
+      return !p.retired && p.due <= todayISO();
+    }
+
+    function buildDeck(m) {
+      mode = m;
+      sessionAnswers = {};
+      if (m === 'due') {
+        deck = CARDS.filter(c => isDue(c.id)).sort((a, b) => (progress[b.id].weak - progress[a.id].weak) || progress[a.id].due.localeCompare(progress[b.id].due));
+      } else if (m === 'weak') {
+        deck = CARDS.filter(c => progress[c.id].weak);
+      } else {
+        deck = [...CARDS];
+      }
+      idx = 0;
+      render();
+    }
+
+    function updateStats() {
+      const dueN = CARDS.filter(c => isDue(c.id)).length;
+      const weakN = CARDS.filter(c => progress[c.id].weak).length;
+      const laterN = CARDS.length - dueN;
+      $('stDue').textContent = String(dueN);
+      $('stWeak').textContent = String(weakN);
+      $('stMastered').textContent = String(laterN);
+      $('stTotal').textContent = String(CARDS.length);
+      $('cntDue').textContent = String(dueN);
+      $('cntWeak').textContent = String(weakN);
+      $('cntAll').textContent = String(CARDS.length);
+
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+
+      const tbody = $('schedBody');
+      tbody.innerHTML = CARDS.map(c => {
+        const p = progress[c.id];
+        const dueLabel = p.retired ? 'Retired ✓' : (p.due <= todayISO() ? `DUE NOW (${p.due})` : p.due);
+        const color = p.retired ? 'var(--success)' : (p.due <= todayISO() ? 'var(--error)' : 'var(--muted)');
+        return `<tr><td><strong>${c.id}</strong></td><td>${c.topic}</td><td>Box ${p.box}</td><td style="color:${color};font-family:ui-monospace,monospace;">${dueLabel}</td></tr>`;
+      }).join('');
+    }
+
+    function render() {
+      updateStats();
+      if (!deck.length) {
+        $('qTag').textContent = 'All Caught Up!';
+        $('boxTag').textContent = 'No Due Cards';
+        $('faTag').textContent = todayISO();
+        $('qPrompt').textContent = mode === 'due'
+          ? 'You finished every card due today! Mastered cards stay hidden until their scheduled 3d / 7d / 21d / 60d review date so you never waste time redoing everything daily.'
+          : 'Zero weak cards left — awesome work!';
+        $('optionsList').innerHTML = '';
+        $('feedbackBox').classList.remove('open');
+        $('progressText').textContent = '0 / 0';
+        $('progressBar').style.width = '100%';
+        $('prevBtn').disabled = true;
+        $('nextBtn').disabled = true;
+        return;
+      }
+
+      const item = deck[idx];
+      const st = progress[item.id];
+      const ansState = sessionAnswers[item.id];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      $('qTag').textContent = `${item.id} · ${item.sys}`;
+      $('boxTag').textContent = st.retired ? 'Retired' : `Box ${st.box}${st.weak ? ' · WEAK' : ''}`;
+      $('boxTag').className = st.weak ? 'chip weak' : 'chip';
+      $('faTag').textContent = item.fa;
+      $('qPrompt').textContent = item.q;
+      $('progressText').textContent = `Q ${idx + 1} / ${deck.length}`;
+      $('progressBar').style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;
+      $('prevBtn').disabled = idx === 0;
+      $('nextBtn').disabled = false;
+      $('nextBtn').textContent = (idx === deck.length - 1) ? 'Finish Round ✓' : 'Next →';
+
+      $('optionsList').innerHTML = '';
+      item.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        if (ansState !== undefined) {
+          if (oi === item.ans) b.classList.add('right');
+          else if (oi === ansState.chosen && !ansState.correct) b.classList.add('wrong');
+        }
+        b.innerHTML = `<strong style="font-family:ui-monospace,monospace;">${letters[oi]}.</strong><span>${opt}</span>`;
+        b.addEventListener('click', () => {
+          if (sessionAnswers[item.id] !== undefined) return;
+          const ok = oi === item.ans;
+          const cur = progress[item.id];
+          let nextNote = '';
+          if (ok) {
+            if (cur.box >= INTERVALS.length) {
+              cur.retired = true;
+              cur.weak = false;
+              nextNote = 'RETIRED — mastered!';
+            } else {
+              cur.box += 1;
+              const wait = INTERVALS[cur.box - 1];
+              cur.due = addDaysISO(todayISO(), wait);
+              if (cur.box >= 2) cur.weak = false;
+              nextNote = `Moved to Box ${cur.box} — next review in ${wait} days (${cur.due})`;
+            }
+          } else {
+            cur.box = 1;
+            cur.due = addDaysISO(todayISO(), INTERVALS[0]);
+            cur.weak = true;
+            cur.lapses = (cur.lapses || 0) + 1;
+            cur.retired = false;
+            nextNote = `Reset to Box 1 — comes back tomorrow (${cur.due})`;
+          }
+          saveProgress(progress);
+          sessionAnswers[item.id] = { chosen: oi, correct: ok, nextNote };
+          render();
+        });
+        $('optionsList').appendChild(b);
+      });
+
+      if (ansState !== undefined) {
+        $('feedbackBox').classList.add('open');
+        $('feedbackBox').style.borderColor = ansState.correct ? 'var(--success)' : 'var(--error)';
+        $('feedbackTitle').textContent = ansState.correct ? `✓ Correct! (${ansState.nextNote})` : `✗ Missed — Correct is ${letters[item.ans]} (${ansState.nextNote})`;
+        $('feedbackTitle').style.color = ansState.correct ? 'var(--success)' : 'var(--error)';
+        $('metaStrip').innerHTML = item.tags.map(t => `<span class="chip">${t}</span>`).join('');
+        $('feedbackBody').textContent = item.exp;
+      } else {
+        $('feedbackBox').classList.remove('open');
+      }
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => buildDeck(b.dataset.mode)));
+    $('prevBtn').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    $('nextBtn').addEventListener('click', () => {
+      if (idx < deck.length - 1) { idx++; render(); }
+      else { buildDeck(mode); }
+    });
+    $('toggleSchedule').addEventListener('click', () => {
+      const p = $('schedulePanel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    });
+    $('resetProgress').addEventListener('click', () => {
+      if (confirm('Reset all spaced-repetition dates back to initial state?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        progress = loadProgress();
+        buildDeck('due');
+      }
+    });
+
+    buildDeck('due');
+  </script>
+</body>
+</html>
