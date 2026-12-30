@@ -76,6 +76,7 @@
       <div class="row" style="gap:6px;">
         <button data-mode="due" class="mode-btn active">Due Today (<span id="cntDue">0</span>)</button>
         <button data-mode="weak" class="mode-btn">Weak Only (<span id="cntWeak">0</span>)</button>
+        <button data-mode="fa27" class="mode-btn">FA27 Cousins (<span id="cntFA">0</span>)</button>
         <button data-mode="all" class="mode-btn">Browse All (<span id="cntAll">0</span>)</button>
       </div>
       <span id="progressText" class="sub" style="font-family:ui-monospace,monospace;">0 / 0</span>
@@ -317,6 +318,128 @@
         ans: 1,
         tags: ['Lichtenberg = Flashover Effect', 'Death: Arrhythmia / Resp Arrest', 'Do NOT Stop CPR for Dilated Pupils'],
         exp: 'Lightning flashover sends current over skin (Lichtenberg figures → deep burns uncommon). First-hour deaths are cardiac arrhythmia or central respiratory arrest, and fixed dilated pupils can be transient autonomic dysfunction — keep resuscitating!'
+      },
+
+      // --- FIRST AID 2027 HIGH-YIELD COUSIN CARDS (8) ---
+      {
+        id: 'FA27-01', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 49', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
+        topic: 'Osteogenesis Imperfecta ("BITE") vs. Menkes Disease (ATP7A)',
+        q: 'An infant has brittle "kinky" hair, hypotonia, developmental delay, and cerebral aneurysms caused by an X-linked defect in ATP7A (impaired copper absorption → low lysyl oxidase activity). Diagnosis — and what instead causes blue sclerae + multiple fractures?',
+        opts: [
+          'Wilson disease (ATP7B); Ehlers-Danlos classical type (type V collagen)',
+          'Menkes disease (ATP7A — Absent copper); Osteogenesis imperfecta (type I collagen — "BITE")',
+          'Marfan syndrome (FBN1); Scurvy (vitamin C deficiency)',
+          'Alport syndrome (type IV collagen); Achondroplasia (FGFR3)',
+          'Homocystinuria (CBS deficiency); Vascular Ehlers-Danlos (type III collagen)'
+        ],
+        ans: 1,
+        tags: ['Menkes = ATP7A (Absent Cu → ↓ Lysyl Oxidase)', 'Wilson = ATP7B (Buildup)', 'OI = Type I Collagen (BITE)'],
+        exp: 'FA27 p. 49: Menkes disease = X-linked recessive ATP7A ("Absent" copper) → ↓ lysyl oxidase → kinky hair + aneurysms. Osteogenesis imperfecta = AD COL1A1/COL1A2 (type I collagen) → can’t BITE (Bones fractures, blue I/sclerae, Teeth, Ear hearing loss).'
+      },
+      {
+        id: 'FA27-02', sys: 'FA27 Cousin · Biochem', fa: 'FA27 p. 50', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
+        topic: 'Marfan Syndrome vs. Homocystinuria',
+        q: 'A tall, slender teen with arachnodactyly and pectus excavatum has intellectual disability, a history of deep vein thrombosis, and DOWNWARD/NASAL lens dislocation. Which diagnosis fits instead of Marfan syndrome?',
+        opts: [
+          'Marfan syndrome (AD, FBN1 mutation)',
+          'Homocystinuria (AR, cystathionine-beta-synthase deficiency)',
+          'Vascular Ehlers-Danlos syndrome (type III collagen)',
+          'Menkes disease (X-linked ATP7A)',
+          'Turner syndrome (45,X SHOX gene dosage)'
+        ],
+        ans: 1,
+        tags: ['Homocystinuria: AR · ↓ Intellect · Thrombosis · Down/In Lens', 'Marfan: AD · Normal Intellect · Aortic Root · Up/Out Lens'],
+        exp: 'FA27 p. 50 table: Both have tall Marfanoid habitus! Separate them cleanly: Marfan = AD, normal intellect, aortic root dilation, UPWARD/TEMPORAL lens ("Marfan fans out"). Homocystinuria = AR (CBS deficiency), ↓ intellect, THROMBOSIS, DOWNWARD/NASAL lens.'
+      },
+      {
+        id: 'FA27-03', sys: 'FA27 Cousin · Genetics', fa: 'FA27 p. 61', initBox: 1, initDue: '2026-12-29', initWeak: false, isFA: true,
+        topic: 'Patau Syndrome (T13) & Down vs. Edwards Prenatal Screening',
+        q: 'A newborn has cleft lip/palate, holoprosencephaly, polydactyly, cutis aplasia of the scalp, and rocker-bottom feet. What is the karyotype — and how do prenatal screening markers differ in Down vs. Edwards syndrome?',
+        opts: [
+          'Trisomy 18 (Edwards); Down decreases all markers while Edwards increases hCG & inhibin',
+          'Trisomy 13 (Patau); Down has ↑ hCG & ↑ inhibin A ("hi up"), whereas in Edwards EVERY marker decreases',
+          'Trisomy 21 (Down); both Down and Edwards increase all four quad-screen markers',
+          '45,X (Turner); Patau has normal intellect with coarctation only',
+          '5p deletion (Cri-du-chat); Down decreases hCG and increases AFP'
+        ],
+        ans: 1,
+        tags: ['Patau (T13): Cleft, Holoprosencephaly, Polydactyly, Cutis Aplasia', 'Down: ↑ hCG / ↑ Inhibin', 'Edwards: ALL ↓'],
+        exp: 'FA27 p. 61: Patau (Trisomy 13) = midline defects (cleft lip/palate, holoprosencephaly, cutis aplasia) + polydactyly + rocker-bottom feet. Prenatal markers: Down = "hi up" (↑ hCG, ↑ inhibin A); Edwards (T18) = EVERY marker decreases.'
+      },
+      {
+        id: 'FA27-04', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
+        topic: 'Infective Endocarditis Microbe Associations (S. gallolyticus, HACEK, S. epidermidis)',
+        q: 'An elderly man with weight loss and iron-deficiency anemia develops subacute mitral valve endocarditis. Blood cultures grow Streptococcus gallolyticus (formerly S. bovis). What mandatory next workup is indicated?',
+        opts: [
+          'Colonoscopy — strong association with underlying colon carcinoma',
+          'Dental extraction — normal oral flora like viridans streptococci',
+          'Screening for IV drug use — right-sided tricuspid valve only',
+          'Serum ACE level — cardiac sarcoidosis granulomas',
+          'Testing for prosthetic valve biofilm — S. epidermidis only'
+        ],
+        ans: 0,
+        tags: ['S. gallolyticus (S. bovis) → Colon Cancer', 'S. epidermidis → Prosthetic Valves', 'Enterococcus → GI/GU', 'Coxiella/Bartonella → Culture-Negative'],
+        exp: 'FA27 p. 318 IE organism map: S. gallolyticus → colon cancer (do colonoscopy!); S. epidermidis → prosthetic valves/devices; Enterococcus → GI/GU procedures; HACEK → Gram-negative; Coxiella & Bartonella → culture-negative.'
+      },
+      {
+        id: 'FA27-05', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 318', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
+        topic: 'Sterile Vegetations: Libman-Sacks (SLE) vs. Marantic (NBTE)',
+        q: 'A 29-year-old woman with systemic lupus erythematosus (SLE) has sterile, warty vegetations on BOTH the atrial and ventricular surfaces of her mitral valve. Name this condition and contrast it with malignancy-associated sterile vegetations:',
+        opts: [
+          'Acute rheumatic verrucae; viridans streptococci endocarditis',
+          'Libman-Sacks endocarditis (SLE — both sides of valve); Nonbacterial thrombotic / marantic endocarditis (malignancy/hypercoagulable — sterile platelet-rich thrombi)',
+          'Löffler endocarditis; infective S. aureus endocarditis',
+          'Marantic endocarditis (SLE); Libman-Sacks (colon cancer)',
+          'Constrictive pericarditis; acute pericarditis'
+        ],
+        ans: 1,
+        tags: ['Libman-Sacks = SLE (Sterile, BOTH Sides of Valve)', 'Marantic / NBTE = Malignancy (Sterile Platelet Thrombi)'],
+        exp: 'FA27 p. 318: Both are STERILE (negative blood cultures). Libman-Sacks (SLE) produces warty vegetations on BOTH sides of the valve; Nonbacterial thrombotic (marantic) endocarditis occurs in malignancy/hypercoagulable states with sterile platelet-rich thrombi.'
+      },
+      {
+        id: 'FA27-06', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 1, initDue: '2026-12-30', initWeak: false, isFA: true,
+        topic: 'Syphilitic Heart Disease ("Tree-Bark" Aorta & 3 As)',
+        q: 'A 65-year-old man with untreated tertiary syphilis has an early diastolic decrescendo murmur at the left sternal border and a dilated ascending aorta with linear calcifications ("tree-bark" intima). What is the underlying vascular pathology?',
+        opts: [
+          'Cystic medial degeneration from fibrillin-1 mutation',
+          'Obliterative endarteritis of the vasa vasorum → aortic wall ischemia/atrophy → 3 As (Ascending aneurysm, Aortic root aneurysm, Aortic insufficiency)',
+          'Hyperplastic arteriolosclerosis ("onion-skinning") from malignant HTN',
+          'Granulomatous inflammation of the internal elastic lamina (GCA)',
+          'Atherosclerotic intimal plaque limited to the infrarenal abdominal aorta'
+        ],
+        ans: 1,
+        tags: ['3° Syphilis → Vasa Vasorum Endarteritis', '"Tree-Bark" Aorta', '3 As: Ascending, Aortic Root, Aortic Insufficiency'],
+        exp: 'FA27 p. 319: Tertiary syphilis causes obliterative endarteritis of the VASA VASORUM → ischemic weakening of the thoracic aortic wall → "tree-bark" wrinkling and the 3 As (Ascending aortic aneurysm, Aortic root aneurysm, Aortic insufficiency).'
+      },
+      {
+        id: 'FA27-07', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 319', initBox: 1, initDue: '2026-12-31', initWeak: false, isFA: true,
+        topic: 'Acute Pericarditis vs. Constrictive Pericarditis',
+        q: 'A 32-year-old man has sharp pleuritic chest pain that improves when he leans forward, a friction rub, and diffuse ST elevations with PR depression on ECG. First-line treatment — and what finding instead points to CONSTRICTIVE pericarditis?',
+        opts: [
+          'Immediate PCI + heparin; midsystolic click disappearing on squatting',
+          'NSAID + colchicine; Kussmaul sign (↑ JVP on inspiration) + pericardial knock',
+          'High-dose IV penicillin; Aschoff bodies on biopsy',
+          'Beta-blocker + ACE inhibitor; pulsus parvus et tardus',
+          'Urgent pericardiocentesis for every case; opening snap'
+        ],
+        ans: 1,
+        tags: ['Acute Pericarditis: Diffuse ST↑ + PR↓ · Better Leaning Forward · NSAID + Colchicine', 'Constrictive: Kussmaul Sign + Knock'],
+        exp: 'FA27 p. 319: Acute pericarditis = pleuritic pain better leaning forward, diffuse ST↑ + PR↓ → first-line NSAID + colchicine. Constrictive pericarditis (rigid fibrotic/calcified pericardium) → Kussmaul sign (paradoxical ↑ JVP on inspiration) + pericardial knock.'
+      },
+      {
+        id: 'FA27-08', sys: 'FA27 Cousin · Cardio', fa: 'FA27 p. 314', initBox: 1, initDue: '2026-12-31', initWeak: false, isFA: true,
+        topic: 'Takotsubo (Stress) Cardiomyopathy & Löffler Endocarditis',
+        q: 'An elderly woman develops acute chest pain and ST elevations right after the sudden death of her spouse; coronary angiography is normal, and ventriculography shows transient LV apical ballooning. Name this — and which cardiomyopathy features eosinophilic myocardial infiltrates?',
+        opts: [
+          'Dilated cardiomyopathy (TTN mutation); Cardiac amyloidosis',
+          'Takotsubo (stress) cardiomyopathy; Löffler endocarditis (restrictive cardiomyopathy)',
+          'Hypertrophic cardiomyopathy; Cardiac sarcoidosis',
+          'Acute viral myocarditis; Arrhythmogenic RV cardiomyopathy',
+          'Peripartum cardiomyopathy; Hemochromatosis'
+        ],
+        ans: 1,
+        tags: ['Takotsubo = Sympathetic Surge → LV Apical Ballooning', 'Löffler = Hypereosinophilia → Restrictive CM'],
+        exp: 'FA27 p. 314: Takotsubo ("broken heart") cardiomyopathy causes transient ventricular apical ballooning after acute sympathetic stress with clean coronaries. Löffler endocarditis is a restrictive cardiomyopathy with eosinophilic myocardial infiltrates.'
       }
     ];
 
@@ -365,6 +488,8 @@
         deck = CARDS.filter(c => isDue(c.id)).sort((a, b) => (progress[b.id].weak - progress[a.id].weak) || progress[a.id].due.localeCompare(progress[b.id].due));
       } else if (m === 'weak') {
         deck = CARDS.filter(c => progress[c.id].weak);
+      } else if (m === 'fa27') {
+        deck = CARDS.filter(c => c.isFA);
       } else {
         deck = [...CARDS];
       }
@@ -382,6 +507,7 @@
       $('stTotal').textContent = String(CARDS.length);
       $('cntDue').textContent = String(dueN);
       $('cntWeak').textContent = String(weakN);
+      $('cntFA').textContent = String(CARDS.filter(c => c.isFA).length);
       $('cntAll').textContent = String(CARDS.length);
 
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
