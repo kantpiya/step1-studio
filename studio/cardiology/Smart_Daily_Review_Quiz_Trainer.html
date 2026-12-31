@@ -101,15 +101,22 @@
 
     <div id="photoPanel" class="card" style="display:none;margin-bottom:12px;font-size:12.5px;">
       <div class="row" style="margin-bottom:6px;">
-        <strong>📷 Private On-Device Photo Vault (IndexedDB — Never Uploaded)</strong>
-        <span id="photoStatus" class="chip">Not loaded</span>
+        <strong>🔒 Automatic Private Photo Sync (1-Time Setup — Zero Downloads)</strong>
+        <span id="photoStatus" class="chip">Not connected</span>
       </div>
-      <p class="sub" style="margin-bottom:10px;">Load your local <code>private_histo_pack.json</code> from iCloud Drive / Files once. Photos are stored 100% privately inside this iPhone's Safari storage (works offline, never pushed to GitHub). Blind slide shows before answering; labeled reveal unlocks automatically after you pick.</p>
-      <div class="row" style="justify-content:flex-start;gap:8px;">
-        <input type="file" id="photoPackInput" accept=".json,application/json" style="display:none;" />
-        <button id="btnLoadPack" class="primary">Load private_histo_pack.json</button>
-        <button id="btnClearPack" style="color:var(--t1);">Clear Local Photos</button>
+      <p class="sub" style="margin-bottom:8px;">Connect your private repo (<code>kantpiya/step1-private-slides</code>) <strong>once</strong>. Every new slide you paste in chat auto-appears here on your iPhone and caches offline forever.</p>
+      <div class="row" style="gap:6px;margin-bottom:8px;">
+        <input type="password" id="ghTokenInput" placeholder="Paste GitHub token (github_pat_... or ghp_...)" autocomplete="off" spellcheck="false" style="flex:1;min-width:200px;padding:7px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:12.5px;font-family:ui-monospace,monospace;" />
+        <button id="btnConnectSync" class="primary">Connect &amp; Sync</button>
       </div>
+      <div class="row" style="justify-content:space-between;gap:8px;">
+        <div class="row" style="gap:6px;">
+          <button id="btnSyncNow" style="display:none;">↻ Sync Now</button>
+          <a href="https://github.com/settings/personal-access-tokens/new?name=Step1-iPhone-Slides&amp;description=Read-only+private+slides+sync" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--primary);text-decoration:none;font-weight:600;">Create 1-Time Read-Only Key on GitHub →</a>
+        </div>
+        <button id="btnClearPack" style="color:var(--t1);font-size:11.5px;">Disconnect</button>
+      </div>
+      <div id="syncLog" class="sub" style="margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;"></div>
     </div>
 
     <div id="rulesPanel" class="card" style="display:none;margin-bottom:12px;font-size:12.5px;">
@@ -168,8 +175,8 @@
         <img id="cardPhotoImg" alt="Microscopy slide" />
       </div>
       <div id="photoMissingHint" class="photo-hint" style="display:none;">
-        <span>📷 Real blind pathology photo linked (<strong id="missingSlideId"></strong>)</span>
-        <button id="btnQuickLoad" style="padding:4px 8px;font-size:11px;">Load Pack</button>
+        <span id="missingHintText">🔒 Private blind photo ready (<strong id="missingSlideId"></strong>)</span>
+        <button id="btnQuickLoad" class="primary" style="padding:4px 9px;font-size:11px;">Connect Auto-Sync</button>
       </div>
       <div id="optionsList" class="opts"></div>
       <div id="feedbackBox" class="fb">
@@ -776,10 +783,13 @@
 
     let progress = loadProgress();
     let mode = 'due', deck = [], idx = 0, sessionAnswers = {};
-    let photoPack = {}; // Loaded privately from on-device IndexedDB ONLY (never hosted on GitHub!)
+    let photoPack = {}; // Cached privately in on-device IndexedDB, auto-synced from private GitHub repo
     let manualPhotoMode = {}; // per-card blind/labeled override after answering
+    let syncInProgress = false;
     const PHOTO_DB_NAME = 'piyawat_private_histo_v1';
     const PHOTO_STORE = 'packs';
+    const TOKEN_KEY = 'piyawat_private_gh_token_v1';
+    const PRIVATE_REPO = 'kantpiya/step1-private-slides';
     const $ = (id) => document.getElementById(id);
 
     function openPhotoDB() {
@@ -811,31 +821,127 @@
       updatePhotoUI();
       render();
     }
-    async function savePhotoPackToDB(packObj) {
-      const db = await openPhotoDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(PHOTO_STORE, 'readwrite');
-        tx.objectStore(PHOTO_STORE).put(packObj, 'current');
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-    async function clearPhotoPackDB() {
+    async function savePhotoPackToDB(slidesMap) {
       try {
         const db = await openPhotoDB();
-        const tx = db.transaction(PHOTO_STORE, 'readwrite');
-        tx.objectStore(PHOTO_STORE).delete('current');
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).put({ version: 2, updated: todayISO(), slides: slidesMap }, 'current');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+    async function clearPhotoPackDB() {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).delete('current');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
       } catch (e) {}
       photoPack = {};
+      $('ghTokenInput').value = '';
+      $('syncLog').textContent = 'Disconnected and cleared local cache.';
       updatePhotoUI();
       render();
     }
+    function getSavedToken() {
+      try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
+    }
     function updatePhotoUI() {
       const n = Object.keys(photoPack).length;
+      const hasTok = !!getSavedToken();
       $('photoBadge').textContent = String(n);
       $('togglePhotos').classList.toggle('photo-ready', n > 0);
-      $('photoStatus').textContent = n > 0 ? `Loaded (${n} slides on this device)` : 'Not loaded';
-      $('photoStatus').className = n > 0 ? 'chip T3' : 'chip';
+      $('btnSyncNow').style.display = hasTok ? 'inline-block' : 'none';
+      if (syncInProgress) {
+        $('photoStatus').textContent = `Syncing... (${n} ready)`;
+        $('photoStatus').className = 'chip T2';
+      } else if (n > 0) {
+        $('photoStatus').textContent = hasTok ? `Auto-Sync ON (${n} slides cached)` : `Cached (${n} slides)`;
+        $('photoStatus').className = 'chip T3';
+      } else {
+        $('photoStatus').textContent = hasTok ? 'Connected — syncing...' : 'Not connected';
+        $('photoStatus').className = 'chip';
+      }
+    }
+    async function ghFetchContent(path, token) {
+      const url = `https://api.github.com/repos/${PRIVATE_REPO}/contents/${path}?t=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) {
+        const msg = res.status === 401 ? 'Invalid token (401)' : (res.status === 404 ? 'Repo not found or token lacks Contents:Read access (404)' : `GitHub error ${res.status}`);
+        throw new Error(msg);
+      }
+      return await res.json();
+    }
+    async function syncPrivateSlides(explicitToken, interactive) {
+      const token = (explicitToken || getSavedToken()).trim();
+      if (!token || syncInProgress) return;
+      syncInProgress = true;
+      updatePhotoUI();
+      if (interactive) $('syncLog').textContent = 'Checking private slide vault...';
+      try {
+        const manResp = await ghFetchContent('manifest.json', token);
+        const manifest = JSON.parse(atob(manResp.content.replace(/\s+/g, '')));
+        const entries = Object.entries(manifest.slides || {});
+        // Put currently viewed slide first so user sees a real photo in <1 second!
+        const curCard = deck[idx];
+        const curSid = curCard && curCard.slideId;
+        entries.sort((a, b) => (a[0] === curSid ? -1 : (b[0] === curSid ? 1 : a[0].localeCompare(b[0]))));
+
+        let fetched = 0;
+        const missing = entries.filter(([sid, info]) => {
+          const cur = photoPack[sid];
+          return !cur || !cur.blind || !cur.labeled || cur.bPath !== info.blind || cur.lPath !== info.labeled;
+        });
+
+        const fetchOne = async ([sid, info]) => {
+          const bData = await ghFetchContent(info.blind, token);
+          const blindUri = 'data:image/jpeg;base64,' + bData.content.replace(/\s+/g, '');
+          let labeledUri = blindUri;
+          if (info.labeled && info.labeled !== info.blind) {
+            const lData = await ghFetchContent(info.labeled, token);
+            labeledUri = 'data:image/jpeg;base64,' + lData.content.replace(/\s+/g, '');
+          }
+          photoPack[sid] = { blind: blindUri, labeled: labeledUri, bPath: info.blind, lPath: info.labeled };
+          fetched++;
+          if (interactive || fetched === 1 || fetched % 3 === 0 || fetched === missing.length) {
+            $('syncLog').textContent = `Synced ${Object.keys(photoPack).length} / ${entries.length} slides privately to this device...`;
+            updatePhotoUI();
+            render();
+          }
+        };
+
+        // Fetch first slide immediately, then remaining in parallel batches of 4
+        if (missing.length > 0) {
+          await fetchOne(missing[0]);
+          for (let i = 1; i < missing.length; i += 4) {
+            await Promise.all(missing.slice(i, i + 4).map(fetchOne));
+          }
+          await savePhotoPackToDB(photoPack);
+        }
+        try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+        $('syncLog').textContent = `✓ All ${Object.keys(photoPack).length} slides synced & cached offline. Future slides auto-sync automatically.`;
+        if (interactive) {
+          setTimeout(() => { $('photoPanel').style.display = 'none'; }, 900);
+        }
+      } catch (err) {
+        $('syncLog').textContent = '✗ ' + err.message;
+        if (interactive) $('photoPanel').style.display = 'block';
+      } finally {
+        syncInProgress = false;
+        updatePhotoUI();
+        render();
+      }
     }
 
     function isDue(id) {
@@ -987,7 +1093,10 @@
         $('photoMissingHint').style.display = 'none';
       } else if (item.slideId) {
         $('cardPhotoBox').style.display = 'none';
-        $('missingSlideId').textContent = item.slideId;
+        $('missingHintText').innerHTML = syncInProgress
+          ? `⏳ Syncing real photo (<strong>${item.slideId}</strong>)...`
+          : `🔒 Private blind photo ready (<strong>${item.slideId}</strong>)`;
+        $('btnQuickLoad').style.display = getSavedToken() ? 'none' : 'inline-block';
         $('photoMissingHint').style.display = 'flex';
       } else {
         $('cardPhotoBox').style.display = 'none';
@@ -1082,31 +1191,18 @@
       const p = $('photoPanel');
       p.style.display = p.style.display === 'none' ? 'block' : 'none';
     });
-    $('btnLoadPack').addEventListener('click', () => $('photoPackInput').click());
-    $('btnQuickLoad').addEventListener('click', () => $('photoPackInput').click());
-    $('photoPackInput').addEventListener('change', async (ev) => {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!parsed || !parsed.slides || !Object.keys(parsed.slides).length) {
-          alert('Invalid photo pack file. Please pick private_histo_pack.json.');
-          return;
-        }
-        await savePhotoPackToDB(parsed);
-        photoPack = parsed.slides;
-        updatePhotoUI();
-        $('photoPanel').style.display = 'none';
-        render();
-      } catch (err) {
-        alert('Could not load photo pack: ' + err.message);
-      } finally {
-        ev.target.value = '';
-      }
+    $('btnQuickLoad').addEventListener('click', () => {
+      $('photoPanel').style.display = 'block';
+      $('ghTokenInput').focus();
     });
+    $('btnConnectSync').addEventListener('click', () => {
+      const tok = $('ghTokenInput').value.trim() || getSavedToken();
+      if (!tok) { alert('Please paste your read-only GitHub token first.'); return; }
+      syncPrivateSlides(tok, true);
+    });
+    $('btnSyncNow').addEventListener('click', () => syncPrivateSlides(null, true));
     $('btnClearPack').addEventListener('click', () => {
-      if (confirm('Remove all privately cached photos from this device?')) clearPhotoPackDB();
+      if (confirm('Disconnect private sync and clear cached photos from this device?')) clearPhotoPackDB();
     });
     $('btnFlipPhoto').addEventListener('click', () => {
       const item = deck[idx];
@@ -1146,7 +1242,10 @@
     const initialMode = ['due', 'photos', 'T1', 'T2', 'T34', 'fa27', 'all'].includes(urlMode) ? urlMode : 'due';
     buildDeck(initialMode);
     loadPhotoPackFromDB().then(() => {
-      if (initialMode === 'photos' && Object.keys(photoPack).length === 0) {
+      const tok = getSavedToken();
+      if (tok) {
+        syncPrivateSlides(tok, false);
+      } else if (initialMode === 'photos' && Object.keys(photoPack).length === 0) {
         $('photoPanel').style.display = 'block';
       }
     });
