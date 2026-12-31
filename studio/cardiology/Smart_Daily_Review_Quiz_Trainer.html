@@ -90,10 +90,18 @@
     .photo-pill { padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10.5px; background: rgba(124,58,237,0.14); color: #7c3aed; }
     .photo-pill.labeled { background: rgba(22,163,74,0.15); color: var(--t3); }
     .photo-hint { font-size: 11.5px; color: var(--muted); padding: 8px 10px; border: 1px dashed var(--border); border-radius: 8px; margin: 8px 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.92); align-items: center; justify-content: center; padding: 14px; }
+    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.94); align-items: center; justify-content: center; padding: 14px; overflow: auto; }
     .zoom-modal.open { display: flex; }
-    .zoom-modal img { max-width: 98vw; max-height: 92vh; border-radius: 8px; object-fit: contain; }
-    .zoom-close { position: fixed; top: 14px; right: 14px; background: rgba(15,23,42,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
+    .zoom-stage { position: relative; display: inline-block; max-width: 98vw; max-height: 92vh; }
+    .zoom-stage img { max-width: 98vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; display: block; object-fit: contain; }
+    .zoom-close { position: fixed; top: 14px; right: 14px; z-index: 10000; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
+    .fa-page-card { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .fa-page-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11.5px; }
+    .fa-page-wrap { position: relative; display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: #fff; }
+    .fa-page-wrap img { width: 100%; height: auto; display: block; }
+    .fa-red-box { position: absolute; border: 3px solid #dc2626; border-radius: 8px; background: rgba(220,38,38,0.08); box-shadow: 0 0 0 2px rgba(255,255,255,0.75); pointer-events: none; box-sizing: border-box; }
+    .fa-red-tag { position: absolute; top: -20px; left: -2px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; white-space: nowrap; letter-spacing: 0.02em; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+    .fa-page-loading { padding: 14px; text-align: center; font-size: 11.5px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; }
     button.photo-ready { border-color: var(--t3); color: var(--t3); }
   </style>
 </head>
@@ -227,7 +235,10 @@
 
   <div id="zoomModal" class="zoom-modal">
     <button id="zoomClose" class="zoom-close">✕ Close</button>
-    <img id="zoomImg" alt="Zoomed slide" />
+    <div id="zoomStage" class="zoom-stage">
+      <img id="zoomImg" alt="Zoomed slide" />
+      <div id="zoomRedBox" class="fa-red-box" style="display:none;"><span id="zoomRedTag" class="fa-red-tag"></span></div>
+    </div>
   </div>
 
   <script>
@@ -641,7 +652,8 @@
       50: { title: 'Elastin, Marfan vs. Homocystinuria', bullets: ['Marfan (AD FBN1 fibrillin-1): normal intellect, aortic root dilation/dissection, cystic medial degeneration, UPWARD/TEMPORAL lens ("fans out").', 'Homocystinuria (AR CBS): ↓ intellect, THROMBOSIS, DOWNWARD/NASAL lens.'] },
       60: { title: 'Trinucleotide Repeat & X-Linked Disorders', bullets: ['Fragile X (FMR1 CGG repeat methylation): long face, large ears, macroorchidism, autism, MVP.'] },
       61: { title: 'Autosomal Trisomies (T21, T18, T13)', bullets: ['Down (T21): AV septal defect, ↑ hCG & ↑ inhibin A ("hi up").', 'Edwards (T18): clenched overlapping fingers, rocker-bottom feet, ALL quad markers ↓.', 'Patau (T13): midline defects (cleft, holoprosencephaly, cutis aplasia), polydactyly.'] },
-      83: { title: 'Glycogen Storage Diseases (Pompe / GSD II)', bullets: ['Pompe (lysosomal α-1,4-glucosidase / acid maltase deficiency): "Pompe trashes the Pump" — cardiomegaly, hypertrophic CM, hypotonia, macroglossia; large clear glycogen vacuoles in cardiac myocytes.'] },
+      83: { title: 'Homocystinuria (Biochem)', bullets: ['Autosomal recessive cystathionine β-synthase deficiency → ↑ homocysteine, marfanoid habitus, ↓ intellect, thrombosis, downward/nasal lens dislocation.'] },
+      85: { title: 'Glycogen Storage Diseases (Pompe / GSD II)', bullets: ['Pompe (lysosomal α-1,4-glucosidase / acid maltase deficiency): "Pompe trashes the Pump" — cardiomegaly, hypertrophic CM, hypotonia, macroglossia; large clear glycogen vacuoles in cardiac myocytes.'] },
       144: { title: 'Lyme Disease (Borrelia burgdorferi)', bullets: ['Ixodes tick (Northeast/Midwest). Stage 1: erythema migrans. Stage 2 (early disseminated): bilateral Bell palsy, AV block / Lyme carditis → IV ceftriaxone.'] },
       203: { title: 'Reversible vs. Irreversible Cell Injury', bullets: ['REVERSIBLE: cellular/simple mitochondrial swelling, plasma membrane blebs, chromatin clumping / nuclear granule disaggregation, polysome detachment, fatty change, glycogen depletion.', 'IRREVERSIBLE: plasma/lysosomal membrane rupture, mitochondrial vacuolization + phospholipid amorphous densities (no ATP), nuclear pyknosis → karyorrhexis → karyolysis.'] },
       204: { title: 'Apoptosis vs. Necrosis', bullets: ['Apoptosis: ATP-dependent, intact plasma membrane (apoptotic bodies), NO inflammation; intrinsic pathway (Bax/Bak release cytochrome c → caspases; Bcl-2 inhibits).'] },
@@ -755,7 +767,7 @@
       { id: 'PHOTO-06', sys: 'Photo Vault · Cardio', fa: 'FA27 p. 208, 314', initBox: 3, initDue: '2027-01-04', initLapses: 0, slideId: 'SLIDE-06', diagram: 'cardiac_4way', topic: 'Cardiac Amyloidosis — H&E Waxy Extracellular Deposits', q: 'Spot the Diagnosis (H&E myocardium): Smooth, waxy, pale-pink amorphous acellular material expanding the extracellular space and squeezing adjacent bright-pink cardiomyocytes. Diagnosis?', opts: ['Cardiac amyloidosis (extracellular beta-pleated fibrils squeezing myocytes)', 'Cardiac (atrial) myxoma (frothy blue-gray mucopolysaccharide stroma)', 'Acute viral myocarditis (sea of dark-purple lymphocytes)', 'Glycogen storage disorder (clear intracellular myocyte vacuoles)', 'Lipofuscin wear-and-tear pigment (yellow-brown perinuclear granules)'], ans: 0, tags: ['Waxy Solid Pale-Pink Amorphous Deposits', 'Extracellular — Squeezes Myocytes', 'Congo Red → Apple-Green Birefringence'], exp: 'Waxy pale-pink amorphous extracellular material compressing cardiomyocytes = CARDIAC AMYLOIDOSIS (FA27 p. 208, 314). Unlike atrial myxoma (frothy pale blue-gray matrix with no background myocardium), amyloid is solid waxy pink surrounding myocytes.' },
       { id: 'PHOTO-08', sys: 'Photo Vault · Cardio', fa: 'FA27 p. 308', initBox: 3, initDue: '2027-01-04', initLapses: 0, slideId: 'SLIDE-08', topic: 'Healed Myocardial Infarction — Dense Collagenous Scar (>2 Weeks)', q: 'Spot the Diagnosis & Timing (H&E myocardium): Residual pink cardiomyocytes on the left abruptly bordering a broad sheet of dense pale-pink acellular collagenous scar on the right (no neutrophils, no necrotic debris). Post-MI timeframe?', opts: ['0–4 hours (early coagulative ischemia)', '1–3 days (dense neutrophilic infiltrate)', '3–7 days (macrophage phagocytosis — peak free-wall rupture risk)', '>2 weeks (healed MI — mature dense collagenous scar)', 'Acute viral myocarditis (interstitial lymphocytes)'], ans: 3, tags: ['Healed MI (>2 Weeks)', 'Dense Pale-Pink Acellular Collagen Scar', 'Residual Myocardium at Border'], exp: 'Dense pale-pink acellular collagenous scar replacing infarcted myocardium next to residual myocytes = HEALED MYOCARDIAL INFARCTION (>2 weeks post-MI; FA27 p. 308).' },
       { id: 'PHOTO-12', sys: 'Photo Vault · Gen Path', fa: 'FA27 p. 205, 696', initBox: 3, initDue: '2027-01-04', initLapses: 0, slideId: 'SLIDE-12', diagram: 'pigments', topic: 'Anthracotic Carbon Pigment in Macrophages', q: 'Spot the Pigment (H&E lung/lymph node): Dense JET-BLACK coarse clumps packed inside macrophages amid lymphoid/pulmonary tissue. What is this pigment?', opts: ['Hemosiderin (iron-derived golden-brown pigment; Prussian blue+)', 'Lipofuscin (fine yellow-brown perinuclear aging pigment)', 'Anthracotic pigment (exogenous inhaled carbon dust in macrophages)', 'Melanin (brown-black tyrosine pigment inside atypical pleomorphic tumor cells)', 'Glycogen (clear empty intracellular vacuoles)'], ans: 2, tags: ['Jet-Black Exogenous Carbon Dust', 'Packed in Lung / Hilar Node Macrophages', 'Urban Dwellers / Smokers / Coal Workers'], exp: 'Jet-black exogenous carbon dust packed inside macrophages (normal benign background nuclei, no atypical tumor cells) = ANTHRACOTIC PIGMENT (FA27 p. 205, 696).' },
-      { id: 'PHOTO-13', sys: 'Photo Vault · Biochem', fa: 'FA27 p. 83', initBox: 3, initDue: '2027-01-04', initLapses: 0, slideId: 'SLIDE-13', diagram: 'pigments', topic: 'Glycogen Storage Disorder in Cardiac Myocytes (Pompe / GSD II)', q: 'Spot the Diagnosis (H&E myocardium): Cardiac myocytes stuffed with huge, crisp, CLEAR empty-appearing intracellular vacuoles ("lace-work" appearance) displacing the pink cytoplasm to the rim. Most classic enzyme deficiency?', opts: ['Acid α-1,4-glucosidase / acid maltase (Pompe disease — GSD II)', 'Glucose-6-phosphatase (von Gierke disease — liver/kidney only, spares heart)', 'Muscle glycogen phosphorylase (McArdle disease — skeletal muscle cramps)', 'Lysyl oxidase (Menkes disease — aortic aneurysms)', 'Fibrillin-1 (Marfan syndrome — aortic elastin fragmentation)'], ans: 0, tags: ['Clear Empty Intracellular Glycogen Vacuoles', 'Pompe (GSD II) Trashes the Pump', 'Lysosomal α-1,4-Glucosidase Deficiency'], exp: 'Large clear empty-appearing vacuoles inside cardiac myocytes (glycogen washes out during routine H&E processing; PAS-positive!) = GLYCOGEN STORAGE DISORDER of the heart, classically POMPE DISEASE (GSD II, lysosomal acid α-1,4-glucosidase; FA27 p. 83).' },
+      { id: 'PHOTO-13', sys: 'Photo Vault · Biochem', fa: 'FA27 p. 85', initBox: 3, initDue: '2027-01-04', initLapses: 0, slideId: 'SLIDE-13', diagram: 'pigments', topic: 'Glycogen Storage Disorder in Cardiac Myocytes (Pompe / GSD II)', q: 'Spot the Diagnosis (H&E myocardium): Cardiac myocytes stuffed with huge, crisp, CLEAR empty-appearing intracellular vacuoles ("lace-work" appearance) displacing the pink cytoplasm to the rim. Most classic enzyme deficiency?', opts: ['Acid α-1,4-glucosidase / acid maltase (Pompe disease — GSD II)', 'Glucose-6-phosphatase (von Gierke disease — liver/kidney only, spares heart)', 'Muscle glycogen phosphorylase (McArdle disease — skeletal muscle cramps)', 'Lysyl oxidase (Menkes disease — aortic aneurysms)', 'Fibrillin-1 (Marfan syndrome — aortic elastin fragmentation)'], ans: 0, tags: ['Clear Empty Intracellular Glycogen Vacuoles', 'Pompe (GSD II) Trashes the Pump', 'Lysosomal α-1,4-Glucosidase Deficiency'], exp: 'Large clear empty-appearing vacuoles inside cardiac myocytes (glycogen washes out during routine H&E processing; PAS-positive!) = GLYCOGEN STORAGE DISORDER of the heart, classically POMPE DISEASE (GSD II, lysosomal acid α-1,4-glucosidase; FA27 p. 83).' },
       { id: 'PHOTO-14', sys: 'Photo Vault · Cardio', fa: 'FA27 p. 316', initBox: 3, initDue: '2027-01-05', initLapses: 0, slideId: 'SLIDE-14', diagram: 'pigments', topic: 'Hemosiderin-Laden Alveolar Macrophages ("Heart Failure Cells")', q: 'Spot the Pigment & Clinical Context (H&E lung): Alveolar spaces filled with plump macrophages packed with COARSE GOLDEN-BROWN cytoplasmic clumps. What pigment and confirmatory stain?', opts: ['Lipofuscin — Prussian blue negative (aging pigment)', 'Hemosiderin ("heart failure cells" from chronic LHF pulmonary congestion) — Prussian blue POSITIVE (bright blue)', 'Anthracotic carbon — jet-black exogenous dust', 'Melanin — Fontana-Masson positive', 'Amyloid — Congo red apple-green birefringence'], ans: 1, tags: ['Coarse Golden-Brown Iron Clumps', 'Alveolar Macrophages ("HF Cells")', 'Prussian Blue POSITIVE'], exp: 'Plump alveolar macrophages stuffed with coarse golden-brown iron pigment = HEMOSIDERIN-LADEN MACROPHAGES ("heart failure cells" from chronic left heart failure capillary leakage; Prussian blue POSITIVE; FA27 p. 316).' },
       { id: 'PHOTO-15', sys: 'Photo Vault · Path', fa: 'FA27 p. 304', initBox: 3, initDue: '2027-01-05', initLapses: 0, slideId: 'SLIDE-15', diagram: 'aortic_path', topic: 'Hyaline Arteriolosclerosis (H&E + PAS Stain)', q: 'Spot the Diagnosis (kidney arterioles — H&E left, special stain right): Homogeneous glassy pink thickening of the arteriolar wall narrowing the lumen, staining intensely BRIGHT MAGENTA/PINK on PAS stain. Classic causes?', opts: ['Malignant hypertension — hyperplastic "onion-skinning" arteriolosclerosis', 'Benign essential hypertension and diabetes mellitus — hyaline arteriolosclerosis (plasma protein leakage)', 'Tertiary syphilis — obliterative endarteritis of vasa vasorum', 'Marfan syndrome — cystic medial degeneration of aorta', 'Polyarteritis nodosa — transmural fibrinoid necrosis of medium arteries'], ans: 1, tags: ['Glassy Pink Arteriolar Wall Narrowing Lumen', 'Bright Pink PAS-Positive', 'Benign HTN & Diabetes Mellitus'], exp: 'Homogeneous glassy pink arteriolar thickening narrowing the lumen that lights up bright pink on PAS = HYALINE ARTERIOLOSCLEROSIS (benign HTN & DM; contrast with concentric "onion-skinning" hyperplastic arteriolosclerosis in malignant HTN; FA27 p. 304).' },
       { id: 'PHOTO-16', sys: 'Photo Vault · Derm/Path', fa: 'FA27 p. 494', initBox: 3, initDue: '2027-01-05', initLapses: 0, slideId: 'SLIDE-16', topic: 'Melanin Pigment in Melanoma', q: 'Spot the Pigment & Diagnosis (H&E): Sheets of large pleomorphic atypical tumor cells with prominent nucleoli containing fine-to-coarse DARK BROWN-BLACK cytoplasmic pigment granules. Origin of this pigment?', opts: ['Free-radical lipid peroxidation (lipofuscin)', 'Hemoglobin iron breakdown in macrophages (hemosiderin)', 'Tyrosine oxidation via tyrosinase (melanin in malignant melanoma; S-100 positive)', 'Inhaled exogenous carbon dust (anthracosis)', 'Mucopolysaccharide ground substance (atrial myxoma)'], ans: 2, tags: ['Pleomorphic Atypical Tumor Cells + Prominent Nucleoli', 'Dark Brown-Black Melanin (Tyrosine → Tyrosinase)', 'S-100 Positive · Breslow Depth = #1 Prognosis'], exp: 'Sheets of pleomorphic atypical cells with prominent nucleoli and dark brown-black pigment granules = MELANIN IN MALIGNANT MELANOMA (tyrosine-derived, S-100+; FA27 p. 494).' }
@@ -798,6 +810,10 @@
     let progress = loadProgress();
     let mode = 'due', deck = [], idx = 0, sessionAnswers = {};
     let photoPack = {}; // Cached privately in on-device IndexedDB, auto-synced from private GitHub repo
+    let fa27ManifestPages = {}; // { "320": "fa27/p320.jpg" }
+    let fa27Boxes = {}; // { "UW-CARD003": { "320": { x, y, w, h, label } } }
+    let fa27ImgCache = {}; // { "320": "data:image/jpeg;base64,..." }
+    let fa27Fetching = {}; // in-flight page fetches
     let manualPhotoMode = {}; // per-card blind/labeled override after answering
     let syncInProgress = false;
     const PHOTO_DB_NAME = 'piyawat_private_histo_v1';
@@ -817,34 +833,43 @@
         req.onerror = () => reject(req.error);
       });
     }
-    async function loadPhotoPackFromDB() {
+    async function dbGet(key) {
       try {
         const db = await openPhotoDB();
-        await new Promise((resolve) => {
+        return await new Promise((resolve) => {
           const tx = db.transaction(PHOTO_STORE, 'readonly');
-          const req = tx.objectStore(PHOTO_STORE).get('current');
-          req.onsuccess = () => {
-            if (req.result && req.result.slides) {
-              photoPack = req.result.slides;
-            }
-            resolve();
-          };
-          req.onerror = () => resolve();
+          const req = tx.objectStore(PHOTO_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
         });
-      } catch (e) {}
-      updatePhotoUI();
-      render();
+      } catch (e) { return null; }
     }
-    async function savePhotoPackToDB(slidesMap) {
+    async function dbPut(key, val) {
       try {
         const db = await openPhotoDB();
         await new Promise((resolve, reject) => {
           const tx = db.transaction(PHOTO_STORE, 'readwrite');
-          tx.objectStore(PHOTO_STORE).put({ version: 2, updated: todayISO(), slides: slidesMap }, 'current');
+          tx.objectStore(PHOTO_STORE).put(val, key);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       } catch (e) {}
+    }
+    async function loadPhotoPackFromDB() {
+      const cur = await dbGet('current');
+      if (cur && cur.slides) photoPack = cur.slides;
+      const faMeta = await dbGet('fa27_meta');
+      if (faMeta) {
+        fa27ManifestPages = faMeta.fa27_pages || {};
+        fa27Boxes = faMeta.fa27_boxes || {};
+      }
+      const faImgs = await dbGet('fa27_imgs');
+      if (faImgs && typeof faImgs === 'object') fa27ImgCache = faImgs;
+      updatePhotoUI();
+      render();
+    }
+    async function savePhotoPackToDB(slidesMap) {
+      await dbPut('current', { version: 2, updated: todayISO(), slides: slidesMap });
     }
     async function clearPhotoPackDB() {
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
@@ -852,16 +877,51 @@
         const db = await openPhotoDB();
         await new Promise((resolve) => {
           const tx = db.transaction(PHOTO_STORE, 'readwrite');
-          tx.objectStore(PHOTO_STORE).delete('current');
+          tx.objectStore(PHOTO_STORE).clear();
           tx.oncomplete = () => resolve();
           tx.onerror = () => resolve();
         });
       } catch (e) {}
       photoPack = {};
+      fa27ManifestPages = {};
+      fa27Boxes = {};
+      fa27ImgCache = {};
       $('ghTokenInput').value = '';
       $('syncLog').textContent = 'Disconnected and cleared local cache.';
       updatePhotoUI();
       render();
+    }
+    async function ensureFa27Page(pageNum) {
+      const key = String(pageNum);
+      if (fa27ImgCache[key] || fa27Fetching[key]) return;
+      const token = getSavedToken();
+      const relPath = fa27ManifestPages[key] || `fa27/p${key}.jpg`;
+      if (!token) return;
+      fa27Fetching[key] = true;
+      try {
+        const data = await ghFetchContent(relPath, token);
+        fa27ImgCache[key] = 'data:image/jpeg;base64,' + data.content.replace(/\s+/g, '');
+        await dbPut('fa27_imgs', fa27ImgCache);
+      } catch (e) {
+      } finally {
+        delete fa27Fetching[key];
+        render();
+      }
+    }
+    function openZoomModal(src, box) {
+      $('zoomImg').src = src;
+      if (box) {
+        const rb = $('zoomRedBox');
+        rb.style.left = (box.x * 100) + '%';
+        rb.style.top = (box.y * 100) + '%';
+        rb.style.width = (box.w * 100) + '%';
+        rb.style.height = (box.h * 100) + '%';
+        $('zoomRedTag').textContent = '📍 ' + (box.label || 'FA27 Match');
+        rb.style.display = 'block';
+      } else {
+        $('zoomRedBox').style.display = 'none';
+      }
+      $('zoomModal').classList.add('open');
     }
     function getSavedToken() {
       try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
@@ -906,6 +966,11 @@
       try {
         const manResp = await ghFetchContent('manifest.json', token);
         const manifest = JSON.parse(atob(manResp.content.replace(/\s+/g, '')));
+        if (manifest.fa27_pages || manifest.fa27_boxes) {
+          fa27ManifestPages = manifest.fa27_pages || fa27ManifestPages;
+          fa27Boxes = manifest.fa27_boxes || fa27Boxes;
+          await dbPut('fa27_meta', { fa27_pages: fa27ManifestPages, fa27_boxes: fa27Boxes });
+        }
         const entries = Object.entries(manifest.slides || {});
         // Put currently viewed slide first so user sees a real photo in <1 second!
         const curCard = deck[idx];
@@ -1153,15 +1218,45 @@
           $('cardDiagram').innerHTML = '';
         }
         $('feedbackBody').textContent = item.exp;
-        const matchedPages = extractFaPageNums(item.fa).filter(p => FA27_PAGES[p]);
-        if (matchedPages.length) {
-          $('fa27Summary').innerHTML = `<span>📖 First Aid 2027 Page Match (${matchedPages.map(p => `p.${p} / PDF ${p + 21}`).join(' · ')})</span><span style="font-size:11px;color:var(--muted);">Tap to toggle ▾</span>`;
-          $('fa27Body').innerHTML = matchedPages.map(p => {
+        const allMatchedPages = extractFaPageNums(item.fa);
+        const hasAnyFa = allMatchedPages.length > 0;
+        if (hasAnyFa) {
+          const hasTok = !!getSavedToken();
+          $('fa27Summary').innerHTML = `<span>📖 First Aid 2027 Full Page Match (${allMatchedPages.map(p => `p.${p} / PDF ${p + 21}`).join(' · ')})</span><span style="font-size:11px;color:var(--muted);">Tap to toggle ▾</span>`;
+          $('fa27Body').innerHTML = allMatchedPages.map(p => {
+            const pKey = String(p);
             const info = FA27_PAGES[p];
-            return `<div class="fa27-item"><strong>FA27 Book p. ${p} (PDF p. ${p + 21}) — ${info.title}</strong><ul>${info.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`;
+            const box = (fa27Boxes[item.id] && fa27Boxes[item.id][pKey]) || null;
+            const imgUri = fa27ImgCache[pKey];
+            const bulletsHtml = info
+              ? `<div class="fa27-item"><strong>FA27 Book p. ${p} (PDF p. ${p + 21}) — ${info.title}</strong><ul>${info.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`
+              : `<div class="fa27-item"><strong>FA27 Book p. ${p} (PDF p. ${p + 21})</strong></div>`;
+            let pageImgHtml = '';
+            if (imgUri) {
+              const redBoxHtml = box
+                ? `<div class="fa-red-box" style="left:${(box.x*100).toFixed(2)}%;top:${(box.y*100).toFixed(2)}%;width:${(box.w*100).toFixed(2)}%;height:${(box.h*100).toFixed(2)}%;"><span class="fa-red-tag">📍 ${box.label || 'Here'}</span></div>`
+                : '';
+              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-hdr"><strong style="color:#dc2626;">Full FA27 Book p. ${p} (Red box = exact topic)</strong><span style="color:var(--muted);">Tap page to zoom</span></div><div class="fa-page-wrap" data-fapage="${pKey}" data-cardid="${item.id}"><img src="${imgUri}" alt="First Aid 2027 Book p.${p}" />${redBoxHtml}</div></div>`;
+            } else if (hasTok) {
+              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-loading">⏳ Loading full First Aid 2027 Book p. ${p} with red box...</div></div>`;
+              ensureFa27Page(p);
+            } else {
+              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-loading">🔒 Connect Auto-Sync above once to view full First Aid 2027 p. ${p} with red callout box.</div></div>`;
+            }
+            return bulletsHtml + pageImgHtml;
           }).join('');
+          // Wire tap-to-zoom on every FA27 page (keeps red box aligned!)
+          $('fa27Body').querySelectorAll('.fa-page-wrap').forEach(el => {
+            el.addEventListener('click', () => {
+              const pk = el.dataset.fapage;
+              const cid = el.dataset.cardid;
+              const uri = fa27ImgCache[pk];
+              const bx = (fa27Boxes[cid] && fa27Boxes[cid][pk]) || null;
+              if (uri) openZoomModal(uri, bx);
+            });
+          });
           $('fa27Box').style.display = 'block';
-          $('fa27Box').open = !ansState.correct;
+          $('fa27Box').open = true;
         } else {
           $('fa27Box').style.display = 'none';
         }
@@ -1225,8 +1320,7 @@
       render();
     });
     $('cardPhotoImg').addEventListener('click', () => {
-      $('zoomImg').src = $('cardPhotoImg').src;
-      $('zoomModal').classList.add('open');
+      openZoomModal($('cardPhotoImg').src, null);
     });
     $('zoomClose').addEventListener('click', () => $('zoomModal').classList.remove('open'));
     $('zoomModal').addEventListener('click', (e) => { if (e.target === $('zoomModal')) $('zoomModal').classList.remove('open'); });
