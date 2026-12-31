@@ -98,12 +98,29 @@
     .zoom-close { position: fixed; top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 14px; z-index: 10000; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
     .fa-page-card { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .fa-page-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11.5px; }
-    .fa-page-wrap { position: relative; display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: #fff; }
+    .fa-page-wrap { position: relative; display: block; width: 100%; max-width: 680px; margin: 0 auto; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: #fff; }
     .fa-page-wrap img { width: 100%; height: auto; display: block; }
     .fa-red-box { position: absolute; border: 2.5px solid rgba(220,38,38,0.92); border-radius: 8px; background: transparent; pointer-events: none; box-sizing: border-box; }
     .fa-hl { position: absolute; background: rgba(250,204,21,0.36); border-bottom: 2.5px solid #dc2626; border-radius: 2px; pointer-events: none; box-sizing: border-box; }
     .fa-page-loading { padding: 14px; text-align: center; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     button.photo-ready { border-color: var(--t3); color: var(--t3); }
+    .kbd-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
+    @media (hover: hover) {
+      .opt:hover { border-color: var(--primary); }
+    }
+    @media (min-width: 768px) {
+      body { padding: 22px 24px 52px; }
+      .wrap { max-width: 920px; }
+      .card { padding: 20px 24px; }
+      .prompt { font-size: 16px; }
+      .opt { font-size: 14px; padding: 12px 14px; }
+      .photo-box img { max-height: 440px; }
+      .zoom-stage { max-width: 94vw; max-height: 90vh; }
+      .zoom-stage img { max-width: 94vw; max-height: 90vh; }
+    }
+    @media (min-width: 900px) {
+      .kbd-hint { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -220,12 +237,17 @@
         <button id="prevBtn">← Prev</button>
         <button id="nextBtn" class="primary">Next →</button>
       </div>
+      <div class="kbd-hint">PC / iPad Keyboard: <strong>A–E</strong> (or <strong>1–5</strong>) answer · <strong>← / →</strong> prev/next · <strong>Esc</strong> close zoom</div>
     </div>
 
     <div id="schedulePanel" class="card sched-panel" style="display:none;">
       <div class="row">
         <strong>4-Tier Schedule (Saved on This Device)</strong>
-        <button id="resetProgress" style="font-size:11.5px;color:var(--t1);">Reset Progress</button>
+        <div class="row" style="gap:6px;">
+          <button id="exportProgressBtn" style="font-size:11.5px;">Copy Backup</button>
+          <button id="importProgressBtn" style="font-size:11.5px;">Restore Backup</button>
+          <button id="resetProgress" style="font-size:11.5px;color:var(--t1);">Reset Progress</button>
+        </div>
       </div>
       <table>
         <thead><tr><th>ID</th><th>Topic</th><th>Tier</th><th>Next Due</th></tr></thead>
@@ -1389,6 +1411,60 @@
         localStorage.removeItem(LEGACY_KEY);
         progress = loadProgress();
         buildDeck('due');
+      }
+    });
+    $('exportProgressBtn').addEventListener('click', async () => {
+      const payload = JSON.stringify(progress);
+      try {
+        await navigator.clipboard.writeText(payload);
+        alert('4-Tier progress backup copied! Paste it into "Restore Backup" on your iPhone, iPad, or PC.');
+      } catch (e) {
+        window.prompt('Copy this progress backup JSON:', payload);
+      }
+    });
+    $('importProgressBtn').addEventListener('click', () => {
+      const raw = window.prompt('Paste progress backup JSON from your other device:');
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid format');
+        saveProgress(parsed);
+        progress = loadProgress();
+        buildDeck(mode);
+        alert('Progress restored cleanly!');
+      } catch (e) {
+        alert('Could not restore backup: invalid JSON.');
+      }
+    });
+
+    // PC & iPad hardware keyboard shortcuts (ignored when typing inside inputs)
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && $('zoomModal').classList.contains('open')) {
+        $('zoomModal').classList.remove('open');
+        return;
+      }
+      if ($('zoomModal').classList.contains('open')) return;
+      const item = deck[idx];
+      if (!item) return;
+      const k = e.key.toLowerCase();
+      const optMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
+      if (k in optMap && sessionAnswers[item.id] === undefined && optMap[k] < item.opts.length) {
+        e.preventDefault();
+        applyResult(item, optMap[k], optMap[k] === item.ans);
+      } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && sessionAnswers[item.id] !== undefined)) {
+        e.preventDefault();
+        $('nextBtn').click();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (idx > 0) $('prevBtn').click();
+      } else if (k === 'l' && sessionAnswers[item.id] && sessionAnswers[item.id].correct) {
+        e.preventDefault();
+        $('btnLucky').click();
+      } else if (k === 'f' && sessionAnswers[item.id] && sessionAnswers[item.id].correct) {
+        e.preventDefault();
+        $('btnFastTrack').click();
       }
     });
 
