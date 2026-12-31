@@ -9,14 +9,23 @@
   <meta name="apple-mobile-web-app-title" content="Step 1 Studio" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>USMLE Step 1 Mobile Studio</title>
+  <script>
+    (function(){try{var t=localStorage.getItem('piyawat_step1_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();
+  </script>
   <style>
     :root {
       --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b; --primary: #2563eb;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #0b0e14; --card: #151922; --border: #262c3a; --fg: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa;
       }
+    }
+    :root[data-theme="light"] {
+      --bg: #ffffff; --card: #f8fafc; --border: #e2e8f0; --fg: #0f172a; --muted: #64748b; --primary: #2563eb;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0e14; --card: #151922; --border: #262c3a; --fg: #f1f5f9; --muted: #94a3b8; --primary: #60a5fa;
     }
     * { box-sizing: border-box; }
     body {
@@ -29,6 +38,14 @@
     }
     .wrap { max-width: 720px; margin: 0 auto; }
     header { padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .theme-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    a.local-hero {
+      display: block; text-decoration: none; color: #ffffff; margin-bottom: 18px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 14px; padding: 14px 16px;
+    }
+    a.local-hero .ltitle { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    a.local-hero .lsub { font-size: 12px; color: #dbeafe; }
     h1 { font-size: 22px; margin: 0 0 4px; }
     .sub { font-size: 13px; color: var(--muted); margin: 0; }
     section { margin-bottom: 24px; }
@@ -54,13 +71,37 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>USMLE Step 1 Mobile Studio</h1>
+      <div class="hdr-row">
+        <h1>USMLE Step 1 Mobile Studio</h1>
+        <button id="themeToggleBtn" class="theme-btn">🌙 Dark</button>
+      </div>
       <p class="sub">Personal interactive animations, rapid-fire quizzes, and pronunciation/podcast audio.</p>
     </header>
-    <section><h2>🧠 Daily Smart Review (Spaced Repetition — Only What Is Due)</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Smart Daily Review — 4-Tier Retention Engine (USMLE Step 1)</div><div class="cta">Open →</div></a></div></section><section><h2>🔬 Pathology &amp; Normal Histology Photo-Quiz Vault</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html?mode=photos"><div class="sys">General Pathology &amp; Histology</div><div class="title">Pathology &amp; Normal Histology Photo-Quiz Vault — 19 Real Slides (Blind → Labeled)</div><div class="cta">Open Photo Quizzes →</div></a></div></section><section><h2>🎧 Audio Studio (Podcasts & Zero-Intro Vocab)</h2><div class="grid"><a class="card" href="studio/cardiology/Audio_Cardio_Session1_Player.html"><div class="sys">Cardiovascular</div><div class="title">USMLE Step 1 Audio Studio — Session 1 (Podcast + Pronunciation)</div><div class="cta">Open →</div></a></div></section><section><h2>🫀 Interactive Animations</h2><div class="grid"><a class="card" href="studio/cardiology/MVP_in_Motion.html"><div class="sys">Cardiovascular</div><div class="title">Mitral Valve Prolapse (MVP) in Motion — USMLE Step 1 Notebook</div><div class="cta">Open →</div></a></div></section><section><h2>⚡ Topic Rapid-Fire Quiz Trainers</h2><div class="grid"><a class="card" href="studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</div><div class="cta">Open →</div></a><a class="card" href="studio/cardiology/Rheumatic_and_IE_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Rheumatic Fever &amp; Infective Endocarditis — 12-Question Step 1 Trainer (FA27 p.318–319)</div><div class="cta">Open →</div></a></div></section>
+    <a class="local-hero" href="http://192.168.1.163:8765">
+      <div class="ltitle">📖 Open Full-Page Home Wi-Fi Mode (48 Cards) →</div>
+      <div class="lsub">Circled First Aid 2027 pages · Pathoma 2023 + 2019 Pink Notes · All Real Pathology Slides</div>
+    </a>
+    <section><h2>🧠 Daily Smart Review (Spaced Repetition — Only What Is Due)</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Smart Daily Review — 4-Tier Retention Engine (USMLE Step 1)</div><div class="cta">Open →</div></a></div></section><section><h2>🔬 Pathology & Normal Histology Photo-Quiz Vault</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html?mode=photos"><div class="sys">General Pathology</div><div class="title">Pathology &amp; Normal Histology Photo-Quiz Vault — 19 Real Slides (Blind → Labeled)</div><div class="cta">Open →</div></a></div></section><section><h2>🎧 Audio Studio (Podcasts & Zero-Intro Vocab)</h2><div class="grid"><a class="card" href="studio/cardiology/Audio_Cardio_Session1_Player.html"><div class="sys">Cardiovascular</div><div class="title">USMLE Step 1 Audio Studio — Session 1 (Podcast + Pronunciation)</div><div class="cta">Open →</div></a></div></section><section><h2>🫀 Interactive Animations</h2><div class="grid"><a class="card" href="studio/cardiology/MVP_in_Motion.html"><div class="sys">Cardiovascular</div><div class="title">Mitral Valve Prolapse (MVP) in Motion — USMLE Step 1 Notebook</div><div class="cta">Open →</div></a></div></section><section><h2>⚡ Topic Rapid-Fire Quiz Trainers</h2><div class="grid"><a class="card" href="studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</div><div class="cta">Open →</div></a><a class="card" href="studio/cardiology/Rheumatic_and_IE_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Rheumatic Fever &amp; Infective Endocarditis — 12-Question Step 1 Trainer (FA27 p.318–319)</div><div class="cta">Open →</div></a></div></section>
     <div class="tip">
       <strong>iPhone Tip:</strong> In Safari, tap <strong>Share (□↑) → Add to Home Screen</strong> to save this as an app icon on your phone.
     </div>
   </div>
+  <script>
+    (function(){
+      const KEY = 'piyawat_step1_theme';
+      function cur(){
+        try { const s = localStorage.getItem(KEY); if (s === 'dark' || s === 'light') return s; } catch(e){}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      function apply(t){
+        document.documentElement.dataset.theme = t;
+        try { localStorage.setItem(KEY, t); } catch(e){}
+        const b = document.getElementById('themeToggleBtn');
+        if (b) b.textContent = t === 'dark' ? '☀️ White' : '🌙 Dark';
+      }
+      apply(cur());
+      document.getElementById('themeToggleBtn').addEventListener('click', () => apply(cur() === 'dark' ? 'light' : 'dark'));
+    })();
+  </script>
 </body>
 </html>
