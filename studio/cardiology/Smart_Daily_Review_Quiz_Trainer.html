@@ -91,11 +91,16 @@
     .photo-pill { padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10.5px; background: rgba(124,58,237,0.14); color: #7c3aed; }
     .photo-pill.labeled { background: rgba(22,163,74,0.15); color: var(--t3); }
     .photo-hint { font-size: 11.5px; color: var(--muted); padding: 8px 10px; border: 1px dashed var(--border); border-radius: 8px; margin: 8px 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.94); align-items: center; justify-content: center; padding: 14px; overflow: auto; }
-    .zoom-modal.open { display: flex; }
-    .zoom-stage { position: relative; display: inline-block; max-width: 98vw; max-height: 92vh; }
-    .zoom-stage img { max-width: 98vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; display: block; object-fit: contain; }
-    .zoom-close { position: fixed; top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 14px; z-index: 10000; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
+    body.modal-open { overflow: hidden; position: fixed; left: 0; right: 0; width: 100%; }
+    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.95); overflow: hidden; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
+    .zoom-modal.open { display: flex; align-items: center; justify-content: center; }
+    .zoom-viewport { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: grab; }
+    .zoom-viewport.dragging { cursor: grabbing; }
+    .zoom-stage { position: relative; display: inline-block; max-width: 96vw; max-height: 88vh; transform-origin: center center; will-change: transform; }
+    .zoom-stage img { max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 8px; display: block; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+    .zoom-controls { position: fixed; top: max(14px, calc(env(safe-area-inset-top) + 8px)); right: 14px; z-index: 10001; display: flex; align-items: center; gap: 6px; }
+    .zoom-btn { background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; backdrop-filter: blur(8px); cursor: pointer; }
+    .zoom-hint { position: fixed; bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); left: 50%; transform: translateX(-50%); z-index: 10001; background: rgba(15,23,42,0.78); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; font-size: 11px; white-space: nowrap; pointer-events: none; }
     .fa-page-card { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .fa-page-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11.5px; }
     .fa-page-wrap { position: relative; display: block; width: 100%; max-width: 680px; margin: 0 auto; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: #fff; }
@@ -257,12 +262,20 @@
   </div>
 
   <div id="zoomModal" class="zoom-modal">
-    <button id="zoomClose" class="zoom-close">✕ Close</button>
-    <div id="zoomStage" class="zoom-stage">
-      <img id="zoomImg" alt="Zoomed slide" />
-      <div id="zoomHighlights"></div>
-      <div id="zoomRedBox" class="fa-red-box" style="display:none;"></div>
+    <div class="zoom-controls">
+      <button id="zoomOutBtn" type="button" class="zoom-btn" aria-label="Zoom out">−</button>
+      <button id="zoomResetBtn" type="button" class="zoom-btn">1×</button>
+      <button id="zoomInBtn" type="button" class="zoom-btn" aria-label="Zoom in">+</button>
+      <button id="zoomClose" type="button" class="zoom-btn">✕ Close</button>
     </div>
+    <div id="zoomViewport" class="zoom-viewport">
+      <div id="zoomStage" class="zoom-stage">
+        <img id="zoomImg" alt="Zoomed slide" draggable="false" />
+        <div id="zoomHighlights"></div>
+        <div id="zoomRedBox" class="fa-red-box" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="zoom-hint">Pinch or double-tap to zoom · Drag to pan · Pinch in or swipe down to close</div>
   </div>
 
   <script>
@@ -932,6 +945,28 @@
         render();
       }
     }
+    let zScale = 1, zTx = 0, zTy = 0, zSavedScrollY = 0, zHistoryPushed = false;
+    function applyZoomTransform(animate) {
+      const stage = $('zoomStage');
+      stage.style.transition = animate ? 'transform 0.18s ease-out' : 'none';
+      stage.style.transform = `translate3d(${zTx.toFixed(1)}px, ${zTy.toFixed(1)}px, 0) scale(${zScale.toFixed(3)})`;
+      const rb = $('zoomResetBtn');
+      if (rb) rb.textContent = `${Math.round(zScale * 100)}%`;
+    }
+    function clampZoomPan() {
+      if (zScale <= 1.01) { zTx = 0; zTy = 0; return; }
+      const stage = $('zoomStage');
+      const rectW = stage.offsetWidth || window.innerWidth;
+      const rectH = stage.offsetHeight || window.innerHeight;
+      const maxX = Math.max(0, (rectW * zScale - window.innerWidth * 0.92) / 2 + 40);
+      const maxY = Math.max(0, (rectH * zScale - window.innerHeight * 0.86) / 2 + 40);
+      zTx = Math.max(-maxX, Math.min(maxX, zTx));
+      zTy = Math.max(-maxY, Math.min(maxY, zTy));
+    }
+    function resetZoomView(animate) {
+      zScale = 1; zTx = 0; zTy = 0;
+      applyZoomTransform(animate);
+    }
     function openZoomModal(src, box) {
       $('zoomImg').src = src;
       const zh = $('zoomHighlights');
@@ -955,7 +990,28 @@
       } else {
         $('zoomRedBox').style.display = 'none';
       }
+      if (!$('zoomModal').classList.contains('open')) {
+        zSavedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        document.body.style.top = `-${zSavedScrollY}px`;
+        document.body.classList.add('modal-open');
+        try { history.pushState({ step1Zoom: true }, ''); zHistoryPushed = true; } catch (e) {}
+      }
       $('zoomModal').classList.add('open');
+      resetZoomView(false);
+    }
+    function closeZoomModal(fromPopState) {
+      if (!$('zoomModal').classList.contains('open')) return;
+      $('zoomModal').classList.remove('open');
+      document.body.classList.remove('modal-open');
+      document.body.style.top = '';
+      window.scrollTo(0, zSavedScrollY);
+      resetZoomView(false);
+      if (!fromPopState && zHistoryPushed) {
+        zHistoryPushed = false;
+        try { history.back(); } catch (e) {}
+      } else {
+        zHistoryPushed = false;
+      }
     }
     function getSavedToken() {
       try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
@@ -1391,8 +1447,200 @@
     $('cardPhotoImg').addEventListener('click', () => {
       openZoomModal($('cardPhotoImg').src, null);
     });
-    $('zoomClose').addEventListener('click', () => $('zoomModal').classList.remove('open'));
-    $('zoomModal').addEventListener('click', (e) => { if (e.target === $('zoomModal')) $('zoomModal').classList.remove('open'); });
+    $('zoomClose').addEventListener('click', () => closeZoomModal(false));
+    $('zoomResetBtn').addEventListener('click', () => resetZoomView(true));
+    $('zoomInBtn').addEventListener('click', () => {
+      zScale = Math.min(4.5, +(zScale + 0.6).toFixed(2));
+      clampZoomPan();
+      applyZoomTransform(true);
+    });
+    $('zoomOutBtn').addEventListener('click', () => {
+      zScale = Math.max(1, +(zScale - 0.6).toFixed(2));
+      clampZoomPan();
+      applyZoomTransform(true);
+    });
+    window.addEventListener('popstate', () => {
+      if ($('zoomModal').classList.contains('open')) closeZoomModal(true);
+    });
+
+    // Native-grade touch (iPhone/iPad) + mouse/wheel (PC) pan, pinch-zoom, double-tap, pinch-in-to-close, swipe-down-to-close
+    (function wireLightboxGestures() {
+      const vp = $('zoomViewport');
+      let mode = 'none'; // 'pan' | 'pinch' | 'swipeClose'
+      let startDist = 0, startScale = 1, startTx = 0, startTy = 0, startX = 0, startY = 0, midX = 0, midY = 0;
+      let lastTapTime = 0, pinchMinScale = 1, moved = false;
+
+      function dist(t1, t2) { return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); }
+      function mid(t1, t2) { return { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 }; }
+
+      vp.addEventListener('touchstart', (e) => {
+        if (!$('zoomModal').classList.contains('open')) return;
+        moved = false;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          mode = 'pinch';
+          startDist = Math.max(10, dist(e.touches[0], e.touches[1]));
+          startScale = zScale;
+          pinchMinScale = zScale;
+          startTx = zTx;
+          startTy = zTy;
+          const m = mid(e.touches[0], e.touches[1]);
+          midX = m.x; midY = m.y;
+        } else if (e.touches.length === 1) {
+          e.preventDefault();
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startTx = zTx;
+          startTy = zTy;
+          mode = zScale > 1.03 ? 'pan' : 'swipeClose';
+        }
+      }, { passive: false });
+
+      vp.addEventListener('touchmove', (e) => {
+        if (!$('zoomModal').classList.contains('open')) return;
+        e.preventDefault();
+        if (mode === 'pinch' && e.touches.length === 2) {
+          moved = true;
+          const d = dist(e.touches[0], e.touches[1]);
+          const ratio = d / startDist;
+          const rawScale = startScale * ratio;
+          pinchMinScale = Math.min(pinchMinScale, rawScale);
+          zScale = Math.max(0.65, Math.min(4.5, rawScale));
+          const m = mid(e.touches[0], e.touches[1]);
+          const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+          const factor = zScale / startScale;
+          zTx = (m.x - cx) - ((midX - cx) - startTx) * factor;
+          zTy = (m.y - cy) - ((midY - cy) - startTy) * factor;
+          if (zScale > 1) clampZoomPan();
+          applyZoomTransform(false);
+        } else if (mode === 'pan' && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          zTx = startTx + dx;
+          zTy = startTy + dy;
+          clampZoomPan();
+          applyZoomTransform(false);
+        } else if (mode === 'swipeClose' && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.hypot(dx, dy) > 6) moved = true;
+          zTy = dy;
+          zTx = dx * 0.25;
+          const shrink = Math.max(0.84, 1 - Math.abs(dy) / 900);
+          $('zoomStage').style.transition = 'none';
+          $('zoomStage').style.transform = `translate3d(${zTx.toFixed(1)}px, ${zTy.toFixed(1)}px, 0) scale(${shrink.toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      vp.addEventListener('touchend', (e) => {
+        if (!$('zoomModal').classList.contains('open')) return;
+        if (mode === 'pinch') {
+          // Two-finger pinch IN closes the viewer cleanly (like native iOS Photos!)
+          if (zScale < 0.86 || (startScale <= 1.15 && pinchMinScale < 0.90)) {
+            mode = 'none';
+            closeZoomModal(false);
+            return;
+          }
+          if (zScale < 1.02) {
+            resetZoomView(true);
+          } else {
+            clampZoomPan();
+            applyZoomTransform(true);
+          }
+          mode = e.touches.length === 1 ? 'pan' : 'none';
+          if (e.touches.length === 1) {
+            startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+            startTx = zTx; startTy = zTy;
+          }
+          return;
+        }
+        if (mode === 'swipeClose') {
+          if (Math.abs(zTy) > 85) {
+            mode = 'none';
+            closeZoomModal(false);
+            return;
+          }
+          if (!moved) {
+            const now = Date.now();
+            if (now - lastTapTime < 280) {
+              // Double-tap zooms in around tapped point
+              zScale = 2.4;
+              zTx = (window.innerWidth / 2 - startX) * 1.1;
+              zTy = (window.innerHeight / 2 - startY) * 1.1;
+              clampZoomPan();
+              applyZoomTransform(true);
+              lastTapTime = 0;
+            } else {
+              lastTapTime = now;
+              if (e.target === vp) {
+                setTimeout(() => { if (Date.now() - lastTapTime >= 260 && lastTapTime > 0 && zScale <= 1.02) closeZoomModal(false); }, 270);
+              }
+            }
+          } else {
+            resetZoomView(true);
+          }
+          mode = 'none';
+          return;
+        }
+        if (mode === 'pan') {
+          if (!moved) {
+            const now = Date.now();
+            if (now - lastTapTime < 280) {
+              resetZoomView(true);
+              lastTapTime = 0;
+            } else {
+              lastTapTime = now;
+            }
+          }
+          mode = 'none';
+        }
+      }, { passive: false });
+
+      // PC Mouse drag, double-click zoom, and wheel zoom
+      let mDrag = false, mMoved = false, mStartX = 0, mStartY = 0;
+      vp.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        mDrag = true; mMoved = false;
+        mStartX = e.clientX; mStartY = e.clientY;
+        startTx = zTx; startTy = zTy;
+        if (zScale > 1.02) vp.classList.add('dragging');
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!mDrag || zScale <= 1.02) return;
+        const dx = e.clientX - mStartX, dy = e.clientY - mStartY;
+        if (Math.hypot(dx, dy) > 4) mMoved = true;
+        zTx = startTx + dx; zTy = startTy + dy;
+        clampZoomPan();
+        applyZoomTransform(false);
+      });
+      window.addEventListener('mouseup', () => {
+        mDrag = false;
+        vp.classList.remove('dragging');
+      });
+      vp.addEventListener('click', (e) => {
+        if (e.target === vp && !mMoved && zScale <= 1.02) closeZoomModal(false);
+      });
+      vp.addEventListener('dblclick', (e) => {
+        if (zScale > 1.1) {
+          resetZoomView(true);
+        } else {
+          zScale = 2.3;
+          zTx = (window.innerWidth / 2 - e.clientX) * 1.1;
+          zTy = (window.innerHeight / 2 - e.clientY) * 1.1;
+          clampZoomPan();
+          applyZoomTransform(true);
+        }
+      });
+      vp.addEventListener('wheel', (e) => {
+        if (!$('zoomModal').classList.contains('open')) return;
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 0.25 : -0.25;
+        zScale = Math.max(1, Math.min(4.5, +(zScale + step).toFixed(2)));
+        clampZoomPan();
+        applyZoomTransform(false);
+      }, { passive: false });
+    })();
     $('prevBtn').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
     $('nextBtn').addEventListener('click', () => {
       if (idx < deck.length - 1) { idx++; render(); }
@@ -1443,7 +1691,7 @@
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'Escape' && $('zoomModal').classList.contains('open')) {
-        $('zoomModal').classList.remove('open');
+        closeZoomModal(false);
         return;
       }
       if ($('zoomModal').classList.contains('open')) return;
