@@ -1048,6 +1048,7 @@
           await savePhotoPackToDB(photoPack);
         }
         try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+        if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
 
         // Also pre-cache ALL First Aid 2027 full pages into IndexedDB so 100% works offline on the subway!
         const faEntries = Object.entries(fa27ManifestPages || {});

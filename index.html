@@ -218,12 +218,14 @@
           $('homeTokenInput').value = tok;
         }
       }
-      async function runSync(tok) {
+      async function runSync(tok, silent) {
         tok = (tok || '').trim();
-        if (!tok) { $('homeSyncLog').textContent = 'Please paste your GitHub key first.'; return; }
+        if (!tok) { if (!silent) $('homeSyncLog').textContent = 'Please paste your GitHub key first.'; return; }
+        if (navigator.onLine === false) return;
         $('homeUnlockBtn').disabled = true;
-        $('homeSyncLog').textContent = 'Connecting to private vault...';
+        if (!silent) $('homeSyncLog').textContent = 'Connecting to private vault...';
         try {
+          if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
           const manResp = await ghGet('manifest.json', tok);
           const man = JSON.parse(atob(manResp.content.replace(/\s+/g, '')));
           await dbPut('fa27_meta', { fa27_pages: man.fa27_pages || {}, fa27_boxes: man.fa27_boxes || {} });
@@ -242,7 +244,7 @@
               saved[sid] = { blind: bUri, labeled: lUri, bPath: info.blind, lPath: info.labeled };
             }));
             await dbPut('current', { version: 2, updated: new Date().toISOString().slice(0,10), slides: saved });
-            $('homeSyncLog').textContent = `Caching slides: ${Object.keys(saved).length}/${sEntries.length}...`;
+            if (!silent) $('homeSyncLog').textContent = `Caching slides: ${Object.keys(saved).length}/${sEntries.length}...`;
           }
           const faImgs = (await dbGet('fa27_imgs')) || {};
           const fEntries = Object.entries(man.fa27_pages || {});
@@ -255,30 +257,30 @@
               } catch(e) {}
             }));
             await dbPut('fa27_imgs', faImgs);
-            $('homeSyncLog').textContent = `Caching for subway: ${Object.keys(saved).length}/${sEntries.length} slides · ${Object.keys(faImgs).length}/${fEntries.length} FA27 pages...`;
+            if (!silent) $('homeSyncLog').textContent = `Caching for subway: ${Object.keys(saved).length}/${sEntries.length} slides · ${Object.keys(faImgs).length}/${fEntries.length} FA27 pages...`;
           }
           try { localStorage.setItem(TOKEN_KEY, tok); } catch(e) {}
-          $('homeSyncLog').textContent = '✈️ Done! All slides & FA27 pages cached offline.';
+          if (!silent) $('homeSyncLog').textContent = '✈️ Done! All slides & FA27 pages cached offline.';
           await refreshStatus();
         } catch(err) {
-          $('homeSyncLog').textContent = '✗ ' + err.message;
+          if (!silent) $('homeSyncLog').textContent = '✗ ' + err.message;
         } finally {
           $('homeUnlockBtn').disabled = false;
         }
       }
-      $('homeUnlockBtn').addEventListener('click', () => runSync($('homeTokenInput').value));
+      $('homeUnlockBtn').addEventListener('click', () => runSync($('homeTokenInput').value, false));
       $('homeResyncBtn').addEventListener('click', () => {
         let tok = '';
         try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch(e) {}
         $('homeSyncCard').classList.remove('ready');
         $('homeSyncSetup').style.display = 'block';
         $('homeSyncReady').style.display = 'none';
-        if (tok) runSync(tok);
+        if (tok) runSync(tok, false);
       });
       refreshStatus().then(() => {
         let tok = '';
         try { tok = (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch(e) {}
-        if (tok && $('homeSyncReady').style.display === 'none') runSync(tok);
+        if (tok) runSync(tok, $('homeSyncReady').style.display !== 'none');
       });
     })();
   </script>
