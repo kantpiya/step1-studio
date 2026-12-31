@@ -796,16 +796,20 @@
     async function loadPhotoPackFromDB() {
       try {
         const db = await openPhotoDB();
-        const tx = db.transaction(PHOTO_STORE, 'readonly');
-        const req = tx.objectStore(PHOTO_STORE).get('current');
-        req.onsuccess = () => {
-          if (req.result && req.result.slides) {
-            photoPack = req.result.slides;
-          }
-          updatePhotoUI();
-          render();
-        };
-      } catch (e) { updatePhotoUI(); }
+        await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE).get('current');
+          req.onsuccess = () => {
+            if (req.result && req.result.slides) {
+              photoPack = req.result.slides;
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
+        });
+      } catch (e) {}
+      updatePhotoUI();
+      render();
     }
     async function savePhotoPackToDB(packObj) {
       const db = await openPhotoDB();
@@ -1138,8 +1142,14 @@
       }
     });
 
-    buildDeck('due');
-    loadPhotoPackFromDB();
+    const urlMode = new URLSearchParams(window.location.search).get('mode');
+    const initialMode = ['due', 'photos', 'T1', 'T2', 'T34', 'fa27', 'all'].includes(urlMode) ? urlMode : 'due';
+    buildDeck(initialMode);
+    loadPhotoPackFromDB().then(() => {
+      if (initialMode === 'photos' && Object.keys(photoPack).length === 0) {
+        $('photoPanel').style.display = 'block';
+      }
+    });
   </script>
 </body>
 </html>
