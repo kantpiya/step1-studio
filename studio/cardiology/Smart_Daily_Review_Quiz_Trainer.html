@@ -941,16 +941,21 @@
     }
     function updatePhotoUI() {
       const n = Object.keys(photoPack).length;
+      const faHave = Object.keys(fa27ImgCache).length;
+      const faTot = Object.keys(fa27ManifestPages).length || 42;
       const hasTok = !!getSavedToken();
-      $('photoBadge').textContent = String(n);
-      $('togglePhotos').classList.toggle('photo-ready', n > 0);
+      $('photoBadge').textContent = (n > 0 && faHave >= faTot) ? `${n}+FA` : String(n);
+      $('togglePhotos').classList.toggle('photo-ready', n > 0 && faHave >= faTot);
       $('btnSyncNow').style.display = hasTok ? 'inline-block' : 'none';
       if (syncInProgress) {
-        $('photoStatus').textContent = `Syncing... (${n} ready)`;
+        $('photoStatus').textContent = `Syncing... (${n} slides · ${faHave}/${faTot} FA27)`;
         $('photoStatus').className = 'chip T2';
-      } else if (n > 0) {
-        $('photoStatus').textContent = hasTok ? `Auto-Sync ON (${n} slides cached)` : `Cached (${n} slides)`;
+      } else if (n > 0 && faHave >= faTot) {
+        $('photoStatus').textContent = `✈️ Subway Offline Ready (${n} slides + ${faHave} FA27)`;
         $('photoStatus').className = 'chip T3';
+      } else if (n > 0) {
+        $('photoStatus').textContent = hasTok ? `Cached (${n} slides · ${faHave}/${faTot} FA27)` : `Cached (${n} slides)`;
+        $('photoStatus').className = 'chip T2';
       } else {
         $('photoStatus').textContent = hasTok ? 'Connected — syncing...' : 'Not connected';
         $('photoStatus').className = 'chip';
@@ -1022,9 +1027,27 @@
           await savePhotoPackToDB(photoPack);
         }
         try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
-        $('syncLog').textContent = `✓ All ${Object.keys(photoPack).length} slides synced & cached offline. Future slides auto-sync automatically.`;
+
+        // Also pre-cache ALL First Aid 2027 full pages into IndexedDB so 100% works offline on the subway!
+        const faEntries = Object.entries(fa27ManifestPages || {});
+        const missingFa = faEntries.filter(([pKey]) => !fa27ImgCache[pKey]);
+        if (missingFa.length > 0) {
+          for (let i = 0; i < missingFa.length; i += 4) {
+            const batch = missingFa.slice(i, i + 4);
+            await Promise.all(batch.map(async ([pKey, relPath]) => {
+              try {
+                const fData = await ghFetchContent(relPath, token);
+                fa27ImgCache[pKey] = 'data:image/jpeg;base64,' + fData.content.replace(/\s+/g, '');
+              } catch (e) {}
+            }));
+            await dbPut('fa27_imgs', fa27ImgCache);
+            $('syncLog').textContent = `Caching for subway offline: ${Object.keys(photoPack).length}/${entries.length} slides · ${Object.keys(fa27ImgCache).length}/${faEntries.length} FA27 pages...`;
+            updatePhotoUI();
+          }
+        }
+        $('syncLog').textContent = `✈️ Subway Offline Ready! ${Object.keys(photoPack).length} slides + ${Object.keys(fa27ImgCache).length} First Aid 2027 pages cached on this iPhone.`;
         if (interactive) {
-          setTimeout(() => { $('photoPanel').style.display = 'none'; }, 900);
+          setTimeout(() => { $('photoPanel').style.display = 'none'; }, 1100);
         }
       } catch (err) {
         $('syncLog').textContent = '✗ ' + err.message;
@@ -1381,6 +1404,9 @@
 
     const urlMode = new URLSearchParams(window.location.search).get('mode');
     const initialMode = ['due', 'photos', 'T1', 'T2', 'T34', 'fa27', 'all'].includes(urlMode) ? urlMode : 'due';
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../../sw.js').catch(() => {});
+    }
     buildDeck(initialMode);
     loadPhotoPackFromDB().then(() => {
       const tok = getSavedToken();
