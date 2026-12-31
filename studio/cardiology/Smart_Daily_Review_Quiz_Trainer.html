@@ -3,8 +3,9 @@
 <head>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Smart Daily Review — 4-Tier Retention Engine (USMLE Step 1)</title>
   <script>
     (function(){try{var t=localStorage.getItem('piyawat_step1_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();
@@ -78,7 +79,7 @@
     .fa27-box summary { cursor: pointer; font-weight: 700; color: var(--t4); list-style: none; display: flex; justify-content: space-between; align-items: center; }
     .fa27-box summary::-webkit-details-marker { display: none; }
     .fa27-item { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); line-height: 1.45; }
-    .fa27-item strong { color: var(--text); }
+    .fa27-item strong { color: var(--fg); }
     .fa27-item ul { margin: 4px 0 0; padding-left: 17px; }
     .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
     .sched-panel { margin-top: 14px; font-size: 12px; }
@@ -94,20 +95,19 @@
     .zoom-modal.open { display: flex; }
     .zoom-stage { position: relative; display: inline-block; max-width: 98vw; max-height: 92vh; }
     .zoom-stage img { max-width: 98vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; display: block; object-fit: contain; }
-    .zoom-close { position: fixed; top: 14px; right: 14px; z-index: 10000; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
+    .zoom-close { position: fixed; top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 14px; z-index: 10000; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 999px; font-size: 13px; }
     .fa-page-card { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .fa-page-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11.5px; }
     .fa-page-wrap { position: relative; display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; background: #fff; }
     .fa-page-wrap img { width: 100%; height: auto; display: block; }
     .fa-red-box { position: absolute; border: 2.5px solid rgba(220,38,38,0.92); border-radius: 8px; background: transparent; pointer-events: none; box-sizing: border-box; }
-    .fa-red-tag { position: absolute; top: -19px; left: 0; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; white-space: nowrap; letter-spacing: 0.02em; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
     .fa-hl { position: absolute; background: rgba(250,204,21,0.36); border-bottom: 2.5px solid #dc2626; border-radius: 2px; pointer-events: none; box-sizing: border-box; }
-    .fa-page-loading { padding: 14px; text-align: center; font-size: 11.5px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; }
+    .fa-page-loading { padding: 14px; text-align: center; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     button.photo-ready { border-color: var(--t3); color: var(--t3); }
   </style>
 </head>
 <body>
-<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+<div style="position:sticky;top:0;z-index:999;padding:max(8px, env(safe-area-inset-top)) 14px 8px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><div style="display:flex;align-items:center;gap:8px;"><button id="barThemeToggle" type="button" style="display:none;padding:4px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.85);color:#f8fafc;font-size:11.5px;font-weight:700;cursor:pointer;">🌙 Dark</button><span style="color:#94a3b8;font-size:12px;">Step 1 Studio</span></div></div>
   <div class="wrap">
     <div class="row header">
       <div>
@@ -239,7 +239,7 @@
     <div id="zoomStage" class="zoom-stage">
       <img id="zoomImg" alt="Zoomed slide" />
       <div id="zoomHighlights"></div>
-      <div id="zoomRedBox" class="fa-red-box" style="display:none;"><span id="zoomRedTag" class="fa-red-tag"></span></div>
+      <div id="zoomRedBox" class="fa-red-box" style="display:none;"></div>
     </div>
   </div>
 
@@ -929,7 +929,6 @@
         rb.style.top = (box.y * 100) + '%';
         rb.style.width = (box.w * 100) + '%';
         rb.style.height = (box.h * 100) + '%';
-        $('zoomRedTag').textContent = '📍 ' + (box.label || 'FA27 Match');
         rb.style.display = 'block';
       } else {
         $('zoomRedBox').style.display = 'none';
@@ -942,7 +941,7 @@
     function updatePhotoUI() {
       const n = Object.keys(photoPack).length;
       const faHave = Object.keys(fa27ImgCache).length;
-      const faTot = Object.keys(fa27ManifestPages).length || 42;
+      const faTot = Object.keys(fa27ManifestPages).length || 41;
       const hasTok = !!getSavedToken();
       $('photoBadge').textContent = (n > 0 && faHave >= faTot) ? `${n}+FA` : String(n);
       $('togglePhotos').classList.toggle('photo-ready', n > 0 && faHave >= faTot);
@@ -1273,17 +1272,25 @@
                 ? box.highlights.map(hl => `<div class="fa-hl" style="left:${(hl.x*100).toFixed(2)}%;top:${(hl.y*100).toFixed(2)}%;width:${(hl.w*100).toFixed(2)}%;height:${(hl.h*100).toFixed(2)}%;"></div>`).join('')
                 : '';
               const redBoxHtml = box
-                ? `<div class="fa-red-box" style="left:${(box.x*100).toFixed(2)}%;top:${(box.y*100).toFixed(2)}%;width:${(box.w*100).toFixed(2)}%;height:${(box.h*100).toFixed(2)}%;"><span class="fa-red-tag">📍 ${box.label || 'Here'}</span></div>`
+                ? `<div class="fa-red-box" style="left:${(box.x*100).toFixed(2)}%;top:${(box.y*100).toFixed(2)}%;width:${(box.w*100).toFixed(2)}%;height:${(box.h*100).toFixed(2)}%;"></div>`
                 : '';
-              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-hdr"><strong style="color:#dc2626;">Full FA27 Book p. ${p} (Highlighted + Boxed)</strong><span style="color:var(--muted);">Tap page to zoom</span></div><div class="fa-page-wrap" data-fapage="${pKey}" data-cardid="${item.id}"><img src="${imgUri}" alt="First Aid 2027 Book p.${p}" />${hlsHtml}${redBoxHtml}</div></div>`;
+              const matchLabel = (box && box.label) ? ` — ${box.label}` : '';
+              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-hdr"><strong style="color:#dc2626;">Full FA27 Book p. ${p}${matchLabel}</strong><span style="color:var(--muted);">Tap page to zoom</span></div><div class="fa-page-wrap" data-fapage="${pKey}" data-cardid="${item.id}"><img src="${imgUri}" alt="First Aid 2027 Book p.${p}" />${hlsHtml}${redBoxHtml}</div></div>`;
             } else if (hasTok) {
               pageImgHtml = `<div class="fa-page-card"><div class="fa-page-loading">⏳ Loading full First Aid 2027 Book p. ${p} with red box...</div></div>`;
               ensureFa27Page(p);
             } else {
-              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-loading">🔒 Connect Auto-Sync above once to view full First Aid 2027 p. ${p} with red callout box.</div></div>`;
+              pageImgHtml = `<div class="fa-page-card"><div class="fa-page-loading"><span>🔒 Full First Aid 2027 p. ${p} (boxed &amp; highlighted) is ready for offline sync.</span><button type="button" class="primary fa-unlock-btn" style="padding:6px 12px;font-size:12px;">🔓 Unlock FA27 Pages &amp; Slides (1-Time)</button></div></div>`;
             }
             return bulletsHtml + pageImgHtml;
           }).join('');
+          $('fa27Body').querySelectorAll('.fa-unlock-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              $('photoPanel').style.display = 'block';
+              $('photoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              setTimeout(() => $('ghTokenInput').focus(), 250);
+            });
+          });
           // Wire tap-to-zoom on every FA27 page (keeps red box aligned!)
           $('fa27Body').querySelectorAll('.fa-page-wrap').forEach(el => {
             el.addEventListener('click', () => {
@@ -1407,6 +1414,18 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('../../sw.js').catch(() => {});
     }
+    // Support 1-tap #pat= auto-connect (immediately strips token from URL bar/history)
+    (function captureHashToken() {
+      try {
+        const h = window.location.hash || '';
+        const m = h.match(/pat=([^&]+)/);
+        if (m && m[1]) {
+          const t = decodeURIComponent(m[1]).trim();
+          if (t) localStorage.setItem(TOKEN_KEY, t);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    })();
     buildDeck(initialMode);
     loadPhotoPackFromDB().then(() => {
       const tok = getSavedToken();
@@ -1417,5 +1436,30 @@
       }
     });
   </script>
+<!-- step1-theme-bridge-wired -->
+<script>
+(function(){
+  const KEY = 'piyawat_step1_theme';
+  const barBtn = document.getElementById('barThemeToggle');
+  const hasOwn = !!document.getElementById('toggleTheme');
+  function cur(){
+    try { const s = localStorage.getItem(KEY); if (s === 'dark' || s === 'light') return s; } catch(e){}
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem(KEY, t); } catch(e){}
+    if (barBtn) barBtn.textContent = t === 'dark' ? '☀️ White' : '🌙 Dark';
+  }
+  if (!hasOwn && barBtn) {
+    barBtn.style.display = 'inline-block';
+    apply(cur());
+    barBtn.addEventListener('click', () => apply(cur() === 'dark' ? 'light' : 'dark'));
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../../sw.js').catch(() => {});
+  }
+})();
+</script>
 </body>
 </html>

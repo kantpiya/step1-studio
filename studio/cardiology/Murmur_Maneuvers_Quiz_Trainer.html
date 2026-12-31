@@ -3,8 +3,9 @@
 <head>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</title>
   <style>
     :root {
@@ -49,9 +50,27 @@
     .chip { padding: 2px 8px; border-radius: 5px; background: var(--sec); color: var(--sec-fg); font-family: ui-monospace, monospace; font-size: 11.5px; }
     .footer { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
   </style>
+
+  <script>
+    (function(){try{var t=localStorage.getItem('piyawat_step1_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();
+  </script>
+  <style id="step1-theme-bridge">
+    :root[data-theme="light"] {
+      --bg:#ffffff; --card:#f8fafc; --surface:#f8fafc; --border:#e2e8f0; --fg:#0f172a; --muted:#64748b;
+      --primary:#2563eb; --primary-fg:#ffffff; --sec:#e2e8f0; --sec-fg:#0f172a; --accent:#eef2ff;
+      --success:#16a34a; --warning:#d97706; --error:#dc2626;
+      --wall:#e5a3a3; --wall-stroke:#b4535a; --la-fill:rgba(37,99,235,0.11); --lv-fill:rgba(220,38,38,0.10);
+    }
+    :root[data-theme="dark"] {
+      --bg:#0f1115; --card:#181b22; --surface:#181b22; --border:#2a2f3a; --fg:#f1f5f9; --muted:#94a3b8;
+      --primary:#3b82f6; --primary-fg:#ffffff; --sec:#262b36; --sec-fg:#f1f5f9; --accent:#1e293b;
+      --success:#22c55e; --warning:#f59e0b; --error:#ef4444;
+      --wall:#7f353b; --wall-stroke:#d4747c; --la-fill:rgba(96,165,250,0.14); --lv-fill:rgba(248,113,113,0.12);
+    }
+  </style>
 </head>
 <body>
-<div style="position:sticky;top:0;z-index:999;padding:8px 14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><span style="color:#94a3b8;font-size:12px;">Personal Mobile Studio</span></div>
+<div style="position:sticky;top:0;z-index:999;padding:max(8px, env(safe-area-inset-top)) 14px 8px;background:rgba(15,23,42,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,0.2);display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;"><a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">← Step 1 Studio Home</a><div style="display:flex;align-items:center;gap:8px;"><button id="barThemeToggle" type="button" style="display:none;padding:4px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.85);color:#f8fafc;font-size:11.5px;font-weight:700;cursor:pointer;">🌙 Dark</button><span style="color:#94a3b8;font-size:12px;">Step 1 Studio</span></div></div>
   <div class="wrap">
     <div class="row header">
       <div>
@@ -217,5 +236,30 @@
     }
     render();
   </script>
+<!-- step1-theme-bridge-wired -->
+<script>
+(function(){
+  const KEY = 'piyawat_step1_theme';
+  const barBtn = document.getElementById('barThemeToggle');
+  const hasOwn = !!document.getElementById('toggleTheme');
+  function cur(){
+    try { const s = localStorage.getItem(KEY); if (s === 'dark' || s === 'light') return s; } catch(e){}
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem(KEY, t); } catch(e){}
+    if (barBtn) barBtn.textContent = t === 'dark' ? '☀️ White' : '🌙 Dark';
+  }
+  if (!hasOwn && barBtn) {
+    barBtn.style.display = 'inline-block';
+    apply(cur());
+    barBtn.addEventListener('click', () => apply(cur() === 'dark' ? 'light' : 'dark'));
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../../sw.js').catch(() => {});
+  }
+})();
+</script>
 </body>
 </html>

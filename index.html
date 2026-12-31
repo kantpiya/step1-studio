@@ -68,6 +68,29 @@
       background: var(--card); border: 1px solid var(--border);
       font-size: 12.5px; color: var(--muted);
     }
+    .sync-card {
+      margin-bottom: 18px; padding: 14px 16px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .sync-card.ready {
+      padding: 10px 14px; border-color: rgba(22,163,74,0.45);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .sync-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .sync-inp {
+      flex: 1; min-width: 190px; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      font-size: 13px; font-family: ui-monospace, monospace;
+    }
+    .sync-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--primary);
+      background: var(--primary); color: #ffffff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .sync-ghost {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sync-log { font-size: 11.5px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, monospace; }
   </style>
 </head>
 <body>
@@ -79,6 +102,21 @@
       </div>
       <p class="sub">Personal interactive animations, rapid-fire quizzes, and pronunciation/podcast audio.</p>
     </header>
+    <div id="homeSyncCard" class="sync-card">
+      <div id="homeSyncSetup">
+        <div style="font-size:14px;font-weight:700;margin-bottom:3px;">🔒 1-Time Offline Unlock (19 Slides + 41 First Aid 2027 Pages)</div>
+        <div style="font-size:12px;color:var(--muted);">Paste your read-only GitHub key once inside this app. It caches all slides &amp; highlighted FA27 pages locally for 100% offline NYC subway use.</div>
+        <div class="sync-row">
+          <input id="homeTokenInput" class="sync-inp" type="password" placeholder="Paste GitHub key (github_pat_...)" autocomplete="off" spellcheck="false" />
+          <button id="homeUnlockBtn" class="sync-btn" type="button">Unlock &amp; Cache</button>
+        </div>
+        <div id="homeSyncLog" class="sync-log"></div>
+      </div>
+      <div id="homeSyncReady" style="display:none;width:100%;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span id="homeReadyText" style="font-size:12.5px;font-weight:700;color:#16a34a;">✈️ Subway Offline Ready</span>
+        <button id="homeResyncBtn" class="sync-ghost" type="button">↻ Sync New</button>
+      </div>
+    </div>
     <section><h2>🧠 Daily Smart Review (Spaced Repetition — Only What Is Due)</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Smart Daily Review — 4-Tier Retention Engine (USMLE Step 1)</div><div class="cta">Open →</div></a></div></section><section><h2>🔬 Pathology & Normal Histology Photo-Quiz Vault</h2><div class="grid"><a class="card" href="studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html?mode=photos"><div class="sys">General Pathology</div><div class="title">Pathology &amp; Normal Histology Photo-Quiz Vault — 19 Real Slides (Blind → Labeled)</div><div class="cta">Open →</div></a></div></section><section><h2>🎧 Audio Studio (Podcasts & Zero-Intro Vocab)</h2><div class="grid"><a class="card" href="studio/cardiology/Audio_Cardio_Session1_Player.html"><div class="sys">Cardiovascular</div><div class="title">USMLE Step 1 Audio Studio — Session 1 (Podcast + Pronunciation)</div><div class="cta">Open →</div></a></div></section><section><h2>🫀 Interactive Animations</h2><div class="grid"><a class="card" href="studio/cardiology/MVP_in_Motion.html"><div class="sys">Cardiovascular</div><div class="title">Mitral Valve Prolapse (MVP) in Motion — USMLE Step 1 Notebook</div><div class="cta">Open →</div></a></div></section><section><h2>⚡ Topic Rapid-Fire Quiz Trainers</h2><div class="grid"><a class="card" href="studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Cardiac Murmur Maneuvers — 18-Question Step 1 Trainer (FA27 p.294)</div><div class="cta">Open →</div></a><a class="card" href="studio/cardiology/Rheumatic_and_IE_Quiz_Trainer.html"><div class="sys">Cardiovascular</div><div class="title">Rheumatic Fever &amp; Infective Endocarditis — 12-Question Step 1 Trainer (FA27 p.318–319)</div><div class="cta">Open →</div></a></div></section>
     <div class="tip">
       <strong>iPhone Tip:</strong> In Safari, tap <strong>Share (□↑) → Add to Home Screen</strong> to save this as an app icon on your phone.
@@ -102,6 +140,141 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
+
+      // Shared 1-time private sync directly on Home screen (uses same IndexedDB + token as Quiz Trainer)
+      const TOKEN_KEY = 'piyawat_private_gh_token_v1';
+      const REPO = 'kantpiya/step1-private-slides';
+      const DB_NAME = 'piyawat_private_histo_v1';
+      const STORE = 'packs';
+      const $ = (id) => document.getElementById(id);
+
+      try {
+        const m = (window.location.hash || '').match(/pat=([^&]+)/);
+        if (m && m[1]) {
+          localStorage.setItem(TOKEN_KEY, decodeURIComponent(m[1]).trim());
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch(e) {}
+
+      function openDB() {
+        return new Promise((res, rej) => {
+          const r = indexedDB.open(DB_NAME, 1);
+          r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      }
+      async function dbGet(k) {
+        try {
+          const db = await openDB();
+          return await new Promise((res) => {
+            const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(k);
+            rq.onsuccess = () => res(rq.result);
+            rq.onerror = () => res(null);
+          });
+        } catch(e) { return null; }
+      }
+      async function dbPut(k, v) {
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).put(v, k);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch(e) {}
+      }
+      async function ghGet(path, tok) {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?t=${Date.now()}`, {
+          headers: { 'Authorization': `Bearer ${tok}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!r.ok) throw new Error(r.status === 401 ? 'Invalid key (401)' : (r.status === 404 ? 'Key needs Contents:Read on step1-private-slides (404)' : `GitHub error ${r.status}`));
+        return await r.json();
+      }
+      async function refreshStatus() {
+        const curSlides = (await dbGet('current')) || { slides: {} };
+        const faImgs = (await dbGet('fa27_imgs')) || {};
+        const faMeta = (await dbGet('fa27_meta')) || { fa27_pages: {} };
+        const nS = Object.keys(curSlides.slides || {}).length;
+        const nF = Object.keys(faImgs || {}).length;
+        const totF = Object.keys(faMeta.fa27_pages || {}).length || 41;
+        let tok = '';
+        try { tok = (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch(e) {}
+        if (nS > 0 && nF >= totF) {
+          $('homeSyncCard').classList.add('ready');
+          $('homeSyncSetup').style.display = 'none';
+          $('homeSyncReady').style.display = 'flex';
+          $('homeReadyText').textContent = `✈️ Subway Offline Ready · ${nS} slides + ${nF} FA27 pages cached`;
+        } else if (tok) {
+          $('homeSyncCard').classList.remove('ready');
+          $('homeSyncSetup').style.display = 'block';
+          $('homeSyncReady').style.display = 'none';
+          $('homeTokenInput').value = tok;
+        }
+      }
+      async function runSync(tok) {
+        tok = (tok || '').trim();
+        if (!tok) { $('homeSyncLog').textContent = 'Please paste your GitHub key first.'; return; }
+        $('homeUnlockBtn').disabled = true;
+        $('homeSyncLog').textContent = 'Connecting to private vault...';
+        try {
+          const manResp = await ghGet('manifest.json', tok);
+          const man = JSON.parse(atob(manResp.content.replace(/\s+/g, '')));
+          await dbPut('fa27_meta', { fa27_pages: man.fa27_pages || {}, fa27_boxes: man.fa27_boxes || {} });
+          const saved = ((await dbGet('current')) || { slides: {} }).slides || {};
+          const sEntries = Object.entries(man.slides || {});
+          const sMiss = sEntries.filter(([sid, info]) => !saved[sid] || saved[sid].bPath !== info.blind || saved[sid].lPath !== info.labeled);
+          for (let i = 0; i < sMiss.length; i += 4) {
+            await Promise.all(sMiss.slice(i, i + 4).map(async ([sid, info]) => {
+              const b = await ghGet(info.blind, tok);
+              const bUri = 'data:image/jpeg;base64,' + b.content.replace(/\s+/g, '');
+              let lUri = bUri;
+              if (info.labeled && info.labeled !== info.blind) {
+                const l = await ghGet(info.labeled, tok);
+                lUri = 'data:image/jpeg;base64,' + l.content.replace(/\s+/g, '');
+              }
+              saved[sid] = { blind: bUri, labeled: lUri, bPath: info.blind, lPath: info.labeled };
+            }));
+            await dbPut('current', { version: 2, updated: new Date().toISOString().slice(0,10), slides: saved });
+            $('homeSyncLog').textContent = `Caching slides: ${Object.keys(saved).length}/${sEntries.length}...`;
+          }
+          const faImgs = (await dbGet('fa27_imgs')) || {};
+          const fEntries = Object.entries(man.fa27_pages || {});
+          const fMiss = fEntries.filter(([pk]) => !faImgs[pk]);
+          for (let i = 0; i < fMiss.length; i += 4) {
+            await Promise.all(fMiss.slice(i, i + 4).map(async ([pk, rel]) => {
+              try {
+                const f = await ghGet(rel, tok);
+                faImgs[pk] = 'data:image/jpeg;base64,' + f.content.replace(/\s+/g, '');
+              } catch(e) {}
+            }));
+            await dbPut('fa27_imgs', faImgs);
+            $('homeSyncLog').textContent = `Caching for subway: ${Object.keys(saved).length}/${sEntries.length} slides · ${Object.keys(faImgs).length}/${fEntries.length} FA27 pages...`;
+          }
+          try { localStorage.setItem(TOKEN_KEY, tok); } catch(e) {}
+          $('homeSyncLog').textContent = '✈️ Done! All slides & FA27 pages cached offline.';
+          await refreshStatus();
+        } catch(err) {
+          $('homeSyncLog').textContent = '✗ ' + err.message;
+        } finally {
+          $('homeUnlockBtn').disabled = false;
+        }
+      }
+      $('homeUnlockBtn').addEventListener('click', () => runSync($('homeTokenInput').value));
+      $('homeResyncBtn').addEventListener('click', () => {
+        let tok = '';
+        try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch(e) {}
+        $('homeSyncCard').classList.remove('ready');
+        $('homeSyncSetup').style.display = 'block';
+        $('homeSyncReady').style.display = 'none';
+        if (tok) runSync(tok);
+      });
+      refreshStatus().then(() => {
+        let tok = '';
+        try { tok = (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch(e) {}
+        if (tok && $('homeSyncReady').style.display === 'none') runSync(tok);
+      });
     })();
   </script>
 </body>

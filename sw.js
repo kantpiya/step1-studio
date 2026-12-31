@@ -1,13 +1,19 @@
-const CACHE_NAME = 'step1-studio-subway-v2';
+const CACHE_NAME = 'step1-studio-subway-v3';
 const PRECACHE_URLS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html',
-  './studio/cardiology/MVP_in_Motion.html',
-  './studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html',
-  './studio/cardiology/Rheumatic_and_IE_Quiz_Trainer.html',
-  './studio/cardiology/Audio_Cardio_Session1_Player.html'
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./apple-touch-icon.png",
+  "./studio/cardiology/Audio_Cardio_Session1_Player.html",
+  "./studio/cardiology/Audio_Cardio_Session1_Podcast.mp3",
+  "./studio/cardiology/Audio_Cardio_Session1_Pronunciation.mp3",
+  "./studio/cardiology/Audio_Rheumatic_Pronunciation.mp3",
+  "./studio/cardiology/Audio_Vocab_Cousins.mp3",
+  "./studio/cardiology/Audio_Vocab_Genetics_IE.mp3",
+  "./studio/cardiology/Murmur_Maneuvers_Quiz_Trainer.html",
+  "./studio/cardiology/MVP_in_Motion.html",
+  "./studio/cardiology/Rheumatic_and_IE_Quiz_Trainer.html",
+  "./studio/cardiology/Smart_Daily_Review_Quiz_Trainer.html"
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,10 +37,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Only cache same-origin Step 1 Studio assets (never intercept GitHub API private fetches)
   if (url.origin !== self.location.origin) return;
-
-  // Network-first when online (gets latest cards/updates immediately), instant cache fallback on subway/offline!
   event.respondWith(
     fetch(req)
       .then((res) => {
