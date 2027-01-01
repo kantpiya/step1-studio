@@ -1,4 +1,4 @@
-const CACHE_NAME = 'step1-studio-subway-v11';
+const CACHE_NAME = 'step1-studio-subway-v12';
 const PRECACHE_URLS = [
   "./",
   "./index.html",

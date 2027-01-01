@@ -209,6 +209,7 @@
         <span id="faTag" class="sub" style="font-family:ui-monospace,monospace;"></span>
       </div>
       <div id="qPrompt" class="prompt"></div>
+      <div id="promptDiagramBox" class="diagram-box" style="display:none;margin:8px 0 12px;"></div>
       <div id="cardPhotoBox" class="photo-box" style="display:none;">
         <div class="photo-bar">
           <span id="photoModePill" class="photo-pill">BLIND SLIDE</span>
@@ -708,6 +709,104 @@
           <text x="350" y="148" text-anchor="middle" font-size="9" fill="currentColor">+2 SD</text>
           <text x="230" y="162" text-anchor="middle" font-size="8.5" fill="#64748b">Cumulative &lt; +1 SD = 50% + 34% = 84% · &gt; +2 SD = 2.5% · &gt; +3 SD = 0.15%</text>
         </svg>`
+      },
+      pyr_expansive: {
+        cap: 'Blind Population Pyramid — Read BOTTOM width (Birth/Growth) & TOP width (Life Expectancy)',
+        svg: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="308" height="140" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+          <text x="48" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Age ↑</text>
+          <text x="128" y="20" text-anchor="end" font-size="9" font-weight="700" fill="#2563eb">Male</text>
+          <text x="192" y="20" text-anchor="start" font-size="9" font-weight="700" fill="#e11d48">Female</text>
+          <line x1="160" y1="24" x2="160" y2="128" stroke="#64748b" stroke-width="1"/>
+          <rect x="152" y="26" width="8" height="10" fill="#60a5fa"/><rect x="160" y="26" width="9" height="10" fill="#fb7185"/>
+          <rect x="145" y="38" width="15" height="10" fill="#60a5fa"/><rect x="160" y="38" width="16" height="10" fill="#fb7185"/>
+          <rect x="136" y="50" width="24" height="10" fill="#60a5fa"/><rect x="160" y="50" width="25" height="10" fill="#fb7185"/>
+          <rect x="124" y="62" width="36" height="10" fill="#60a5fa"/><rect x="160" y="62" width="37" height="10" fill="#fb7185"/>
+          <rect x="110" y="74" width="50" height="10" fill="#60a5fa"/><rect x="160" y="74" width="50" height="10" fill="#fb7185"/>
+          <rect x="94" y="86" width="66" height="10" fill="#60a5fa"/><rect x="160" y="86" width="66" height="10" fill="#fb7185"/>
+          <rect x="76" y="98" width="84" height="10" fill="#60a5fa"/><rect x="160" y="98" width="84" height="10" fill="#fb7185"/>
+          <rect x="56" y="110" width="104" height="11" fill="#3b82f6"/><rect x="160" y="110" width="104" height="11" fill="#f43f5e"/>
+          <text x="34" y="35" font-size="8" fill="#64748b">75+</text>
+          <text x="34" y="71" font-size="8" fill="#64748b">35–44</text>
+          <text x="34" y="119" font-size="8" fill="#64748b">0–4</text>
+          <text x="160" y="138" text-anchor="middle" font-size="8.5" fill="#64748b">% of Total Population</text>
+        </svg>`
+      },
+      pyr_constrictive: {
+        cap: 'Blind Population Pyramid — Read BOTTOM width (Birth/Growth) & TOP width (Life Expectancy)',
+        svg: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="308" height="140" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+          <text x="48" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Age ↑</text>
+          <text x="128" y="20" text-anchor="end" font-size="9" font-weight="700" fill="#2563eb">Male</text>
+          <text x="192" y="20" text-anchor="start" font-size="9" font-weight="700" fill="#e11d48">Female</text>
+          <line x1="160" y1="24" x2="160" y2="128" stroke="#64748b" stroke-width="1"/>
+          <rect x="124" y="26" width="36" height="10" fill="#60a5fa"/><rect x="160" y="26" width="44" height="10" fill="#fb7185"/>
+          <rect x="108" y="38" width="52" height="10" fill="#60a5fa"/><rect x="160" y="38" width="56" height="10" fill="#fb7185"/>
+          <rect x="92" y="50" width="68" height="10" fill="#60a5fa"/><rect x="160" y="50" width="70" height="10" fill="#fb7185"/>
+          <rect x="86" y="62" width="74" height="10" fill="#60a5fa"/><rect x="160" y="62" width="74" height="10" fill="#fb7185"/>
+          <rect x="96" y="74" width="64" height="10" fill="#60a5fa"/><rect x="160" y="74" width="64" height="10" fill="#fb7185"/>
+          <rect x="108" y="86" width="52" height="10" fill="#60a5fa"/><rect x="160" y="86" width="52" height="10" fill="#fb7185"/>
+          <rect x="118" y="98" width="42" height="10" fill="#60a5fa"/><rect x="160" y="98" width="42" height="10" fill="#fb7185"/>
+          <rect x="128" y="110" width="32" height="11" fill="#3b82f6"/><rect x="160" y="110" width="32" height="11" fill="#f43f5e"/>
+          <text x="34" y="35" font-size="8" fill="#64748b">75+</text>
+          <text x="34" y="71" font-size="8" fill="#64748b">35–44</text>
+          <text x="34" y="119" font-size="8" fill="#64748b">0–4</text>
+          <text x="160" y="138" text-anchor="middle" font-size="8.5" fill="#64748b">% of Total Population</text>
+        </svg>`
+      },
+      pyr_stationary: {
+        cap: 'Blind Population Pyramid — Read BOTTOM width (Birth/Growth) & TOP width (Life Expectancy)',
+        svg: `<svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="308" height="140" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+          <text x="48" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Age ↑</text>
+          <text x="128" y="20" text-anchor="end" font-size="9" font-weight="700" fill="#2563eb">Male</text>
+          <text x="192" y="20" text-anchor="start" font-size="9" font-weight="700" fill="#e11d48">Female</text>
+          <line x1="160" y1="24" x2="160" y2="128" stroke="#64748b" stroke-width="1"/>
+          <rect x="134" y="26" width="26" height="10" fill="#60a5fa"/><rect x="160" y="26" width="32" height="10" fill="#fb7185"/>
+          <rect x="116" y="38" width="44" height="10" fill="#60a5fa"/><rect x="160" y="38" width="46" height="10" fill="#fb7185"/>
+          <rect x="102" y="50" width="58" height="10" fill="#60a5fa"/><rect x="160" y="50" width="58" height="10" fill="#fb7185"/>
+          <rect x="98" y="62" width="62" height="10" fill="#60a5fa"/><rect x="160" y="62" width="62" height="10" fill="#fb7185"/>
+          <rect x="98" y="74" width="62" height="10" fill="#60a5fa"/><rect x="160" y="74" width="62" height="10" fill="#fb7185"/>
+          <rect x="98" y="86" width="62" height="10" fill="#60a5fa"/><rect x="160" y="86" width="62" height="10" fill="#fb7185"/>
+          <rect x="98" y="98" width="62" height="10" fill="#60a5fa"/><rect x="160" y="98" width="62" height="10" fill="#fb7185"/>
+          <rect x="100" y="110" width="60" height="11" fill="#3b82f6"/><rect x="160" y="110" width="60" height="11" fill="#f43f5e"/>
+          <text x="34" y="35" font-size="8" fill="#64748b">75+</text>
+          <text x="34" y="71" font-size="8" fill="#64748b">35–44</text>
+          <text x="34" y="119" font-size="8" fill="#64748b">0–4</text>
+          <text x="160" y="138" text-anchor="middle" font-size="8.5" fill="#64748b">% of Total Population</text>
+        </svg>`
+      },
+      pyramids: {
+        cap: '3-Second Rule: BOTTOM = Birth Rate & Growth · TOP = Life Expectancy (1/Mortality) (FA27 p. 259)',
+        svg: `<svg viewBox="0 0 460 172" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(8,8)">
+            <rect x="0" y="0" width="142" height="156" rx="9" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="71" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">1. Expansive</text>
+            <text x="71" y="28" text-anchor="middle" font-size="8.5" fill="#64748b">Triangle (Wide Base)</text>
+            <polygon points="71,36 22,92 120,92" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="71" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">↑↑ Birth · ↑ Mortality</text>
+            <text x="71" y="121" text-anchor="middle" font-size="8.5" fill="currentColor">Short life expectancy</text>
+            <text x="71" y="135" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">GROWING (Developing)</text>
+          </g>
+          <g transform="translate(159,8)">
+            <rect x="0" y="0" width="142" height="156" rx="9" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="71" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">2. Stationary</text>
+            <text x="71" y="28" text-anchor="middle" font-size="8.5" fill="#64748b">Rectangle / Beehive</text>
+            <path d="M 38 92 L 38 54 C 38 40, 104 40, 104 54 L 104 92 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="71" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">↓ Birth · ↓ Mortality</text>
+            <text x="71" y="121" text-anchor="middle" font-size="8.5" fill="currentColor">Long life expectancy</text>
+            <text x="71" y="135" text-anchor="middle" font-size="9" font-weight="800" fill="#2563eb">STABLE (Developed)</text>
+          </g>
+          <g transform="translate(310,8)">
+            <rect x="0" y="0" width="142" height="156" rx="9" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="71" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c3aed">3. Constrictive</text>
+            <text x="71" y="28" text-anchor="middle" font-size="8.5" fill="#64748b">Narrow-Base Urn</text>
+            <path d="M 52 92 L 36 62 C 34 42, 108 42, 106 62 L 90 92 Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="71" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">↓↓ Birth · ↓ Mortality</text>
+            <text x="71" y="121" text-anchor="middle" font-size="8.5" fill="currentColor">Long life expectancy</text>
+            <text x="71" y="135" text-anchor="middle" font-size="9" font-weight="800" fill="#7c3aed">SHRINKING (Advanced)</text>
+          </g>
+        </svg>`
       }
     };
 
@@ -731,6 +830,7 @@
       247: { title: 'Drug Reactions — Torsades de Pointes', bullets: ['QT-prolonging drugs: AntiArrhythmics (Class IA, III), AntiBiotics (macrolides, fluoroquinolones), AntiPsychotics/TCAs/SSRIs, AntiEmetics (ondansetron), Azoles, Methadone.'] },
       256: { title: 'Biostatistics — Observational Studies (Ecological vs. Cohort / Case-Control / Cross-Sectional)', bullets: ['Ecological study: compares disease & risk-factor frequencies ACROSS POPULATIONS (aggregate national registries, IMF GDP, WHO stats) — unit of analysis = POPULATIONS, not individuals.', 'Ecological fallacy: wrongly applying population-level correlations to specific individuals.', 'Individual-level studies: Cross-sectional (snapshot prevalence), Case-control (disease → prior exposure, OR), Cohort (exposure → later disease, RR / incidence).'] },
       258: { title: 'Biostatistics — Risk Quantification (Eqs also p. 747)', bullets: ['Always compute event rates inside each treatment arm first (defeats transposed 2×2 tables!): EER = exp adverse / exp total; CER = ctrl adverse / ctrl total.', 'OR = ad/bc (case-control; ≈ RR when disease is rare). RR = EER / CER (cohort/RCT). RRR = (CER − EER)/CER = 1 − RR.', 'Harm (EER > CER): AR/ARI = EER − CER; NNH = 1 / ARI = 100 / ARI% (higher = safer). Benefit (CER > EER): ARR = CER − EER; NNT = 1 / ARR = 100 / ARR% (lower = better).'] },
+      259: { title: 'Biostatistics — Demographic Transition & Population Pyramids', bullets: ['Read BOTTOM = Birth Rate & Future Growth; TOP = Life Expectancy (inverse of mortality).', 'Expansive (wide-base triangle): ↑↑ birth, ↑ mortality, short life expectancy, GROWING (developing).', 'Stationary (rectangle/beehive): ↓ birth, ↓ mortality, long life expectancy, STABLE (developed).', 'Constrictive (narrow-base urn): ↓↓ very low birth, ↓ mortality, long life expectancy, SHRINKING (very advanced).'] },
       260: { title: 'Biostatistics — Evaluation of Diagnostic Tests (PPV, NPV, Sens, Spec & Cutoff Shifts)', bullets: ['PPV = prob of disease GIVEN a positive test (↑ directly with prevalence). NPV = prob of NO disease GIVEN a negative test (↓ inversely with prevalence).', 'Sensitivity = prob of + test GIVEN disease (SnNOut, screening, FIXED). Specificity = prob of − test GIVEN healthy (SpPIn, confirmation, FIXED).', 'Cutoff shift: Lowering cutoff → ↑ Sensitivity & ↑ NPV (↓ Spec/PPV). Raising cutoff → ↑ Specificity & ↑ PPV (↓ Sens/NPV).'] },
       265: { title: 'Biostatistics — Statistical Distributions (Normal 68–95–99.7 & Skewed Curves)', bullets: ['Normal (Gaussian): Mean = Median = Mode. Center = 68% (±1 SD), 95% (±2 SD), 99.7% (±3 SD).', 'Single tail (> +k SD or < −k SD) = (100% − center) / 2: > +1 SD = 16%, > +2 SD = 2.5%, > +3 SD = 0.15%.', 'Skew follows the TAIL (mean chased toward tail): Positive skew (right tail) → Mean > Median > Mode; Negative skew (left tail) → Mean < Median < Mode. SE = σ/√n (↓ as n ↑).'] },
       284: { title: 'Cardiac Embryology — Chamber Septation', bullets: ['Atria: septum primum grows toward endocardial cushions (primum ASD if failed); septum secundum (secundum ASD if arrested).', 'Ventricles: muscular + membranous IV septum (VSD if incomplete). Conotruncus: malaligned infundibular septum → Tetralogy of Fallot.'] },
@@ -785,6 +885,7 @@
     // 37 Cards (22 UWorld + 15 FA27 Cousins)
     const CARDS = [
       // --- TIER 1 CRITICAL (Missed UWorld items) ---
+      { id: 'UW-BIOSTAT005', sys: 'Biostatistics', fa: 'FA27 p. 259', initBox: 1, initDue: '2027-01-01', initLapses: 1, promptDiagram: 'pyr_expansive', diagram: 'pyramids', topic: 'Population Pyramid #1: Expansive (Wide-Base Triangle) Visual Read', q: 'Look at the population pyramid above (very wide 0–4 base tapering sharply to a narrow 75+ peak). Which combination best characterizes this population?', opts: ['Low birth rate, low mortality rate, shrinking population (Constrictive)', 'High birth rate, HIGH mortality rate, short life expectancy, GROWING young population (Expansive — developing country)', 'Declining birth rate, low mortality rate, long life expectancy, stable population (Stationary)', 'High birth rate, low mortality rate, long life expectancy, shrinking population', 'Very low birth rate, high mortality rate, stable population'], ans: 1, tags: ['Wide Bottom = ↑↑ Birth Rate (Growing)', 'Pointy Narrow Top = ↑ Mortality & Short Life', 'Shape: Triangle = EXPANSIVE (Developing)'], exp: 'Use the 2-part instant read rule (FA27 p. 259): WIDE BOTTOM = ↑↑ birth rate (young, GROWING population); POINTY NARROW TOP = people die before reaching old age → HIGH MORTALITY RATE & SHORT LIFE EXPECTANCY. This classic triangle is an EXPANSIVE pyramid (developing countries).' },
       { id: 'UW-BIOSTAT004', sys: 'Biostatistics', fa: 'FA27 p. 265', initBox: 1, initDue: '2027-01-01', initLapses: 1, diagram: 'gaussian', topic: 'Normal (Gaussian) 68–95–99.7 Rule: Single Upper Tail (> +1 SD = 16% vs. Center 68%)', q: 'In a normally distributed sample of men age 35–44, mean SBP is 120 ± 20 mm Hg. If hypertension is defined as SBP > 140 mm Hg (> +1 SD), approximately what percentage are classified as hypertensive — and why NOT 68%?', opts: ['68%; 68% of observations lie above +1 SD', '34%; half of 68% lies above +1 SD', '16%; 68% is the CENTER (±1 SD, 100–140 mm Hg), leaving 32% outside ±1 SD — split evenly into 16% ABOVE +1 SD (>140) and 16% BELOW −1 SD (<100)', '84%; 50% + 34% lie above +1 SD', '2.5%; 95% lie within ±1 SD'], ans: 2, tags: ['68 / 95 / 99.7 = CENTER (±1, ±2, ±3 SD)', '1 Tail = (100% − Center) / 2', '> +1 SD = 16% · > +2 SD = 2.5% · > +3 SD = 0.15%', '34% = Mean to +1 SD · 84% = Below +1 SD'], exp: 'Never confuse the CENTER (68% within ±1 SD: 100–140 mm Hg) with a SINGLE TAIL! Outside ±1 SD lies 100% − 68% = 32%, split symmetrically into 16% BELOW −1 SD (<100) and 16% ABOVE +1 SD (>140). Fast tail rule: > +1 SD = 16%; > +2 SD = 2.5%; > +3 SD = 0.15%. Meanwhile 34% = 120–140, and 84% (50% + 34%) = all values <140 (FA27 p. 265).' },
       { id: 'UW-BIOSTAT002', sys: 'Biostatistics', fa: 'FA27 p. 256', initBox: 1, initDue: '2027-01-01', initLapses: 1, topic: 'Ecological Study (Population-Level Data) vs. Cohort Study & Ecological Fallacy', q: 'A multi-country study examines the effect of economic development on cancer incidence and mortality using national cancer registries, IMF per-capita GDP, and WHO country life expectancy. What study design is this — and why NOT a cohort study?', opts: ['Cohort study; it tracks exposure (economic development) and cancer incidence across countries', 'Cross-sectional survey; it measures exposure and disease at one point in time in individuals', 'Ecological study; the unit of analysis is POPULATIONS (aggregate country-level data with no individual-level linking), whereas cohort, case-control, and cross-sectional studies ALL analyze individuals (watch for ecological fallacy)', 'Nested case-control study; cancer cases are drawn from an ongoing national cohort', 'Systematic review; it pools published national registries into a meta-analysis'], ans: 2, tags: ['Unit of Analysis = POPULATIONS (Not Individuals)', 'National Registries + IMF GDP + WHO Averages', 'Cohort / Case-Control / Cross-Sectional = INDIVIDUALS', 'Ecological Fallacy: Group ≠ Individual'], exp: 'Always check the UNIT OF ANALYSIS first! Whenever data are population-level aggregates (national cancer registries, IMF per-capita GDP, WHO country statistics) rather than linked individual patients, the design is an ECOLOGICAL STUDY (FA27 p. 256). Cohort, case-control, cross-sectional, and nested case-control studies ALL analyze individuals. Ecological studies generate hypotheses, but inferring individual risk from group averages is the ECOLOGICAL FALLACY.' },
       { id: 'UW-BIOSTAT001', sys: 'Biostatistics', fa: 'FA27 p. 258', initBox: 1, initDue: '2026-12-30', initLapses: 1, diagram: 'nnh', topic: 'Number Needed to Harm (NNH = 1/ARI) & Transposed 2×2 Table Trap', q: 'In an RCT comparing a new VEGF inhibitor vs. standard chemo, the table is transposed (arms in columns, Alive above Dead): Drug arm has 40 alive & 60 dead; Standard arm has 51 alive & 69 dead. What is the NNH — and what is the fastest anti-trap method?', opts: ['NNH = 72; plug numbers directly into standard a/b/c/d positions', 'NNH = 25; divide 100 by the control death rate', 'NNH = 40; compute arm-specific death rates directly (60/100 = 60% vs. 69/120 = 57.5% → ARI = 2.5% = 0.025 → NNH = 1/0.025 = 100/2.5 = 40)', 'NNH = 2; subtract raw dead counts (69 − 60 = 9)', 'NNH = 94; use 1 / Relative Risk'], ans: 2, tags: ['NEVER Trust a/b/c/d Order on Transposed Tables', 'Drug Death = 60/100 (60%) · Ctrl = 69/120 (57.5%)', 'ARI = 2.5% (0.025)', 'NNH = 1 / ARI = 100 / 2.5 = 40'], exp: 'Never blindly plug into a/b/c/d on transposed tables! Compute each arm’s adverse event rate directly: Experimental death rate = 60/(40+60) = 60.0%; Control death rate = 69/(51+69) = 57.5%. Absolute Risk Increase (ARI) = 60.0% − 57.5% = 2.5% (0.025). NNH = 1 / ARI = 100 / 2.5 = 40 (FA27 p. 258, 747).' },
@@ -835,6 +936,9 @@
       { id: 'FA27-16', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 256', initBox: 3, initDue: '2027-01-04', initLapses: 0, isFA: true, topic: 'Observational Study Designs: Cross-Sectional vs. Case-Control vs. Cohort vs. Nested Case-Control', q: 'Compare the primary measure and starting point of the 3 classic individual-level observational studies (Cross-sectional, Case-control, Cohort) — and what defines a NESTED case-control study?', opts: ['Cross-sectional = incidence; Case-control = RR; Cohort = OR; Nested case-control = population-level survey', 'Cross-sectional = snapshot PREVALENCE (no causality); Case-control = starts with DISEASED vs. controls and looks back for exposure (OR); Cohort = starts with EXPOSED vs. unexposed and follows for incidence (RR); Nested case-control = draws cases who develop disease & controls from INSIDE an existing cohort', 'Cross-sectional = OR; Case-control = starts with exposure and follows forward; Cohort = starts with disease; Nested case-control = two randomized arms', 'All three measure prevalence; Nested case-control uses national registry averages', 'Cohort studies are always prospective and cannot be retrospective; Case-control studies measure incidence'], ans: 1, tags: ['Cross-Sectional = Snapshot Prevalence', 'Case-Control = Disease → Prior Exposure (OR)', 'Cohort = Exposure → Incidence (RR; Prosp or Retro)', 'Nested Case-Control = Cases/Controls Inside a Cohort'], exp: 'FA27 p. 256: Cross-sectional = snapshot at one point in time (disease PREVALENCE; cannot prove causality). Case-control = starts with diseased cases vs. controls and looks back at exposure (ODDS RATIO — "Control the case in the OR"). Cohort (prospective OR retrospective!) = starts with exposed vs. unexposed individuals and measures INCIDENCE (RELATIVE RISK). Nested case-control = starts with a cohort and performs a case-control analysis on participants who develop the outcome.' },
       { id: 'FA27-17', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 260', initBox: 3, initDue: '2027-01-05', initLapses: 0, isFA: true, topic: 'Diagnostic Test Cutoff Shift (Lowering vs. Raising Cutoff — Terms Only)', q: 'On a standard test distribution where HIGHER values indicate disease, what happens to Sensitivity, Specificity, PPV, and NPV when you LOWER the cutoff threshold (more lenient positive) vs. RAISE the cutoff (stricter positive)?', opts: ['Lowering cutoff → ↑ Specificity & ↑ PPV (fewer false positives); Raising cutoff → ↑ Sensitivity & ↑ NPV', 'Lowering cutoff → ↑ Sensitivity & ↑ NPV (catches more true cases, fewer FN, more FP → ↓ Specificity & ↓ PPV); Raising cutoff → ↑ Specificity & ↑ PPV (fewer FP, more FN → ↓ Sensitivity & ↓ NPV)', 'Lowering cutoff increases all 4 metrics simultaneously', 'Shifting the cutoff changes PPV and NPV only; Sensitivity and Specificity never move when cutoff changes', 'Lowering cutoff → ↑ Sensitivity & ↑ PPV while lowering Specificity & NPV'], ans: 1, tags: ['Lower Cutoff (Left): ↑ Sens & ↑ NPV · ↓ Spec & ↓ PPV', 'Raise Cutoff (Right): ↑ Spec & ↑ PPV · ↓ Sens & ↓ NPV', 'Sens + NPV Move Together · Spec + PPV Move Together'], exp: 'FA27 p. 260 cutoff rule (zero math!): Sensitivity & NPV always move together (fewer FN), and Specificity & PPV always move together (fewer FP). Lowering the cutoff (moving left) calls more people positive → ↑ Sensitivity & ↑ NPV (great for screening), at the cost of ↑ FP (↓ Specificity & ↓ PPV). Raising the cutoff (moving right) calls fewer people positive → ↑ Specificity & ↑ PPV (great for confirmation), at the cost of ↑ FN (↓ Sensitivity & ↓ NPV).' },
       { id: 'FA27-18', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 265', initBox: 3, initDue: '2027-01-05', initLapses: 0, isFA: true, topic: 'Positive vs. Negative Skew (Mean vs. Median vs. Mode) & Best Central Measure', q: 'A hospital length-of-stay distribution has a long tail stretching to the RIGHT (a few patients stayed 90+ days). What type of skew is this, what is the order of Mean / Median / Mode, and which measure best represents central tendency?', opts: ['Negative skew; Mean < Median < Mode; Mean is best', 'Positive skew (tail on RIGHT); Mean > Median > Mode (outliers pull the Mean toward the tail); MEDIAN is the best measure of central tendency for skewed data', 'Positive skew (tail on RIGHT); Mode > Median > Mean; Mode is always affected most by outliers', 'Negative skew (tail on RIGHT); Mean > Median > Mode; Mean is least affected by outliers', 'Bimodal distribution; Mean = Median = Mode'], ans: 1, tags: ['Skew = Direction of the TAIL', 'Positive Skew (Right Tail): Mean > Median > Mode', 'Negative Skew (Left Tail): Mean < Median < Mode', 'Skewed Data → MEDIAN Is Best (Mean Pulled by Outliers)'], exp: 'FA27 p. 265: Skew is named by the direction of the TAIL, and outliers pull the MEAN toward the tail! Positive skew (right tail) → Mean > Median > Mode; Negative skew (left tail) → Mean < Median < Mode. Use MEAN for normal data, MEDIAN for skewed data (least distorted than mean; Mode = least affected by outliers).' },
+      { id: 'FA27-19', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 259', initBox: 2, initDue: '2027-01-02', initLapses: 0, isFA: true, promptDiagram: 'pyr_constrictive', diagram: 'pyramids', topic: 'Population Pyramid #2: Constrictive (Narrow-Base Urn — Shrinking Trap!)', q: 'Look at the population pyramid above (pinched/narrow 0–14 base that bulges wider in ages 35–64 and stays broad at 75+). Name this pyramid and its exact demographic trajectory:', opts: ['Expansive — growing rapidly because the middle bars are wide', 'Stationary — stable population with equal birth and death rates', 'Constrictive — VERY LOW birth rate (↓↓), low mortality rate (↓), LONG life expectancy, and SHRINKING / declining population (advanced countries with high literacy & contraception)', 'Constrictive — high mortality rate and short life expectancy', 'Expansive — declining mortality causing rapid youth expansion'], ans: 2, tags: ['Narrow Pinched Base = ↓↓ Very Low Birth Rate → SHRINKING', 'Wide Upper/Top = ↓ Mortality & Long Life Expectancy', 'Shape: Urn / Inverted Bulb = CONSTRICTIVE (Advanced)'], exp: 'Classic trap! Don’t get fooled by the wide middle bulge — look at the BOTTOM (0–4): it is narrower than the older cohorts above it → VERY LOW BIRTH RATE (↓↓) → SHRINKING / declining population (FA27 p. 259). The broad top confirms LOW mortality & LONG life expectancy. Shape = CONSTRICTIVE (e.g., Japan, Italy).' },
+      { id: 'FA27-20', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 259', initBox: 3, initDue: '2027-01-03', initLapses: 0, isFA: true, promptDiagram: 'pyr_stationary', diagram: 'pyramids', topic: 'Population Pyramid #3: Stationary (Rectangle / Beehive — Stable Population)', q: 'Look at the population pyramid above (nearly equal bar widths from age 0 through 55, gently rounding at the top). What type of pyramid is this, and how does it differ from Expansive and Constrictive?', opts: ['Expansive — high birth rate and short life expectancy', 'Constrictive — rapidly shrinking population with pinched narrow base', 'Stationary — declining/replacement birth rate (↓), low mortality (↓), LONG life expectancy, and STABLE population size (neither rapidly growing nor shrinking)', 'Stationary — high birth rate balanced by high infant mortality', 'Constrictive — short life expectancy with constant birth rate'], ans: 2, tags: ['Equal Vertical Bars = Replacement Birth Rate → STABLE', 'Rounded Broad Top = ↓ Mortality & Long Life Expectancy', 'Shape: Rectangle / Beehive = STATIONARY (Developed)'], exp: 'Nearly equal cohort widths from infancy through middle age = STATIONARY pyramid (rectangle/beehive; FA27 p. 259). Birth rates have declined to replacement level (↓), mortality is low (↓), life expectancy is LONG, and total population size stays STABLE (contrast: Expansive = wide triangle/growing; Constrictive = pinched narrow base/shrinking).' },
+      { id: 'FA27-21', sys: 'FA27 Cousin · Biostats', fa: 'FA27 p. 259', initBox: 3, initDue: '2027-01-04', initLapses: 0, isFA: true, diagram: 'pyramids', topic: 'Population Pyramid #4: Bottom-vs-Top Rule & Demographic Transition Shift', q: 'As a developing country improves sanitation, vaccination, contraception access, and healthcare (demographic transition), how do its birth rate, mortality rate, and pyramid shape change — and what single visual feature separates Stationary from Constrictive?', opts: ['Birth rate falls while mortality rises; pyramid shifts Urn → Triangle; top width separates Stationary from Constrictive', 'Both mortality rate AND birth rate decline, life expectancy lengthens, and the pyramid evolves Triangle (Expansive) → Rectangle (Stationary) → Narrow-Base Urn (Constrictive); the BOTTOM base width separates Stationary (equal to middle) from Constrictive (pinched narrower than middle)', 'Only birth rate changes while mortality stays high; pyramid shifts Rectangle → Triangle', 'Top width tells you birth rate, while bottom width tells you life expectancy', 'Mortality and birth rates both rise; Stationary has a shorter life expectancy than Constrictive'], ans: 1, tags: ['Demographic Transition: Triangle → Rectangle → Urn', 'BOTTOM = Birth Rate & Growth (Separates All 3!)', 'TOP = Life Expectancy & Inverse Mortality', 'Stationary vs Constrictive: Both Have Long Life · Base Pinches in Constrictive'], exp: 'FA27 p. 259: Along the demographic transition, mortality & birth rates both decline and life expectancy lengthens: Triangle (Expansive/Growing) → Rectangle (Stationary/Stable) → Narrow-Base Urn (Constrictive/Shrinking). Both Stationary and Constrictive have LOW mortality & LONG life expectancy — the key separator is the BASE (0–14): equal width in Stationary vs. pinched narrower than middle-aged bars in Constrictive.' },
 
       // --- DEDICATED REAL PHOTO-VAULT CARDS (Completing All 19 Slides in 📷 Photos Tab) ---
       { id: 'PHOTO-03', sys: 'Photo Vault · Cardio', fa: 'FA27 p. 314', initBox: 3, initDue: '2027-01-03', initLapses: 0, slideId: 'SLIDE-03', topic: 'HCM — H&E Disarray + Masson Trichrome Blue Collagen', q: 'Spot the Diagnosis & Special Stain (right panel): Disorganized hypertrophied red/pink myocytes separated by bright BLUE interstitial strands on special stain. What is the stain and finding?', opts: ['Prussian blue stain — cardiac hemochromatosis iron deposits', 'Masson trichrome stain — bright BLUE interstitial collagen fibrosis in hypertrophic cardiomyopathy (HCM)', 'Congo red stain — apple-green birefringent amyloid fibrils', 'PAS stain — glycogen storage vacuoles inside myocytes', 'Alcian blue stain — atrial myxoma mucopolysaccharide matrix'], ans: 1, tags: ['Masson Trichrome: Collagen = BLUE, Muscle = RED', 'HCM: Disorganized Myocytes + Interstitial Fibrosis'], exp: 'Masson trichrome stains COLLAGEN bright BLUE and cardiac muscle RED/PINK — highlighting extensive interstitial fibrosis weaving between hypertrophied disorganized HCM myocytes (FA27 p. 314).' },
@@ -1058,7 +1162,7 @@
     function updatePhotoUI() {
       const n = Object.keys(photoPack).length;
       const faHave = Object.keys(fa27ImgCache).length;
-      const faTot = Object.keys(fa27ManifestPages).length || 38;
+      const faTot = Object.keys(fa27ManifestPages).length || 39;
       const hasTok = !!getSavedToken();
       $('photoBadge').textContent = (n > 0 && faHave >= faTot) ? `${n}+FA` : String(n);
       $('togglePhotos').classList.toggle('photo-ready', n > 0 && faHave >= faTot);
@@ -1288,6 +1392,8 @@
           ? 'Zero due cards left today! Mastered T3/T4 cards stay hidden for 14–60 days so you spend your time on fresh UWorld blocks.'
           : 'No cards currently in this tier.';
         $('optionsList').innerHTML = '';
+        $('promptDiagramBox').style.display = 'none';
+        $('promptDiagramBox').innerHTML = '';
         $('cardPhotoBox').style.display = 'none';
         $('photoMissingHint').style.display = 'none';
         $('feedbackBox').classList.remove('open');
@@ -1333,6 +1439,14 @@
       } else {
         $('cardPhotoBox').style.display = 'none';
         $('photoMissingHint').style.display = 'none';
+      }
+      if (item.promptDiagram && DIAGRAMS[item.promptDiagram]) {
+        const pdg = DIAGRAMS[item.promptDiagram];
+        $('promptDiagramBox').innerHTML = pdg.svg + `<div class="diagram-cap">${pdg.cap}</div>`;
+        $('promptDiagramBox').style.display = 'block';
+      } else {
+        $('promptDiagramBox').style.display = 'none';
+        $('promptDiagramBox').innerHTML = '';
       }
       $('progressText').textContent = `Q ${idx + 1} / ${deck.length}`;
       $('progressBar').style.width = `${Math.round(((idx + 1) / deck.length) * 100)}%`;

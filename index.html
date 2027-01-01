@@ -203,7 +203,7 @@
         const faMeta = (await dbGet('fa27_meta')) || { fa27_pages: {} };
         const nS = Object.keys(curSlides.slides || {}).length;
         const nF = Object.keys(faImgs || {}).length;
-        const totF = Object.keys(faMeta.fa27_pages || {}).length || 38;
+        const totF = Object.keys(faMeta.fa27_pages || {}).length || 39;
         let tok = '';
         try { tok = (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch(e) {}
         if (nS > 0 && nF >= totF) {
